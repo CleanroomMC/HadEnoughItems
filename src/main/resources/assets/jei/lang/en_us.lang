@@ -192,6 +192,9 @@ config.jei.search.searchStrippedDiacritics.comment=Includes stripped diacritics 
 config.jei.advanced.asyncSearchTreeBuilding=Async Search Tree Building
 config.jei.advanced.asyncSearchTreeBuilding.comment=Builds search trees on multiple threads concurrently, turn this off if you're experiencing extremely high load on your CPU when loading HEI
 
+config.jei.advanced.parallelPluginRegistration=Parallel Plugin Registration
+config.jei.advanced.parallelPluginRegistration.comment=Registers mod plugins on multiple threads concurrently, turn this off if a mod plugin crashes or misbehaves when loading HEI
+
 config.jei.advanced.addBookmarksToFront=Prepend New Bookmarks
 config.jei.advanced.addBookmarksToFront.comment=When enabled, adds new bookmarks to the front of the bookmark list
 

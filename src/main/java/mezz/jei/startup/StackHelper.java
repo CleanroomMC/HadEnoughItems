@@ -37,13 +37,13 @@ public class StackHelper implements IStackHelper {
 	/**
 	 * Uids are cached during loading to improve startup performance.
 	 */
-	private final Map<UidMode, Map<ItemStack, String>> uidCache = new EnumMap<>(UidMode.class);
+	private final Map<UidMode, UidCache> uidCache = new EnumMap<>(UidMode.class);
 	private boolean uidCacheEnabled = true;
 
 	public StackHelper(ISubtypeRegistry subtypeRegistry) {
 		this.subtypeRegistry = subtypeRegistry;
 		for (UidMode mode : UidMode.values()) {
-			uidCache.put(mode, new Reference2ObjectOpenHashMap<>());
+			uidCache.put(mode, new UidCache());
 		}
 	}
 
@@ -53,7 +53,7 @@ public class StackHelper implements IStackHelper {
 
 	public void disableUidCache() {
 		for (UidMode mode : UidMode.values()) {
-			uidCache.put(mode, new Reference2ObjectOpenHashMap<>());
+			uidCache.put(mode, new UidCache());
 		}
 		uidCacheEnabled = false;
 	}
@@ -508,6 +508,18 @@ public class StackHelper implements IStackHelper {
 			uidCache.get(mode).put(stack, result);
 		}
 		return result;
+	}
+
+	private static final class UidCache extends Reference2ObjectOpenHashMap<ItemStack, String> {
+		@Override
+		public synchronized String get(Object stack) {
+			return super.get(stack);
+		}
+
+		@Override
+		public synchronized String put(ItemStack stack, String uid) {
+			return super.put(stack, uid);
+		}
 	}
 
 	public enum UidMode {

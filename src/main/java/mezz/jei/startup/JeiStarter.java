@@ -38,18 +38,26 @@ import mezz.jei.runtime.AdvancedSearchRegistry;
 import mezz.jei.runtime.JeiRuntime;
 import mezz.jei.search.BakedSubstringIndexBuilder;
 import mezz.jei.runtime.SubtypeRegistry;
+import mezz.jei.util.HEIThreadFactory;
 import mezz.jei.util.ErrorUtil;
 import mezz.jei.util.Log;
 import mezz.jei.util.LoggedTimer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.ProgressManager;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.Supplier;
 
 public class JeiStarter {
 	private boolean started;
@@ -103,8 +111,29 @@ public class JeiStarter {
 		registerCategories(plugins, modRegistry);
 		timer.stop();
 
+		boolean reuseFilter = recipesOnly && Internal.hasIngredientFilter();
+		ISearchIndexBuilderFactory newSearchIndexBuilderFactory = null;
+		if (!reuseFilter) {
+			timer.start("Registering advanced search");
+			AdvancedSearchRegistry advancedSearchRegistry = new AdvancedSearchRegistry(createDefaultSearchIndexBuilderFactory());
+			registerAdvancedSearches(plugins, advancedSearchRegistry);
+			newSearchIndexBuilderFactory = advancedSearchRegistry.getSearchIndexBuilderFactory();
+			timer.stop();
+		}
+		ISearchIndexBuilderFactory filterSearchIndexBuilderFactory = newSearchIndexBuilderFactory;
+
 		timer.start("Registering mod plugins");
-		registerPlugins(plugins, modRegistry);
+		IngredientFilter newIngredientFilter = registerPlugins(plugins, modRegistry, () -> {
+			if (reuseFilter) {
+				return null;
+			}
+			LoggedTimer filterTimer = new LoggedTimer();
+			filterTimer.start("Building ingredient filter and search trees");
+			IngredientFilter filter = new IngredientFilter(blacklist, IngredientListElementFactory.createBaseList(ingredientRegistry, modIdHelper),
+					filterSearchIndexBuilderFactory);
+			filterTimer.stop();
+			return filter;
+		});
 		timer.stop();
 
 		timer.start("Building recipe registry");
@@ -113,7 +142,7 @@ public class JeiStarter {
 
 		IngredientFilter ingredientFilter;
 		ISearchIndexBuilderFactory searchIndexBuilderFactory;
-		if (recipesOnly && Internal.hasIngredientFilter()) {
+		if (newIngredientFilter == null) {
 			ingredientFilter = Internal.getIngredientFilter();
 			// The overlay built below registers itself again.
 			ingredientFilter.clearListeners();
@@ -121,21 +150,13 @@ public class JeiStarter {
 			ingredientFilter.replaceBlacklist(blacklist);
 			searchIndexBuilderFactory = ingredientFilter.getSearchIndexBuilderFactory();
 		} else {
-			timer.start("Registering advanced search");
-			AdvancedSearchRegistry advancedSearchRegistry = new AdvancedSearchRegistry(createDefaultSearchIndexBuilderFactory());
-			registerAdvancedSearches(plugins, advancedSearchRegistry);
-			searchIndexBuilderFactory = advancedSearchRegistry.getSearchIndexBuilderFactory();
-			timer.stop();
-
-			timer.start("Building ingredient filter and search trees");
-			ingredientFilter = new IngredientFilter(blacklist, IngredientListElementFactory.createBaseList(ingredientRegistry, modIdHelper),
-					searchIndexBuilderFactory);
+			ingredientFilter = newIngredientFilter;
+			searchIndexBuilderFactory = filterSearchIndexBuilderFactory;
 			Internal.setIngredientFilter(ingredientFilter);
 			if (started) {
-				// No server join follows a reload, so the search service has to end on its own.
+				// No server join follows a reload, so the search service has to end on its own
 				ingredientFilter.blockWhenBuilt();
 			}
-			timer.stop();
 		}
 
 		CollapsibleGroupRegistry collapsibleGroupRegistry = new CollapsibleGroupRegistry();
@@ -354,40 +375,90 @@ public class JeiStarter {
 		}
 	}
 
-	private static void registerPlugins(List<IModPlugin> plugins, ModRegistry modRegistry) {
-		if (Config.skipShowingProgressBar()) {
-			Iterator<IModPlugin> iterator = plugins.iterator();
-			while (iterator.hasNext()) {
-				IModPlugin plugin = iterator.next();
-				try {
-					long start_time = System.currentTimeMillis();
-					Log.get().debug("Registering plugin: {} ...", plugin.getClass().getName());
-					plugin.register(modRegistry);
-					long timeElapsedMs = System.currentTimeMillis() - start_time;
-					Log.get().debug("Registered  plugin: {} in {} ms", plugin.getClass().getName(), timeElapsedMs);
-				} catch (RuntimeException | LinkageError e) {
-					Log.get().error("Failed to register mod plugin: {}", plugin.getClass(), e);
-					iterator.remove();
+	/**
+	 * Runs {@code alongside} on the calling thread while the plugins register on worker threads, or after them when serial.
+	 */
+	@Nullable
+	private static <T> T registerPlugins(List<IModPlugin> plugins, ModRegistry modRegistry, Supplier<T> alongside) {
+		int workers = Math.min(plugins.size(), Runtime.getRuntime().availableProcessors() - 2);
+		boolean parallel = workers > 1 && Config.isPluginRegistrationParallel();
+		ExecutorService executor = parallel ? Executors.newFixedThreadPool(workers, new HEIThreadFactory("HEI Plugin Registration")) : null;
+		List<ModRegistry> registrations = new ArrayList<>(plugins.size());
+		List<CompletableFuture<Boolean>> results = new ArrayList<>(plugins.size());
+		ProgressManager.ProgressBar progressBar = Config.skipShowingProgressBar() ? null : ProgressManager.push("Registering plugins", plugins.size());
+		try {
+			// Specific compatibility zzz
+			if (parallel) {
+				boolean evilCraftLoaded = Loader.isModLoaded("evilcraft");
+				CompletableFuture<Boolean> ready = CompletableFuture.completedFuture(true);
+				CompletableFuture<Boolean> sharedTankRegistration = ready;
+				for (IModPlugin plugin : plugins) {
+					ModRegistry registration = modRegistry.createPluginRegistry();
+					registrations.add(registration);
+					String pluginClass = plugin.getClass().getName();
+					// Both plugins fill and drain EvilCraft chalices that share a tank even after copying the stack
+					boolean scansSharedTanks = evilCraftLoaded
+							&& (pluginClass.equals("crazypants.enderio.machines.integration.jei.MachinesPlugin")
+							|| pluginClass.equals("cofh.thermalexpansion.plugins.jei.JEIPluginTE"));
+					CompletableFuture<Boolean> previous = scansSharedTanks ? sharedTankRegistration : ready;
+					CompletableFuture<Boolean> result = previous.thenApplyAsync(ignored -> registerPlugin(plugin, registration), executor);
+					results.add(result);
+					if (scansSharedTanks) {
+						sharedTankRegistration = result;
+					}
 				}
 			}
-		} else {
-			ProgressManager.ProgressBar progressBar = ProgressManager.push("Registering plugins", plugins.size());
+			T alongsideResult = parallel ? alongside.get() : null;
 			Iterator<IModPlugin> iterator = plugins.iterator();
+			int index = 0;
 			while (iterator.hasNext()) {
 				IModPlugin plugin = iterator.next();
-				try {
+				if (progressBar != null) {
 					progressBar.step(plugin.getClass().getName());
-					long start_time = System.currentTimeMillis();
-					Log.get().debug("Registering plugin: {} ...", plugin.getClass().getName());
-					plugin.register(modRegistry);
-					long timeElapsedMs = System.currentTimeMillis() - start_time;
-					Log.get().debug("Registered  plugin: {} in {} ms", plugin.getClass().getName(), timeElapsedMs);
-				} catch (RuntimeException | LinkageError e) {
-					Log.get().error("Failed to register mod plugin: {}", plugin.getClass(), e);
+				}
+				boolean registered;
+				if (parallel) {
+					registered = results.get(index).join();
+					try {
+						modRegistry.mergePluginRegistry(registrations.get(index));
+					} catch (RuntimeException | LinkageError e) {
+						Log.get().error("Failed to merge registrations for mod plugin: {}", plugin.getClass(), e);
+						registered = false;
+					}
+				} else {
+					registered = registerPlugin(plugin, modRegistry);
+				}
+				if (!registered) {
 					iterator.remove();
 				}
+				index++;
 			}
-			ProgressManager.pop(progressBar);
+			return parallel ? alongsideResult : alongside.get();
+		} catch (CompletionException e) {
+			if (e.getCause() instanceof Error) {
+				throw (Error) e.getCause();
+			}
+			throw e;
+		} finally {
+			if (executor != null) {
+				executor.shutdownNow();
+			}
+			if (progressBar != null && progressBar.getStep() == progressBar.getSteps()) {
+				ProgressManager.pop(progressBar);
+			}
+		}
+	}
+
+	private static boolean registerPlugin(IModPlugin plugin, ModRegistry modRegistry) {
+		try {
+			long start = System.currentTimeMillis();
+			Log.get().debug("Registering plugin: {} ...", plugin.getClass().getName());
+			plugin.register(modRegistry);
+			Log.get().debug("Registered  plugin: {} in {} ms", plugin.getClass().getName(), System.currentTimeMillis() - start);
+			return true;
+		} catch (RuntimeException | LinkageError e) {
+			Log.get().error("Failed to register mod plugin: {}", plugin.getClass(), e);
+			return false;
 		}
 	}
 

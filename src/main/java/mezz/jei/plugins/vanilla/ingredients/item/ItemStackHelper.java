@@ -1,12 +1,11 @@
 package mezz.jei.plugins.vanilla.ingredients.item;
 
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.recipe.IFocus;
 import mezz.jei.color.ColorGetter;
 import mezz.jei.startup.StackHelper;
 import mezz.jei.util.ErrorUtil;
+import mezz.jei.util.HashCache;
 import mezz.jei.util.Log;
 import net.minecraft.block.Block;
 import net.minecraft.client.resources.I18n;
@@ -31,7 +30,7 @@ import java.util.List;
 
 public class ItemStackHelper implements IIngredientHelper<ItemStack> {
 	private final StackHelper stackHelper;
-	private final Object2IntMap<ItemStack> hashCache = new Object2IntOpenHashMap<>();
+	private final HashCache<ItemStack> hashCache = new HashCache<>();
 
 	public ItemStackHelper(StackHelper stackHelper) {
 		this.stackHelper = stackHelper;
@@ -94,9 +93,9 @@ public class ItemStackHelper implements IIngredientHelper<ItemStack> {
 
 	@Override
 	public int getHash(ItemStack ingredient) {
-		Integer cachedHash = hashCache.get(ingredient);
-		if (cachedHash != null) {
-			return cachedHash;
+		long cachedHash = hashCache.getHash(ingredient);
+		if (cachedHash != Long.MIN_VALUE) {
+			return (int) cachedHash;
 		}
 		int hash = ingredient.getCount() * 31 + ingredient.getItemDamage();
 		hash = hash * 31 + ingredient.getItem().getRegistryName().hashCode();
