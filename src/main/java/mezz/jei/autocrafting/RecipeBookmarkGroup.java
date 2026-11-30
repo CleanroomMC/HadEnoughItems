@@ -79,7 +79,13 @@ public class RecipeBookmarkGroup extends BookmarkGroup {
 
 	/** Only a chain of more than one recipe row has anything to hide. */
 	public boolean canCollapse() {
-		return getRecipeRowCount() > 1;
+		List<IIngredientListElement<?>> all = getAllIngredientListElements();
+		for (int i = 1; i < all.size(); i++) {
+			if (all.get(i).startsNewRow()) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** How many recipe rows the full chain draws. */
