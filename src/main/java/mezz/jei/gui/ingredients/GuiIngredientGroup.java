@@ -40,11 +40,11 @@ public class GuiIngredientGroup<T> implements IGuiIngredientGroup<T> {
 	private IFocus<T> focus;
 
 	private final List<ITooltipCallback<T>> tooltipCallbacks = new ArrayList<>();
-
-	// Transfer handlers (e.g. AE2) add a callback on every evaluation, each evaluation replaces the previous one's.
 	private final List<ITooltipCallback<T>> transferTooltipCallbacks = new ArrayList<>();
 	private final List<ITooltipCallback<T>> afterTooltipCallbacks = new ArrayList<>();
+
 	private List<ITooltipCallback<T>> allTooltipCallbacks = Collections.emptyList();
+
 	private boolean collectingTransferCallbacks;
 	private boolean transferCallbacksStale;
 

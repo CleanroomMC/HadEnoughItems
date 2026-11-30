@@ -91,7 +91,8 @@ public class PinnedIngredientTooltip {
 		if (slot != null) {
 			IngredientRenderer<?> slotRenderer = slot.getIngredientRenderer();
 			if (slotRenderer != null) {
-				slotRenderer.drawTooltip(mc, mouseX, mouseY);
+				Object ingredient = slotRenderer.getElement().getIngredient();
+				slotRenderer.drawTooltip(mc, mouseX, mouseY, tooltip -> this.slot.applyTooltipCallbacks(ingredient, tooltip));
 			}
 		}
 	}

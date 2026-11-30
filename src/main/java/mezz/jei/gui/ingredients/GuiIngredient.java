@@ -200,6 +200,17 @@ public class GuiIngredient<T> extends Gui implements IGuiIngredient<T> {
 		setTooltipCallbacks(tooltipCallback == null ? Collections.emptyList() : Collections.singletonList(tooltipCallback));
 	}
 
+	/**
+	 * Runs this slot's tooltip callbacks for one of its ingredients, which may be an alternative
+	 * other than the displayed one.
+	 */
+	@SuppressWarnings("unchecked")
+	public void applyTooltipCallbacks(Object ingredient, List<String> tooltip) {
+		for (ITooltipCallback<T> tooltipCallback : this.tooltipCallbacks) {
+			tooltipCallback.onTooltip(slotIndex, input, (T) ingredient, tooltip);
+		}
+	}
+
 	public void draw(Minecraft minecraft, int xOffset, int yOffset) {
 		cycleTimer.onDraw();
 
@@ -263,9 +274,7 @@ public class GuiIngredient<T> extends Gui implements IGuiIngredient<T> {
 			List<String> tooltip = ingredientRenderer.getTooltip(minecraft, value, tooltipFlag);
 			tooltip = ForgeModIdHelper.getInstance().addModNameToIngredientTooltip(tooltip, value, ingredientHelper);
 
-			for (ITooltipCallback<T> tooltipCallback : this.tooltipCallbacks) {
-				tooltipCallback.onTooltip(slotIndex, input, value, tooltip);
-			}
+			applyTooltipCallbacks(value, tooltip);
 
 			FontRenderer fontRenderer = ingredientRenderer.getFontRenderer(minecraft, value);
 			ItemStack tooltipStack = ItemStack.EMPTY;
