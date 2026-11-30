@@ -1,5 +1,6 @@
 package mezz.jei.gui.recipes;
 
+import mezz.jei.color.ColorUtil;
 import mezz.jei.gui.ingredients.GuiIngredient;
 import mezz.jei.gui.ingredients.IngredientListPreview;
 import mezz.jei.input.ClickedIngredient;
@@ -74,12 +75,18 @@ public class PinnedIngredientTooltip {
 	}
 
 	public void drawOverlays(Minecraft mc, int mouseX, int mouseY) {
+		int posX = layout.getPosX();
+		int posY = layout.getPosY();
+
+		if (!slot.isMouseOver(posX, posY, mouseX, mouseY)) {
+			slot.drawHighlight(mc, ColorUtil.HOVER_HIGHLIGHT, posX, posY);
+		}
 		slot.drawOverlays(
 			mc,
-			layout.getPosX(),
-			layout.getPosY(),
-			screenMouseX - layout.getPosX(),
-			screenMouseY - layout.getPosY()
+			posX,
+			posY,
+			screenMouseX - posX,
+			screenMouseY - posY
 		);
 
 		// after rendering tooltip

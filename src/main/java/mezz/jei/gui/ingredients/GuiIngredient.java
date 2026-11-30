@@ -14,7 +14,6 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextFormatting;
@@ -261,14 +260,6 @@ public class GuiIngredient<T> extends Gui implements IGuiIngredient<T> {
 	private void drawTooltip(Minecraft minecraft, int xOffset, int yOffset, int mouseX, int mouseY, T value) {
 		try {
 			GlStateManager.disableDepth();
-
-			RenderHelper.disableStandardItemLighting();
-			drawRect(xOffset + rect.x + xPadding,
-				yOffset + rect.y + yPadding,
-				xOffset + rect.x + rect.width - xPadding,
-				yOffset + rect.y + rect.height - yPadding,
-				0x7FFFFFFF);
-			GlStateManager.color(1f, 1f, 1f, 1f);
 
 			ITooltipFlag.TooltipFlags tooltipFlag = minecraft.gameSettings.advancedItemTooltips ? ITooltipFlag.TooltipFlags.ADVANCED : ITooltipFlag.TooltipFlags.NORMAL;
 			List<String> tooltip = ingredientRenderer.getTooltip(minecraft, value, tooltipFlag);
