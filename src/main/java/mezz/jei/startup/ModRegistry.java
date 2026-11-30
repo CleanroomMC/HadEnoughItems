@@ -50,13 +50,13 @@ import mezz.jei.util.ErrorUtil;
 import mezz.jei.util.Log;
 
 public class ModRegistry implements IModRegistry, IRecipeCategoryRegistration {
-	private final IJeiHelpers jeiHelpers;
+	private final JeiHelpers jeiHelpers;
 	private final IIngredientRegistry ingredientRegistry;
 	private final List<IRecipeCategory> recipeCategories = new ArrayList<>();
 	private final Set<String> recipeCategoryUids = new ObjectOpenHashSet<>();
 	@Deprecated
 	private final List<IRecipeHandler> unsortedRecipeHandlers = new ArrayList<>();
-	private final ListMultiMap<String, IRecipeHandler> recipeHandlers = new ListMultiMap<>();
+	private final ListMultiMap<String, IRecipeHandler> recipeHandlers;
 	private final SetMultiMap<String, Class> recipeHandlerClasses = new SetMultiMap<>();
 	private final List<IAdvancedGuiHandler<?>> advancedGuiHandlers = new ArrayList<>();
 	private final List<IGlobalGuiHandler> globalGuiHandlers = new ArrayList<>();
@@ -65,16 +65,63 @@ public class ModRegistry implements IModRegistry, IRecipeCategoryRegistration {
 	private final Map<Class, ISlotIngredientProvider> slotIngredientProviders = new Reference2ObjectOpenHashMap<>();
 	@Deprecated
 	private final List<Object> unsortedRecipes = new ArrayList<>();
-	private final ListMultiMap<String, Object> recipes = new ListMultiMap<>();
+	private final ListMultiMap<String, Object> recipes;
 	private final RecipeTransferRegistry recipeTransferRegistry;
 	private final ListMultiMap<Class<? extends GuiContainer>, RecipeClickableArea> recipeClickableAreas = new ListMultiMap<>();
 	private final ListMultiMap<String, Object> recipeCatalysts = new ListMultiMap<>(new Object2ObjectLinkedOpenHashMap<>(), ArrayList::new);
 	private final List<IRecipeRegistryPlugin> recipeRegistryPlugins = new ArrayList<>();
 
 	public ModRegistry(JeiHelpers jeiHelpers, IIngredientRegistry ingredientRegistry) {
+		this(jeiHelpers, ingredientRegistry, false);
+	}
+
+	private ModRegistry(JeiHelpers jeiHelpers, IIngredientRegistry ingredientRegistry, boolean pluginRegistry) {
 		this.jeiHelpers = jeiHelpers;
 		this.ingredientRegistry = ingredientRegistry;
 		this.recipeTransferRegistry = new RecipeTransferRegistry(jeiHelpers.getStackHelper(), jeiHelpers.recipeTransferHandlerHelper());
+		this.recipeHandlers = pluginRegistry ? new ListMultiMap<>(new Object2ObjectLinkedOpenHashMap<>(), ArrayList::new) : new ListMultiMap<>();
+		this.recipes = pluginRegistry ? new ListMultiMap<>(new Object2ObjectLinkedOpenHashMap<>(), ArrayList::new) : new ListMultiMap<>();
+	}
+
+	ModRegistry createPluginRegistry() {
+		ModRegistry registry = new ModRegistry(jeiHelpers, ingredientRegistry, true);
+		registry.recipeCategoryUids.addAll(recipeCategoryUids);
+		return registry;
+	}
+
+	void mergePluginRegistry(ModRegistry registry) {
+		if (!registry.recipeCategories.isEmpty()) {
+			addRecipeCategories(registry.recipeCategories.toArray(new IRecipeCategory[0]));
+		}
+		unsortedRecipeHandlers.addAll(registry.unsortedRecipeHandlers);
+		for (Map.Entry<String, List<IRecipeHandler>> entry : registry.recipeHandlers.entrySet()) {
+			String uid = entry.getKey();
+			for (IRecipeHandler handler : entry.getValue()) {
+				Class<?> recipeClass = handler.getRecipeClass();
+				if (recipeHandlerClasses.put(uid, recipeClass)) {
+					recipeHandlers.put(uid, handler);
+				} else {
+					Log.get().error("A Recipe Handler has already been registered for '{}': {}", uid, recipeClass.getName());
+				}
+			}
+		}
+		unsortedRecipes.addAll(registry.unsortedRecipes);
+		for (Map.Entry<String, List<Object>> entry : registry.recipes.entrySet()) {
+			recipes.put(entry.getKey(), entry.getValue());
+		}
+		for (Map.Entry<String, List<Object>> entry : registry.recipeCatalysts.entrySet()) {
+			recipeCatalysts.put(entry.getKey(), entry.getValue());
+		}
+		for (Map.Entry<Class<? extends GuiContainer>, List<RecipeClickableArea>> entry : registry.recipeClickableAreas.entrySet()) {
+			recipeClickableAreas.put(entry.getKey(), entry.getValue());
+		}
+		recipeTransferRegistry.mergeFrom(registry.recipeTransferRegistry);
+		recipeRegistryPlugins.addAll(registry.recipeRegistryPlugins);
+		advancedGuiHandlers.addAll(registry.advancedGuiHandlers);
+		globalGuiHandlers.addAll(registry.globalGuiHandlers);
+		guiScreenHandlers.putAll(registry.guiScreenHandlers);
+		ghostIngredientHandlers.putAll(registry.ghostIngredientHandlers);
+		slotIngredientProviders.putAll(registry.slotIngredientProviders);
 	}
 
 	@Override

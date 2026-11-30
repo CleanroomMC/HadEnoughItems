@@ -5,6 +5,7 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 
 import net.minecraftforge.fml.client.config.GuiUtils;
@@ -177,16 +178,20 @@ public class IngredientRenderer<T> {
 	}
 
 	public void drawTooltip(Minecraft minecraft, int mouseX, int mouseY) {
-		drawTooltip(minecraft, mouseX, mouseY, null);
+		drawTooltip(minecraft, mouseX, mouseY, (Consumer<List<String>>) null);
 	}
 
-	public void drawTooltip(Minecraft minecraft, int mouseX, int mouseY, List<String> extraLines) {
+	public void drawTooltip(Minecraft minecraft, int mouseX, int mouseY, @Nullable List<String> extraLines) {
+		drawTooltip(minecraft, mouseX, mouseY, extraLines == null || extraLines.isEmpty() ? null : tooltip -> tooltip.addAll(extraLines));
+	}
+
+	public void drawTooltip(Minecraft minecraft, int mouseX, int mouseY, @Nullable Consumer<List<String>> tooltipModifier) {
 		T ingredient = element.getIngredient();
 		IIngredientRenderer<T> ingredientRenderer = element.getIngredientRenderer();
 		List<String> tooltip = getTooltip(minecraft, element);
-		if (extraLines != null && !extraLines.isEmpty()) {
+		if (tooltipModifier != null) {
 			tooltip = new ArrayList<>(tooltip);
-			tooltip.addAll(extraLines);
+			tooltipModifier.accept(tooltip);
 		}
 		FontRenderer fontRenderer = ingredientRenderer.getFontRenderer(minecraft, ingredient);
 

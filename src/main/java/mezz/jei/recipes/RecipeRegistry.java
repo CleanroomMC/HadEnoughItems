@@ -2,6 +2,8 @@ package mezz.jei.recipes;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.*;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.*;
 import mezz.jei.Internal;
 import mezz.jei.api.IRecipeRegistry;
@@ -22,6 +24,8 @@ import mezz.jei.ingredients.IngredientFilter;
 import mezz.jei.ingredients.IngredientRegistry;
 import mezz.jei.ingredients.Ingredients;
 import mezz.jei.plugins.vanilla.furnace.SmeltingRecipe;
+import mezz.jei.plugins.vanilla.ingredients.item.ItemStackHelper;
+import mezz.jei.util.HEIThreadFactory;
 import mezz.jei.util.ErrorUtil;
 import mezz.jei.util.Log;
 import net.minecraft.client.gui.inventory.GuiContainer;
@@ -31,10 +35,16 @@ import net.minecraftforge.fml.common.ProgressManager;
 
 import javax.annotation.Nullable;
 import java.util.*;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.stream.Collectors;
 
 public class RecipeRegistry implements IRecipeRegistry {
-	private final Object2LongMap<IRecipeWrapper> recipeIds = new Object2LongOpenHashMap<>();
+	private static final int RECIPE_BATCH_SIZE = 512;
+
+	private final Object2LongMap<IRecipeWrapper> recipeIds;
 	private final IngredientRegistry ingredientRegistry;
 	@Deprecated
 	private final ImmutableList<IRecipeHandler> unsortedRecipeHandlers;
@@ -48,7 +58,7 @@ public class RecipeRegistry implements IRecipeRegistry {
 	private final ImmutableMap<String, IRecipeCategory> recipeCategoriesMap;
 	private final RecipeCategoryComparator recipeCategoryComparator;
 	private final Table<String, Object, IRecipeWrapper> wrapperMaps = new Table<>(new Object2ObjectOpenHashMap<>(), Reference2ObjectOpenHashMap::new); // used when removing recipes
-	private final Table<IRecipeCategory, Long, IRecipeWrapper> recipeWrappersByCategory = Table.hashBasedTable(); // used for getting recipes by ID
+	private final Map<IRecipeCategory, Long2ObjectMap<IRecipeWrapper>> recipeWrappersByCategory = new Object2ObjectOpenHashMap<>();
 	private final ListMultiMap<IRecipeCategory, IRecipeWrapper> recipeWrappersForCategories = new ListMultiMap<>();
 	private final RecipeMap recipeInputMap;
 	private final RecipeMap recipeOutputMap;
@@ -79,7 +89,15 @@ public class RecipeRegistry implements IRecipeRegistry {
 		this.recipeInputMap = new RecipeMap(recipeCategoryComparator, ingredientRegistry);
 		this.recipeOutputMap = new RecipeMap(recipeCategoryComparator, ingredientRegistry);
 
-		addRecipes(unsortedRecipes, recipes);
+		int recipeCount = recipes.getTotalSize() + unsortedRecipes.size();
+		this.recipeIds = new Object2LongOpenHashMap<>(recipeCount);
+		if (ingredientRegistry.getRegisteredIngredientTypes().contains(VanillaTypes.ITEM)) {
+			IIngredientHelper<ItemStack> itemHelper = ingredientRegistry.getIngredientHelper(VanillaTypes.ITEM);
+			if (itemHelper instanceof ItemStackHelper) {
+				((ItemStackHelper) itemHelper).reserveRecipeCache(recipeCount);
+			}
+		}
+		addRecipes(unsortedRecipes, recipes, recipeCount);
 
 		ImmutableListMultimap.Builder<IRecipeCategory, Object> recipeCatalystsBuilder = ImmutableListMultimap.builder();
 		ImmutableMultimap.Builder<String, String> categoriesForRecipeCatalystKeysBuilder = ImmutableMultimap.builder();
@@ -116,27 +134,21 @@ public class RecipeRegistry implements IRecipeRegistry {
 	private long calculateId(IRecipeCategory<?> category, Ingredients ingredients) {
 		long hash = 0;
 		for (IIngredientType<?> type : Internal.getIngredientRegistry().getCraftableIngredientTypes()) {
-			List<Object> ings = ingredients.getInputIngredients().get(type);
-			if (ings == null) {
-				continue;
-			}
-			for (Object ingredient : ings) {
-				if (ingredient == null) { // Looking at you, Techguns
-					continue;
+			for (List<?> slot : ingredients.getInputs(type)) {
+				for (Object ingredient : slot) {
+					if (ingredient != null) {
+						hash = (long) this.ingredientRegistry.getIngredientHelper(ingredient).getHash(ingredient) + hash * 31;
+					}
 				}
-				hash = (long) this.ingredientRegistry.getIngredientHelper(ingredient).getHash(ingredient) + hash * 31;
 			}
 		}
 		for (IIngredientType<?> type : Internal.getIngredientRegistry().getCraftableIngredientTypes()) {
-			List<Object> ings = ingredients.getOutputIngredients().get(type);
-			if (ings == null) {
-				continue;
-			}
-			for (Object ingredient : ings) {
-				if (ingredient == null) {
-					continue;
+			for (List<?> slot : ingredients.getOutputs(type)) {
+				for (Object ingredient : slot) {
+					if (ingredient != null) {
+						hash = (long) this.ingredientRegistry.getIngredientHelper(ingredient).getHash(ingredient) + hash * 31;
+					}
 				}
-				hash = (long) this.ingredientRegistry.getIngredientHelper(ingredient).getHash(ingredient) + hash * 31;
 			}
 		}
 		hash = category.getUid().hashCode() + hash * 31;
@@ -176,32 +188,156 @@ public class RecipeRegistry implements IRecipeRegistry {
 		return listBuilder.build();
 	}
 
-	private void addRecipes(List<Object> unsortedRecipes, ListMultiMap<String, Object> recipes) {
-		Collection<Map.Entry<String, List<Object>>> entries = recipes.entrySet();
-		if (Config.skipShowingProgressBar()) {
-			for (Map.Entry<String, List<Object>> entry : entries) {
-				String recipeCategoryUid = entry.getKey();
-				for (Object recipe : entry.getValue()) {
-					addRecipe(recipe, recipe.getClass(), recipeCategoryUid);
+	private void addRecipes(List<Object> unsortedRecipes, ListMultiMap<String, Object> recipes, int recipeCount) {
+		List<Object> allRecipes = new ArrayList<>(recipeCount);
+		List<String> recipeCategoryUids = new ArrayList<>(recipeCount);
+		for (Map.Entry<String, List<Object>> entry : recipes.entrySet()) {
+			String recipeCategoryUid = entry.getKey();
+			IRecipeCategory category = recipeCategoriesMap.get(recipeCategoryUid);
+			if (category != null && entry.getValue().size() > 16 && !Config.isRecipeCategoryDisabled(recipeCategoryUid)) {
+				recipeWrappersByCategory.computeIfAbsent(category, ignored -> new Long2ObjectOpenHashMap<>(entry.getValue().size()));
+			}
+			for (Object recipe : entry.getValue()) {
+				allRecipes.add(recipe);
+				recipeCategoryUids.add(recipeCategoryUid);
+			}
+		}
+		for (Object recipe : unsortedRecipes) {
+			allRecipes.add(recipe);
+			recipeCategoryUids.add(null);
+		}
+
+		ProgressManager.ProgressBar progressBar = Config.skipShowingProgressBar() ? null : ProgressManager.push("Loading recipes", recipeCount);
+		int workers = Math.min(Runtime.getRuntime().availableProcessors(), recipeCount / RECIPE_BATCH_SIZE);
+		ExecutorService executor = workers > 1 && Config.isRecipeLoadingParallel() ?
+			Executors.newFixedThreadPool(workers, new HEIThreadFactory("HEI Recipe Loader")) : null;
+		try {
+			if (executor == null) {
+				for (int i = 0; i < recipeCount; i++) {
+					if (progressBar != null) {
+						progressBar.step("");
+					}
+					Object recipe = allRecipes.get(i);
+					addRecipe(recipe, recipe.getClass(), recipeCategoryUids.get(i));
+				}
+				return;
+			}
+			List<Future<PreparedRecipe[]>> batches = new ArrayList<>(recipeCount / RECIPE_BATCH_SIZE + 1);
+			for (int start = 0; start < recipeCount; start += RECIPE_BATCH_SIZE) {
+				int from = start;
+				int to = Math.min(start + RECIPE_BATCH_SIZE, recipeCount);
+				batches.add(executor.submit(() -> {
+					PreparedRecipe[] prepared = new PreparedRecipe[to - from];
+					for (int i = from; i < to; i++) {
+						prepared[i - from] = prepareRecipe(allRecipes.get(i), recipeCategoryUids.get(i));
+					}
+					return prepared;
+				}));
+			}
+			int index = 0;
+			for (Future<PreparedRecipe[]> batch : batches) {
+				for (PreparedRecipe prepared : batch.get()) {
+					if (progressBar != null) {
+						progressBar.step("");
+					}
+					if (prepared != null) {
+						addPreparedRecipe(prepared);
+					} else {
+						Object recipe = allRecipes.get(index);
+						addRecipe(recipe, recipe.getClass(), recipeCategoryUids.get(index));
+					}
+					index++;
 				}
 			}
-			for (Object recipe : unsortedRecipes) {
-				addRecipe(recipe, recipe.getClass(), null);
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			throw new RuntimeException(e);
+		} catch (ExecutionException e) {
+			throw new RuntimeException(e.getCause());
+		} finally {
+			if (executor != null) {
+				executor.shutdownNow();
 			}
-		} else {
-			ProgressManager.ProgressBar progressBar = ProgressManager.push("Loading recipes", recipes.getTotalSize() + unsortedRecipes.size());
-			for (Map.Entry<String, List<Object>> entry : entries) {
-				String recipeCategoryUid = entry.getKey();
-				for (Object recipe : entry.getValue()) {
-					progressBar.step("");
-					addRecipe(recipe, recipe.getClass(), recipeCategoryUid);
+			if (progressBar != null) {
+				ProgressManager.pop(progressBar);
+			}
+		}
+	}
+
+	/**
+	 * Runs the plugin code for a recipe and resolves its ingredient ids without touching the registry's maps.
+	 *
+	 * @return null when the recipe is skipped, invalid or fails, so the loading thread adds it the normal way and logs why
+	 */
+	@Nullable
+	private PreparedRecipe prepareRecipe(Object recipe, @Nullable String recipeCategoryUid) {
+		try {
+			Class<?> recipeClass = recipe.getClass();
+			if (recipeCategoryUid == null) {
+				IRecipeHandler<Object> recipeHandler = getRecipeHandler(recipeClass, null);
+				if (recipeHandler == null) {
+					return null;
 				}
+				recipeCategoryUid = recipeHandler.getRecipeCategoryUid(recipe);
 			}
-			for (Object recipe : unsortedRecipes) {
-				progressBar.step("");
-				addRecipe(recipe, recipe.getClass(), null);
+			IRecipeCategory recipeCategory = recipeCategoriesMap.get(recipeCategoryUid);
+			if (recipeCategory == null || Config.isRecipeCategoryDisabled(recipeCategoryUid)) {
+				return null;
 			}
-			ProgressManager.pop(progressBar);
+			IRecipeHandler<Object> recipeHandler = getRecipeHandler(recipeClass, recipeCategoryUid);
+			IRecipeWrapper recipeWrapper;
+			if (recipeHandler != null) {
+				if (!recipeHandler.isRecipeValid(recipe)) {
+					return null;
+				}
+				recipeWrapper = recipeHandler.getRecipeWrapper(recipe);
+			} else if (recipe instanceof IRecipeWrapper) {
+				recipeWrapper = (IRecipeWrapper) recipe;
+			} else {
+				return null;
+			}
+			Ingredients ingredients = getIngredients(recipeWrapper);
+			List<String> inputKeys = new ArrayList<>();
+			List<String> outputKeys = new ArrayList<>();
+			//noinspection unchecked
+			ingredients.forEachInputIngredient((type, inputs) -> recipeInputMap.collectKeys(type, inputs, inputKeys));
+			//noinspection unchecked
+			ingredients.forEachOutputIngredient((type, outputs) -> recipeOutputMap.collectKeys(type, outputs, outputKeys));
+			return new PreparedRecipe(recipe, recipeCategory, recipeWrapper, inputKeys, outputKeys, calculateId(recipeCategory, ingredients));
+		} catch (RuntimeException | LinkageError e) {
+			return null;
+		}
+	}
+
+	private void addPreparedRecipe(PreparedRecipe prepared) {
+		IRecipeCategory recipeCategory = prepared.recipeCategory;
+		String recipeCategoryUid = recipeCategory.getUid();
+		// A recipe registered twice keeps its first wrapper
+		IRecipeWrapper recipeWrapper = wrapperMaps.get(recipeCategoryUid, prepared.recipe);
+		if (recipeWrapper == null) {
+			recipeWrapper = prepared.recipeWrapper;
+			wrapperMaps.put(recipeCategoryUid, prepared.recipe, recipeWrapper);
+		}
+		recipeInputMap.addRecipe(recipeWrapper, recipeCategory, prepared.inputKeys);
+		recipeOutputMap.addRecipe(recipeWrapper, recipeCategory, prepared.outputKeys);
+		addRecipeToCategory(recipeWrapper, recipeCategory, prepared.recipeId);
+	}
+
+	private static final class PreparedRecipe {
+		private final Object recipe;
+		private final IRecipeCategory recipeCategory;
+		private final IRecipeWrapper recipeWrapper;
+		private final List<String> inputKeys;
+		private final List<String> outputKeys;
+		private final long recipeId;
+
+		private PreparedRecipe(Object recipe, IRecipeCategory recipeCategory, IRecipeWrapper recipeWrapper, List<String> inputKeys, List<String> outputKeys, long recipeId) {
+			this.recipe = recipe;
+			this.recipeCategory = recipeCategory;
+			this.recipeWrapper = recipeWrapper;
+			this.inputKeys = inputKeys;
+			this.outputKeys = outputKeys;
+			this.recipeId = recipeId;
 		}
 	}
 
@@ -307,19 +443,18 @@ public class RecipeRegistry implements IRecipeRegistry {
 		Ingredients ingredients = getIngredients(recipeWrapper);
 
 		//noinspection unchecked
-		recipeInputMap.addRecipe(recipeWrapper, recipeCategory, ingredients.getInputIngredients());
+		ingredients.forEachInputIngredient((type, inputs) -> recipeInputMap.addRecipe(recipeWrapper, recipeCategory, type, inputs));
 		//noinspection unchecked
-		recipeOutputMap.addRecipe(recipeWrapper, recipeCategory, ingredients.getOutputIngredients());
+		ingredients.forEachOutputIngredient((type, outputs) -> recipeOutputMap.addRecipe(recipeWrapper, recipeCategory, type, outputs));
 
+		addRecipeToCategory(recipeWrapper, recipeCategory, calculateId(recipeCategory, ingredients));
+	}
+
+	private void addRecipeToCategory(IRecipeWrapper recipeWrapper, IRecipeCategory recipeCategory, long recipeId) {
 		recipeWrappersForCategories.put(recipeCategory, recipeWrapper);
-
-		long recipeId = calculateId(recipeCategory, ingredients);
 		recipeIds.put(recipeWrapper, recipeId);
-		recipeWrappersByCategory.put(recipeCategory, recipeId, recipeWrapper);
-
+		recipeWrappersByCategory.computeIfAbsent(recipeCategory, category -> new Long2ObjectOpenHashMap<>()).put(recipeId, recipeWrapper);
 		unhideRecipe(recipeWrapper, recipeCategory.getUid());
-
-		recipeCategoriesVisibleCache.clear();
 	}
 
 	public Ingredients getIngredients(IRecipeWrapper recipeWrapper) {
@@ -799,7 +934,8 @@ public class RecipeRegistry implements IRecipeRegistry {
 
 	@Nullable
 	public IRecipeWrapper getRecipeById(long id, IRecipeCategory recipeCategory) {
-		return recipeWrappersByCategory.get(recipeCategory, id);
+		Long2ObjectMap<IRecipeWrapper> wrappers = recipeWrappersByCategory.get(recipeCategory);
+		return wrappers == null ? null : wrappers.get(id);
 	}
 
 	public long getRecipeId(IRecipeWrapper recipe) {

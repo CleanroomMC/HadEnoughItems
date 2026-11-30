@@ -58,14 +58,14 @@ public final class ErrorUtil {
 		}
 
 		recipeInfoBuilder.append("\nOutputs:");
-		Set<IIngredientType> outputTypes = ingredients.getOutputIngredients().keySet();
+		Set<IIngredientType> outputTypes = ingredients.getOutputTypes();
 		for (IIngredientType<?> outputType : outputTypes) {
 			List<String> ingredientOutputInfo = getIngredientOutputInfo(outputType, ingredients);
 			recipeInfoBuilder.append('\n').append(outputType.getIngredientClass().getName()).append(": ").append(ingredientOutputInfo);
 		}
 
 		recipeInfoBuilder.append("\nInputs:");
-		Set<IIngredientType> inputTypes = ingredients.getInputIngredients().keySet();
+		Set<IIngredientType> inputTypes = ingredients.getInputTypes();
 		for (IIngredientType<?> inputType : inputTypes) {
 			List<String> ingredientInputInfo = getIngredientInputInfo(inputType, ingredients);
 			recipeInfoBuilder.append('\n').append(inputType.getIngredientClass().getName()).append(": ").append(ingredientInputInfo);

@@ -1,11 +1,11 @@
 package mezz.jei.plugins.vanilla.ingredients.fluid;
 
 import com.google.common.base.MoreObjects;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import mezz.jei.Internal;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.color.ColorGetter;
 import mezz.jei.config.Config;
+import mezz.jei.util.HashCache;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
@@ -20,11 +20,9 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import javax.annotation.Nullable;
 import java.awt.*;
 import java.util.Collections;
-import java.util.Map;
 
 public class FluidStackHelper implements IIngredientHelper<FluidStack> {
-	private final Map<FluidStack, Integer> hashCache = new Object2IntOpenHashMap<>();
-
+	private final HashCache<FluidStack> hashCache = new HashCache<>();
 
 	@Override
 	@Nullable
@@ -58,8 +56,9 @@ public class FluidStackHelper implements IIngredientHelper<FluidStack> {
 		if (ingredient.amount == 0) {
 			return 0;
 		}
-		if (hashCache.containsKey(ingredient)) {
-			return hashCache.get(ingredient);
+		long cachedHash = hashCache.getHash(ingredient);
+		if (cachedHash != Long.MIN_VALUE) {
+			return (int) cachedHash;
 		}
 		int hash = ingredient.amount * 31 + ingredient.getFluid().getName().hashCode();
 		hash = (hash * 31) + (ingredient.tag == null ? 0 : ingredient.tag.hashCode());

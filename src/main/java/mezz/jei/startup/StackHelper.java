@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
+import it.unimi.dsi.fastutil.HashCommon;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
@@ -37,13 +38,13 @@ public class StackHelper implements IStackHelper {
 	/**
 	 * Uids are cached during loading to improve startup performance.
 	 */
-	private final Map<UidMode, Map<ItemStack, String>> uidCache = new EnumMap<>(UidMode.class);
+	private final Map<UidMode, UidCache> uidCache = new EnumMap<>(UidMode.class);
 	private boolean uidCacheEnabled = true;
 
 	public StackHelper(ISubtypeRegistry subtypeRegistry) {
 		this.subtypeRegistry = subtypeRegistry;
 		for (UidMode mode : UidMode.values()) {
-			uidCache.put(mode, new Reference2ObjectOpenHashMap<>());
+			uidCache.put(mode, new UidCache());
 		}
 	}
 
@@ -51,9 +52,13 @@ public class StackHelper implements IStackHelper {
 		uidCacheEnabled = true;
 	}
 
+	public void reserveRecipeUids(int expected) {
+		uidCache.get(UidMode.NORMAL).reserve(expected);
+	}
+
 	public void disableUidCache() {
 		for (UidMode mode : UidMode.values()) {
-			uidCache.put(mode, new Reference2ObjectOpenHashMap<>());
+			uidCache.put(mode, new UidCache());
 		}
 		uidCacheEnabled = false;
 	}
@@ -345,7 +350,7 @@ public class StackHelper implements IStackHelper {
 			return Collections.emptyList();
 		}
 
-		List<ItemStack> allSubtypes = new ArrayList<>();
+		List<ItemStack> allSubtypes = stacks instanceof Collection ? new ArrayList<>(((Collection<?>) stacks).size()) : new ArrayList<>();
 		addSubtypesToList(allSubtypes, stacks);
 
 		if (isAllNulls(allSubtypes)) {
@@ -459,8 +464,9 @@ public class StackHelper implements IStackHelper {
 
 	public String getUniqueIdentifierForStack(ItemStack stack, UidMode mode) {
 		ErrorUtil.checkNotEmpty(stack, "stack");
-		if (uidCacheEnabled) {
-			String result = uidCache.get(mode).get(stack);
+		UidCache cache = uidCacheEnabled ? uidCache.get(mode) : null;
+		if (cache != null) {
+			String result = cache.get(stack);
 			if (result != null) {
 				return result;
 			}
@@ -473,18 +479,18 @@ public class StackHelper implements IStackHelper {
 			throw new IllegalStateException("Item has no registry name: " + stackInfo);
 		}
 
-		StringBuilder itemKey = new StringBuilder(itemName.toString());
+		String result = itemName.toString();
 
 		int metadata = stack.getMetadata();
 		if (mode != UidMode.WILDCARD && metadata != OreDictionary.WILDCARD_VALUE) {
 			String subtypeInfo = subtypeRegistry.getSubtypeInfo(stack);
 			if (subtypeInfo != null) {
 				if (!subtypeInfo.isEmpty()) {
-					itemKey.append(':').append(subtypeInfo);
+					result = result + ':' + subtypeInfo;
 				}
 			} else {
 				if (mode == UidMode.FULL) {
-					itemKey.append(':').append(metadata);
+					StringBuilder itemKey = new StringBuilder(result).append(':').append(metadata);
 
 					NBTTagCompound serializedNbt = stack.serializeNBT();
 					NBTTagCompound nbtTagCompound = serializedNbt.getCompoundTag("tag").copy();
@@ -497,17 +503,36 @@ public class StackHelper implements IStackHelper {
 					if (!nbtTagCompound.isEmpty()) {
 						itemKey.append(':').append(nbtTagCompound);
 					}
+					result = itemKey.toString();
 				} else if (stack.getHasSubtypes()) {
-					itemKey.append(':').append(metadata);
+					result = result + ':' + metadata;
 				}
 			}
 		}
 
-		String result = itemKey.toString();
-		if (uidCacheEnabled) {
-			uidCache.get(mode).put(stack, result);
+		if (cache != null) {
+			cache.put(stack, result);
 		}
 		return result;
+	}
+
+	private static final class UidCache extends Reference2ObjectOpenHashMap<ItemStack, String> {
+		@Override
+		public synchronized String get(Object stack) {
+			return super.get(stack);
+		}
+
+		@Override
+		public synchronized String put(ItemStack stack, String uid) {
+			return super.put(stack, uid);
+		}
+
+		private synchronized void reserve(int expected) {
+			int capacity = HashCommon.arraySize(size() + expected, f);
+			if (capacity > n) {
+				rehash(capacity);
+			}
+		}
 	}
 
 	public enum UidMode {

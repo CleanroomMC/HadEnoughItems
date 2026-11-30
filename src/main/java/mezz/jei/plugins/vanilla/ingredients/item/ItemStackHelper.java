@@ -1,12 +1,11 @@
 package mezz.jei.plugins.vanilla.ingredients.item;
 
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.recipe.IFocus;
 import mezz.jei.color.ColorGetter;
 import mezz.jei.startup.StackHelper;
 import mezz.jei.util.ErrorUtil;
+import mezz.jei.util.HashCache;
 import mezz.jei.util.Log;
 import net.minecraft.block.Block;
 import net.minecraft.client.resources.I18n;
@@ -26,19 +25,36 @@ import javax.annotation.Nullable;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 public class ItemStackHelper implements IIngredientHelper<ItemStack> {
 	private final StackHelper stackHelper;
-	private final Object2IntMap<ItemStack> hashCache = new Object2IntOpenHashMap<>();
+	private final HashCache<ItemStack> hashCache = new HashCache<>();
 
 	public ItemStackHelper(StackHelper stackHelper) {
 		this.stackHelper = stackHelper;
 	}
 
+	public void reserveRecipeCache(int recipeCount) {
+		int expected = recipeCount * 2;
+		stackHelper.reserveRecipeUids(expected);
+		hashCache.reserve(expected);
+	}
+
 	@Override
-	public List<ItemStack> expandSubtypes(List<ItemStack> contained) {
-		return stackHelper.getAllSubtypes(contained);
+	public List<ItemStack> expandSubtypes(@Nullable List<ItemStack> contained) {
+		if (contained == null) {
+			return Collections.emptyList();
+		}
+
+		// Plain stacks need no expanding, so return them as they are instead of copying them
+		for (Object ingredient : contained) {
+			if (!(ingredient instanceof ItemStack) || ((ItemStack) ingredient).isEmpty() || ((ItemStack) ingredient).getItemDamage() == OreDictionary.WILDCARD_VALUE) {
+				return stackHelper.getAllSubtypes(contained);
+			}
+		}
+		return contained;
 	}
 
 	@Override
@@ -83,9 +99,9 @@ public class ItemStackHelper implements IIngredientHelper<ItemStack> {
 
 	@Override
 	public int getHash(ItemStack ingredient) {
-		Integer cachedHash = hashCache.get(ingredient);
-		if (cachedHash != null) {
-			return cachedHash;
+		long cachedHash = hashCache.getHash(ingredient);
+		if (cachedHash != Long.MIN_VALUE) {
+			return (int) cachedHash;
 		}
 		int hash = ingredient.getCount() * 31 + ingredient.getItemDamage();
 		hash = hash * 31 + ingredient.getItem().getRegistryName().hashCode();

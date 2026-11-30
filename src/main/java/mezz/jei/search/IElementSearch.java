@@ -5,6 +5,7 @@ import net.minecraft.util.NonNullList;
 
 import java.util.Collection;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 
 public interface IElementSearch {
 
@@ -18,5 +19,15 @@ public interface IElementSearch {
 
     @SuppressWarnings("unused") // used for debugging
     void logStatistics();
+
+    default CompletableFuture<Void> whenBuilt() {
+        return CompletableFuture.completedFuture(null);
+    }
+
+    default void block() {
+    }
+
+    default void cancel() {
+    }
 
 }

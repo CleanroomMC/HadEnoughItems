@@ -4,7 +4,6 @@ import mezz.jei.config.Config;
 import mezz.jei.api.search.ISearchIndex;
 import mezz.jei.api.search.ISearchIndexBuilder;
 import mezz.jei.gui.ingredients.IIngredientListElement;
-import mezz.jei.ingredients.IngredientFilter;
 import mezz.jei.util.LoggedTimer;
 import net.minecraft.util.NonNullList;
 import net.minecraftforge.fml.common.ProgressManager;
@@ -14,19 +13,17 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.Set;
 
-public class PrefixedSearchable implements ISearchable<IIngredientListElement<?>>, IBuildable {
+/**
+ * Indexes one prefix's strings. Submits fill the builder until {@link #build()} bakes it into the search index,
+ * and go straight to the index afterwards.
+ */
+public class PrefixedSearchable implements ISearchable<IIngredientListElement<?>> {
 
     protected final ISearchIndexBuilder<IIngredientListElement<?>> searchIndexBuilder;
     protected final PrefixInfo prefixInfo;
 
-    /**
-     * Null until {@link #build()} bakes the builder's contents.
-     * Submits that arrive afterwards go straight to the index, which handles them itself.
-     */
     @Nullable
     protected volatile ISearchIndex<IIngredientListElement<?>> searchIndex;
-
-    protected LoggedTimer timer;
 
     public PrefixedSearchable(ISearchIndexBuilder<IIngredientListElement<?>> searchIndexBuilder, PrefixInfo prefixInfo) {
         this.searchIndexBuilder = searchIndexBuilder;
@@ -47,14 +44,12 @@ public class PrefixedSearchable implements ISearchable<IIngredientListElement<?>
         return prefixInfo.getMode();
     }
 
-    @Override
     public void submit(IIngredientListElement<?> ingredient) {
         if (prefixInfo.getMode() == Config.SearchMode.DISABLED) {
             return;
         }
-        Collection<String> strings = prefixInfo.getStrings(ingredient);
         ISearchIndex<IIngredientListElement<?>> index = this.searchIndex;
-        for (String string : strings) {
+        for (String string : prefixInfo.getStrings(ingredient)) {
             if (index == null) {
                 searchIndexBuilder.put(string, ingredient);
             } else {
@@ -63,38 +58,38 @@ public class PrefixedSearchable implements ISearchable<IIngredientListElement<?>
         }
     }
 
-    @Override
+    /**
+     * Indexes and builds at once when nothing is built yet, otherwise adds the ingredients to the built index.
+     */
     public void submitAll(NonNullList<IIngredientListElement> ingredients) {
         if (prefixInfo.getMode() == Config.SearchMode.DISABLED) {
             return;
         }
-        if (IngredientFilter.firstBuild) {
-            start();
+        if (this.searchIndex == null) {
+            LoggedTimer timer = new LoggedTimer();
+            timer.start("Building [" + prefixInfo.getDesc() + "] search index");
             ProgressManager.ProgressBar progressBar = null;
-            if (!IngredientFilter.rebuild) {
+            if (!Config.skipShowingProgressBar()) {
                 long modNameCount = ingredients.stream()
                         .map(IIngredientListElement::getModNameForSorting)
                         .distinct()
                         .count();
-                if (!Config.skipShowingProgressBar()) {
-                    progressBar = ProgressManager.push("Indexing ingredients", (int) modNameCount);
-                }
+                progressBar = ProgressManager.push("Indexing ingredients", (int) modNameCount);
             }
             String currentModName = null;
             for (IIngredientListElement ingredient : ingredients) {
-                String modname = ingredient.getModNameForSorting();
-                if (!Objects.equals(currentModName, modname)) {
-                    currentModName = modname;
-                    if (progressBar != null) {
-                        progressBar.step(modname);
-                    }
+                String modName = ingredient.getModNameForSorting();
+                if (progressBar != null && !Objects.equals(currentModName, modName)) {
+                    currentModName = modName;
+                    progressBar.step(modName);
                 }
                 submit(ingredient);
             }
             if (progressBar != null) {
                 ProgressManager.pop(progressBar);
             }
-            stop();
+            build();
+            timer.stop();
         } else {
             ProgressManager.ProgressBar progressBar = ProgressManager.push("Adding ingredients at runtime", ingredients.size());
             for (IIngredientListElement ingredient : ingredients) {
@@ -103,6 +98,20 @@ public class PrefixedSearchable implements ISearchable<IIngredientListElement<?>
             }
             ProgressManager.pop(progressBar);
         }
+    }
+
+    /**
+     * Completes everything still pending on the calling thread and builds the index. Called on the client thread,
+     * once no other thread is building.
+     */
+    public void finish() {
+        build();
+    }
+
+    /**
+     * Stops any work still pending, for a search that is being replaced.
+     */
+    public void cancel() {
     }
 
     @Override
@@ -121,29 +130,9 @@ public class PrefixedSearchable implements ISearchable<IIngredientListElement<?>
         }
     }
 
-    /**
-     * Bakes everything submitted so far into the search index. Idempotent:
-     * once built, later submits are handled by the index itself.
-     */
-    @Override
-    public void build() {
+    protected void build() {
         if (this.searchIndex == null) {
             this.searchIndex = this.searchIndexBuilder.build();
-        }
-    }
-
-    @Override
-    public void start() {
-        this.timer = new LoggedTimer();
-        this.timer.start("Building [" + prefixInfo.getDesc() + "] search index");
-    }
-
-    @Override
-    public void stop() {
-        build();
-        if (this.timer != null) {
-            this.timer.stop();
-            this.timer = null;
         }
     }
 

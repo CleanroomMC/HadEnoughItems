@@ -14,7 +14,6 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextFormatting;
@@ -200,6 +199,17 @@ public class GuiIngredient<T> extends Gui implements IGuiIngredient<T> {
 		setTooltipCallbacks(tooltipCallback == null ? Collections.emptyList() : Collections.singletonList(tooltipCallback));
 	}
 
+	/**
+	 * Runs this slot's tooltip callbacks for one of its ingredients, which may be an alternative
+	 * other than the displayed one.
+	 */
+	@SuppressWarnings("unchecked")
+	public void applyTooltipCallbacks(Object ingredient, List<String> tooltip) {
+		for (ITooltipCallback<T> tooltipCallback : this.tooltipCallbacks) {
+			tooltipCallback.onTooltip(slotIndex, input, (T) ingredient, tooltip);
+		}
+	}
+
 	public void draw(Minecraft minecraft, int xOffset, int yOffset) {
 		cycleTimer.onDraw();
 
@@ -251,21 +261,11 @@ public class GuiIngredient<T> extends Gui implements IGuiIngredient<T> {
 		try {
 			GlStateManager.disableDepth();
 
-			RenderHelper.disableStandardItemLighting();
-			drawRect(xOffset + rect.x + xPadding,
-				yOffset + rect.y + yPadding,
-				xOffset + rect.x + rect.width - xPadding,
-				yOffset + rect.y + rect.height - yPadding,
-				0x7FFFFFFF);
-			GlStateManager.color(1f, 1f, 1f, 1f);
-
 			ITooltipFlag.TooltipFlags tooltipFlag = minecraft.gameSettings.advancedItemTooltips ? ITooltipFlag.TooltipFlags.ADVANCED : ITooltipFlag.TooltipFlags.NORMAL;
 			List<String> tooltip = ingredientRenderer.getTooltip(minecraft, value, tooltipFlag);
 			tooltip = ForgeModIdHelper.getInstance().addModNameToIngredientTooltip(tooltip, value, ingredientHelper);
 
-			for (ITooltipCallback<T> tooltipCallback : this.tooltipCallbacks) {
-				tooltipCallback.onTooltip(slotIndex, input, value, tooltip);
-			}
+			applyTooltipCallbacks(value, tooltip);
 
 			FontRenderer fontRenderer = ingredientRenderer.getFontRenderer(minecraft, value);
 			ItemStack tooltipStack = ItemStack.EMPTY;

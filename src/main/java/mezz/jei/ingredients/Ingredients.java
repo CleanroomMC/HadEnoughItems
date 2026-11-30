@@ -1,6 +1,8 @@
 package mezz.jei.ingredients;
 
-import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectMap;
+import it.unimi.dsi.fastutil.objects.ObjectIterator;
 import mezz.jei.Internal;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.IIngredientRegistry;
@@ -11,10 +13,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
 
 public class Ingredients implements IIngredients {
-	private final Map<IIngredientType, List<List>> inputs = new Reference2ObjectOpenHashMap<>();
-	private final Map<IIngredientType, List<List>> outputs = new Reference2ObjectOpenHashMap<>();
+	private final Reference2ObjectArrayMap<IIngredientType, List<List>> inputs = new Reference2ObjectArrayMap<>();
+	private final Reference2ObjectArrayMap<IIngredientType, List<List>> outputs = new Reference2ObjectArrayMap<>();
 
 	@Override
 	public <T> void setInput(IIngredientType<T> ingredientType, T input) {
@@ -33,7 +37,7 @@ public class Ingredients implements IIngredients {
 	public <T> void setInputLists(IIngredientType<T> ingredientType, List<List<T>> inputs) {
 		IIngredientRegistry ingredientRegistry = Internal.getIngredientRegistry();
 		IIngredientHelper<T> ingredientHelper = ingredientRegistry.getIngredientHelper(ingredientType);
-		List<List> expandedInputs = new ArrayList<>();
+		List<List> expandedInputs = new ArrayList<>(inputs.size());
 		for (List<T> input : inputs) {
 			List<T> itemStacks = ingredientHelper.expandSubtypes(input);
 			expandedInputs.add(itemStacks);
@@ -54,7 +58,7 @@ public class Ingredients implements IIngredients {
 	public <T> void setInputs(IIngredientType<T> ingredientType, List<T> inputs) {
 		IIngredientRegistry ingredientRegistry = Internal.getIngredientRegistry();
 		IIngredientHelper<T> ingredientHelper = ingredientRegistry.getIngredientHelper(ingredientType);
-		List<List> expandedInputs = new ArrayList<>();
+		List<List> expandedInputs = new ArrayList<>(inputs.size());
 		for (T input : inputs) {
 			List<T> expandedInput = ingredientHelper.expandSubtypes(Collections.singletonList(input));
 			expandedInputs.add(expandedInput);
@@ -87,7 +91,7 @@ public class Ingredients implements IIngredients {
 	public <T> void setOutputs(IIngredientType<T> ingredientType, List<T> outputs) {
 		IIngredientRegistry ingredientRegistry = Internal.getIngredientRegistry();
 		IIngredientHelper<T> ingredientHelper = ingredientRegistry.getIngredientHelper(ingredientType);
-		List<List> expandedOutputs = new ArrayList<>();
+		List<List> expandedOutputs = new ArrayList<>(outputs.size());
 		for (T output : outputs) {
 			List<T> expandedOutput = ingredientHelper.expandSubtypes(Collections.singletonList(output));
 			expandedOutputs.add(expandedOutput);
@@ -108,7 +112,7 @@ public class Ingredients implements IIngredients {
 	public <T> void setOutputLists(IIngredientType<T> ingredientType, List<List<T>> outputs) {
 		IIngredientRegistry ingredientRegistry = Internal.getIngredientRegistry();
 		IIngredientHelper<T> ingredientHelper = ingredientRegistry.getIngredientHelper(ingredientType);
-		List<List> expandedOutputs = new ArrayList<>();
+		List<List> expandedOutputs = new ArrayList<>(outputs.size());
 		for (List<T> output : outputs) {
 			List<T> itemStacks = ingredientHelper.expandSubtypes(output);
 			expandedOutputs.add(itemStacks);
@@ -162,26 +166,47 @@ public class Ingredients implements IIngredients {
 	}
 
 	public Map<IIngredientType, List> getInputIngredients() {
-		Map<IIngredientType, List> inputIngredients = new Reference2ObjectOpenHashMap<>();
-		for (Map.Entry<IIngredientType, List<List>> entry : inputs.entrySet()) {
-			List<Object> flatIngredients = new ArrayList<>();
-			for (List ingredients : entry.getValue()) {
-				flatIngredients.addAll(ingredients);
-			}
-			inputIngredients.put(entry.getKey(), flatIngredients);
-		}
+		Map<IIngredientType, List> inputIngredients = new Reference2ObjectArrayMap<>(inputs.size());
+		forEachFlattened(inputs, inputIngredients::put);
 		return inputIngredients;
 	}
 
 	public Map<IIngredientType, List> getOutputIngredients() {
-		Map<IIngredientType, List> outputIngredients = new Reference2ObjectOpenHashMap<>();
-		for (Map.Entry<IIngredientType, List<List>> entry : outputs.entrySet()) {
-			List<Object> flatIngredients = new ArrayList<>();
-			for (List ingredients : entry.getValue()) {
-				flatIngredients.addAll(ingredients);
-			}
-			outputIngredients.put(entry.getKey(), flatIngredients);
-		}
+		Map<IIngredientType, List> outputIngredients = new Reference2ObjectArrayMap<>(outputs.size());
+		forEachFlattened(outputs, outputIngredients::put);
 		return outputIngredients;
+	}
+
+	public Set<IIngredientType> getInputTypes() {
+		return inputs.keySet();
+	}
+
+	public Set<IIngredientType> getOutputTypes() {
+		return outputs.keySet();
+	}
+
+	public void forEachInputIngredient(BiConsumer<IIngredientType, List> consumer) {
+		forEachFlattened(inputs, consumer);
+	}
+
+	public void forEachOutputIngredient(BiConsumer<IIngredientType, List> consumer) {
+		forEachFlattened(outputs, consumer);
+	}
+
+	private static void forEachFlattened(Reference2ObjectArrayMap<IIngredientType, List<List>> ingredients, BiConsumer<IIngredientType, List> consumer) {
+		ObjectIterator<Reference2ObjectMap.Entry<IIngredientType, List<List>>> entries = ingredients.reference2ObjectEntrySet().fastIterator();
+		while (entries.hasNext()) {
+			Reference2ObjectMap.Entry<IIngredientType, List<List>> entry = entries.next();
+			List<List> slots = entry.getValue();
+			int size = 0;
+			for (List slot : slots) {
+				size += slot.size();
+			}
+			List<Object> flatIngredients = new ArrayList<>(size);
+			for (List slot : slots) {
+				flatIngredients.addAll(slot);
+			}
+			consumer.accept(entry.getKey(), flatIngredients);
+		}
 	}
 }
