@@ -194,6 +194,8 @@ config.jei.advanced.asyncSearchTreeBuilding.comment=Builds search trees on multi
 
 config.jei.advanced.parallelPluginRegistration=Parallel Plugin Registration
 config.jei.advanced.parallelPluginRegistration.comment=Registers mod plugins on multiple threads concurrently, turn this off if a mod plugin crashes or misbehaves when loading HEI
+config.jei.advanced.parallelRecipeLoading=Parallel Recipe Loading
+config.jei.advanced.parallelRecipeLoading.comment=Prepares recipes on multiple threads concurrently, turn this off if a mod's recipes crash or go missing when loading HEI
 
 config.jei.advanced.addBookmarksToFront=Prepend New Bookmarks
 config.jei.advanced.addBookmarksToFront.comment=When enabled, adds new bookmarks to the front of the bookmark list

@@ -36,6 +36,12 @@ public class ItemStackHelper implements IIngredientHelper<ItemStack> {
 		this.stackHelper = stackHelper;
 	}
 
+	public void reserveRecipeCache(int recipeCount) {
+		int expected = recipeCount * 2;
+		stackHelper.reserveRecipeUids(expected);
+		hashCache.reserve(expected);
+	}
+
 	@Override
 	public List<ItemStack> expandSubtypes(@Nullable List<ItemStack> contained) {
 		if (contained == null) {

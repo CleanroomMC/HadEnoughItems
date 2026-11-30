@@ -18,6 +18,7 @@ public class ConfigValues {
 	public boolean ultraLowMemoryUsage = false;
 	public boolean asyncSearchTreeBuilding = true;
 	public boolean parallelPluginRegistration = true;
+	public boolean parallelRecipeLoading = true;
 	public boolean addBookmarksToFront = false;
 	public GiveMode giveMode = GiveMode.MOUSE_PICKUP;
 	public String modNameFormat = Config.parseFriendlyModNameFormat(Config.defaultModNameFormatFriendly);

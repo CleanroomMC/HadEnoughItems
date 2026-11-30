@@ -1,5 +1,6 @@
 package mezz.jei.util;
 
+import it.unimi.dsi.fastutil.HashCommon;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 
 public final class HashCache<K> extends Object2IntOpenHashMap<K> {
@@ -15,6 +16,13 @@ public final class HashCache<K> extends Object2IntOpenHashMap<K> {
 	@Override
 	public synchronized int put(K key, int hash) {
 		return super.put(key, hash);
+	}
+
+	public synchronized void reserve(int expected) {
+		int capacity = HashCommon.arraySize(size() + expected, f);
+		if (capacity > n) {
+			rehash(capacity);
+		}
 	}
 
 }

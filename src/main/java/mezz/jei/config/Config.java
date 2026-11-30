@@ -255,6 +255,10 @@ public final class Config {
 	public static boolean isPluginRegistrationParallel() {
 		return values.parallelPluginRegistration;
 	}
+
+	public static boolean isRecipeLoadingParallel() {
+		return values.parallelRecipeLoading;
+	}
 	
 	public static boolean isAddingBookmarksToFront() {
 		return values.addBookmarksToFront;
@@ -608,6 +612,7 @@ public final class Config {
 		values.asyncSearchTreeBuilding = config.getBoolean(CATEGORY_ADVANCED, "asyncSearchTreeBuilding", defaultValues.asyncSearchTreeBuilding);
 
 		values.parallelPluginRegistration = config.getBoolean(CATEGORY_ADVANCED, "parallelPluginRegistration", defaultValues.parallelPluginRegistration);
+		values.parallelRecipeLoading = config.getBoolean(CATEGORY_ADVANCED, "parallelRecipeLoading", defaultValues.parallelRecipeLoading);
 
 		values.addBookmarksToFront = config.getBoolean(CATEGORY_ADVANCED, "addBookmarksToFront", defaultValues.addBookmarksToFront);
 
