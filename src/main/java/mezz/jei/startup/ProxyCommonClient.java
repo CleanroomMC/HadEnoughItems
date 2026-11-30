@@ -136,7 +136,7 @@ public class ProxyCommonClient extends ProxyCommon {
 		NetworkManager networkManager = event.getManager();
 		Config.syncWorldConfig(networkManager);
 		MinecraftForge.EVENT_BUS.post(new PlayerJoinedWorldEvent());
-		Internal.getIngredientFilter().block();
+		Minecraft.getMinecraft().addScheduledTask(() -> Internal.getIngredientFilter().block());
 	}
 
 	private static void reloadItemList() {

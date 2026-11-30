@@ -191,6 +191,8 @@ config.jei.search.searchStrippedDiacritics.comment=Includes stripped diacritics 
 
 config.jei.advanced.asyncSearchTreeBuilding=Async Search Tree Building
 config.jei.advanced.asyncSearchTreeBuilding.comment=Builds search trees on multiple threads concurrently, turn this off if you're experiencing extremely high load on your CPU when loading HEI
+config.jei.advanced.tickedSearchTreeBuilding=Ticked Search Tree Building
+config.jei.advanced.tickedSearchTreeBuilding.comment=Builds synchronous search trees, such as tooltip trees, a few ms per tick after the game loads. Searching them finds nothing until they are done
 
 config.jei.advanced.parallelPluginRegistration=Parallel Plugin Registration
 config.jei.advanced.parallelPluginRegistration.comment=Registers mod plugins on multiple threads concurrently, turn this off if a mod plugin crashes or misbehaves when loading HEI

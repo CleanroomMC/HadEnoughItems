@@ -127,6 +127,9 @@ public class JeiStarter {
 			if (reuseFilter) {
 				return null;
 			}
+			if (Internal.hasIngredientFilter()) {
+				Internal.getIngredientFilter().cancelBuilds();
+			}
 			LoggedTimer filterTimer = new LoggedTimer();
 			filterTimer.start("Building ingredient filter and search trees");
 			IngredientFilter filter = new IngredientFilter(blacklist, IngredientListElementFactory.createBaseList(ingredientRegistry, modIdHelper),
