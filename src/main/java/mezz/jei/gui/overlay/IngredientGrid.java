@@ -189,7 +189,7 @@ public class IngredientGrid implements IShowsRecipeFocuses {
 						if (expandedGroup != null) {
 							String hint = net.minecraft.util.text.TextFormatting.YELLOW
 								+ mezz.jei.util.Translator.translateToLocal("hei.tooltip.collapsed.collapse");
-							hovered.drawTooltip(minecraft, mouseX, mouseY, java.util.Collections.singletonList(hint));
+							hovered.drawTooltip(minecraft, mouseX, mouseY, tooltip -> tooltip.add(hint));
 						} else {
 							hovered.drawTooltip(minecraft, mouseX, mouseY);
 						}

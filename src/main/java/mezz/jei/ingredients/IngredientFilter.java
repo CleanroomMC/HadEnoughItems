@@ -35,9 +35,6 @@ import mezz.jei.util.Translator;
 
 public class IngredientFilter implements IIngredientFilter, IIngredientGridSource {
 
-	public static boolean firstBuild = true;
-	public static boolean rebuild = false;
-
 	private final List<IIngredientGridSource.Listener> listeners = new ArrayList<>();
 	private final List<Runnable> collapsedStateListeners = new ArrayList<>();
 
@@ -80,10 +77,8 @@ public class IngredientFilter implements IIngredientFilter, IIngredientGridSourc
 			ISearchIndexBuilderFactory searchIndexBuilderFactory) {
 		this.blacklist = blacklist;
 		this.searchIndexBuilderFactory = searchIndexBuilderFactory;
-		firstBuild = true;
 		this.elementSearch = Config.isUltraLowMemoryMode() ? new ElementSearchLowMem() : new ElementSearch(searchIndexBuilderFactory);
 		this.elementSearch.addAll(ingredients);
-		firstBuild = false;
 	}
 
 	public void logStatistics() {
@@ -125,17 +120,22 @@ public class IngredientFilter implements IIngredientFilter, IIngredientGridSourc
 	 * Does what {@link #block()} does once the asynchronous build is done, without waiting for it.
 	 */
 	public void blockWhenBuilt() {
-		AsyncPrefixedSearchable.afterBuild(() -> Minecraft.getMinecraft().addScheduledTask(() -> {
+		this.elementSearch.whenBuilt().thenRun(() -> Minecraft.getMinecraft().addScheduledTask(() -> {
 			if (Internal.getIngredientFilter() == this) {
 				block();
 			}
 		}));
 	}
 
+	/**
+	 * Stops building the search trees, for a filter that is being replaced.
+	 */
+	public void cancelBuilds() {
+		this.elementSearch.cancel();
+	}
+
 	public void block() {
-		if (this.elementSearch instanceof ElementSearch) {
-			((ElementSearch) this.elementSearch).block();
-		}
+		this.elementSearch.block();
 		this.afterBlock = true;
 		if (this.delegatedActions != null) {
 			Minecraft.getMinecraft().addScheduledTask(() -> {
@@ -269,19 +269,14 @@ public class IngredientFilter implements IIngredientFilter, IIngredientGridSourc
 	public void modesChanged() {
 		this.invalidateCache();
 		if (Config.doesSearchTreeNeedReload()) {
-			firstBuild = true;
-			rebuild = true;
 			this.afterBlock = false;
 			NonNullList<IIngredientListElement> ingredients = NonNullList.from(null, this.elementSearch.getAllIngredients().toArray(new IIngredientListElement[0]));
+			this.elementSearch.cancel();
 			this.elementSearch = Config.isUltraLowMemoryMode() ? new ElementSearchLowMem() : new ElementSearch(searchIndexBuilderFactory);
 			ingredients.sort(IngredientListElementComparator.INSTANCE);
 			this.elementSearch.addAll(ingredients);
 			// make sure search tree finishes building before gameplay resumes
-			if (this.elementSearch instanceof ElementSearch) {
-				((ElementSearch) this.elementSearch).block();
-			}
-			firstBuild = false;
-			rebuild = false;
+			this.elementSearch.block();
 			this.afterBlock = true;
 		}
 		updateHidden();

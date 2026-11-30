@@ -4,6 +4,9 @@ import mezz.jei.util.Log;
 import net.minecraft.inventory.Container;
 
 import com.google.common.collect.ImmutableTable;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
 import mezz.jei.api.recipe.transfer.IRecipeTransferInfo;
@@ -20,13 +23,24 @@ import java.util.Map;
 
 public class RecipeTransferRegistry implements IRecipeTransferRegistry {
 	private final Table<Class, String, IRecipeTransferHandler> recipeTransferHandlers = Table.hashBasedTable();
-	private final Table<Class<?>, String, Integer> outputSlotOverrides = Table.hashBasedTable();
+	private final Map<Class<? extends Container>, Object2IntMap<String>> outputSlotOverrides = new Reference2ObjectOpenHashMap<>();
 	private final StackHelper stackHelper;
 	private final IRecipeTransferHandlerHelper handlerHelper;
 
 	public RecipeTransferRegistry(StackHelper stackHelper, IRecipeTransferHandlerHelper handlerHelper) {
 		this.stackHelper = stackHelper;
 		this.handlerHelper = handlerHelper;
+	}
+
+	public void mergeFrom(RecipeTransferRegistry registry) {
+		for (Class containerClass : registry.recipeTransferHandlers.rowKeySet()) {
+			recipeTransferHandlers.getRow(containerClass).putAll(registry.recipeTransferHandlers.getRow(containerClass));
+		}
+		for (Map.Entry<Class<? extends Container>, Object2IntMap<String>> row : registry.outputSlotOverrides.entrySet()) {
+			for (Object2IntMap.Entry<String> entry : row.getValue().object2IntEntrySet()) {
+				overrideOutputSlot(row.getKey(), entry.getKey(), entry.getIntValue());
+			}
+		}
 	}
 
 	@Override
@@ -84,20 +98,21 @@ public class RecipeTransferRegistry implements IRecipeTransferRegistry {
 		ErrorUtil.checkNotNull(containerClass, "containerClass");
 		ErrorUtil.checkNotNull(recipeCategoryUid, "recipeCategoryUid");
 
-		Integer existed = outputSlotOverrides.get(containerClass, recipeCategoryUid);
-		if (existed == null || existed >= 0) {
-			this.outputSlotOverrides.put(containerClass, recipeCategoryUid, outputSlot);
+		// A negative override blocks any later one
+		Object2IntMap<String> overrides = outputSlotOverrides.computeIfAbsent(containerClass, k -> new Object2IntOpenHashMap<>());
+		if (overrides.getInt(recipeCategoryUid) >= 0) {
+			overrides.put(recipeCategoryUid, outputSlot);
 		}
 	}
 
 	@SuppressWarnings("rawtypes")
 	public ImmutableTable<Class, String, IRecipeTransferHandler> getRecipeTransferHandlers() {
 
-		for (Class<?> containerClass : outputSlotOverrides.rowKeySet()) {
-			Map<String, Integer> handlersByCategory = outputSlotOverrides.getRow(containerClass);
-			for (Map.Entry<String, Integer> entry : handlersByCategory.entrySet()) {
+		for (Map.Entry<Class<? extends Container>, Object2IntMap<String>> row : outputSlotOverrides.entrySet()) {
+			Class<? extends Container> containerClass = row.getKey();
+			for (Object2IntMap.Entry<String> entry : row.getValue().object2IntEntrySet()) {
 				String recipeCategoryId = entry.getKey();
-				int outputSlotOverride = entry.getValue();
+				int outputSlotOverride = entry.getIntValue();
 
 				IRecipeTransferHandler<?> handler = recipeTransferHandlers.get(containerClass, recipeCategoryId);
 				if (handler instanceof BasicRecipeTransferHandler) {

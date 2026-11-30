@@ -251,6 +251,18 @@ public final class Config {
 	public static boolean isSearchTreeBuildingAsync() {
 		return values.asyncSearchTreeBuilding;
 	}
+
+	public static boolean isBuildingSearchTreesOverTicks() {
+		return values.tickedSearchTreeBuilding;
+	}
+
+	public static boolean isPluginRegistrationParallel() {
+		return values.parallelPluginRegistration;
+	}
+
+	public static boolean isRecipeLoadingParallel() {
+		return values.parallelRecipeLoading;
+	}
 	
 	public static boolean isAddingBookmarksToFront() {
 		return values.addBookmarksToFront;
@@ -606,6 +618,10 @@ public final class Config {
 		values.ultraLowMemoryUsage = config.getBoolean(CATEGORY_ADVANCED, "ultraLowMemoryUsage", defaultValues.ultraLowMemoryUsage);
 
 		values.asyncSearchTreeBuilding = config.getBoolean(CATEGORY_ADVANCED, "asyncSearchTreeBuilding", defaultValues.asyncSearchTreeBuilding);
+		values.tickedSearchTreeBuilding = config.getBoolean(CATEGORY_ADVANCED, "tickedSearchTreeBuilding", defaultValues.tickedSearchTreeBuilding);
+
+		values.parallelPluginRegistration = config.getBoolean(CATEGORY_ADVANCED, "parallelPluginRegistration", defaultValues.parallelPluginRegistration);
+		values.parallelRecipeLoading = config.getBoolean(CATEGORY_ADVANCED, "parallelRecipeLoading", defaultValues.parallelRecipeLoading);
 
 		values.addBookmarksToFront = config.getBoolean(CATEGORY_ADVANCED, "addBookmarksToFront", defaultValues.addBookmarksToFront);
 

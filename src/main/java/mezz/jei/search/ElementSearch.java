@@ -17,11 +17,13 @@ import java.io.PrintWriter;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 
 public class ElementSearch implements IElementSearch {
 
     private final Map<PrefixInfo, PrefixedSearchable> prefixedSearchables = new Reference2ObjectArrayMap<>();
     private final CombinedSearchables<IIngredientListElement<?>> combinedSearchables = new CombinedSearchables<>();
+    private final IndexBuildQueue buildQueue;
 
     private boolean loggedStatistics = false;
 
@@ -33,9 +35,7 @@ public class ElementSearch implements IElementSearch {
             // https://github.com/CleanroomMC/HadEnoughItems/issues/141
             async = false;
         }
-        if (async) {
-            AsyncPrefixedSearchable.startService();
-        }
+        this.buildQueue = new IndexBuildQueue(async);
 
         ISearchIndexBuilder<IIngredientListElement<?>> indexBuilder = PrefixInfo.NO_PREFIX.createIndexBuilder(searchIndexBuilderFactory);
         PrefixedSearchable searchable = new PrefixedSearchable(indexBuilder, PrefixInfo.NO_PREFIX);
@@ -44,25 +44,40 @@ public class ElementSearch implements IElementSearch {
 
         for (PrefixInfo prefixInfo : PrefixInfo.all()) {
             indexBuilder = prefixInfo.createIndexBuilder(searchIndexBuilderFactory);
-            searchable = async && prefixInfo.isAsyncable() ? new AsyncPrefixedSearchable(indexBuilder, prefixInfo) : new PrefixedSearchable(indexBuilder, prefixInfo);
+            if (async && prefixInfo.isAsyncable()) {
+                searchable = new AsyncPrefixedSearchable(indexBuilder, prefixInfo, buildQueue);
+            } else if (Config.isBuildingSearchTreesOverTicks()) {
+                searchable = new TickedPrefixedSearchable(indexBuilder, prefixInfo, buildQueue);
+            } else {
+                searchable = new PrefixedSearchable(indexBuilder, prefixInfo);
+            }
             this.prefixedSearchables.put(prefixInfo, searchable);
             this.combinedSearchables.addSearchable(searchable);
         }
     }
 
+    @Override
+    public CompletableFuture<Void> whenBuilt() {
+        return buildQueue.whenIdle();
+    }
+
+    @Override
     public void block() {
-        if (Config.isSearchTreeBuildingAsync()) {
-            AsyncPrefixedSearchable.endService();
-            for (PrefixedSearchable prefixedSearchable : this.prefixedSearchables.values()) {
-                prefixedSearchable.stop();
-            }
-        }
+        buildQueue.finish();
         for (PrefixedSearchable prefixedSearchable : this.prefixedSearchables.values()) {
-            prefixedSearchable.build();
+            prefixedSearchable.finish();
         }
         if (!this.loggedStatistics && FMLLaunchHandler.isDeobfuscatedEnvironment()) {
             this.loggedStatistics = true;
             this.logStatistics();
+        }
+    }
+
+    @Override
+    public void cancel() {
+        buildQueue.cancel();
+        for (PrefixedSearchable prefixedSearchable : this.prefixedSearchables.values()) {
+            prefixedSearchable.cancel();
         }
     }
 
