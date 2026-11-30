@@ -90,7 +90,7 @@ public class RecipeBookmarkItem<I> extends BookmarkItem<I> {
 		recipe.getIngredients(ingredients);
 		List<RecipeBookmarkItem<?>> outputs = new ObjectArrayList<>();
 		addRecipeOutput(outputs, selectedOutput, recipe, category, ingredients);
-		for (IIngredientType<?> type : ingredients.getOutputIngredients().keySet()) {
+		for (IIngredientType<?> type : ingredients.getOutputTypes()) {
 			for (List<?> outputSlot : ingredients.getOutputs(type)) {
 				if (IngredientUtil.aliasesContains(outputSlot, selectedOutput)) {
 					continue;
@@ -174,7 +174,7 @@ public class RecipeBookmarkItem<I> extends BookmarkItem<I> {
 		this.recipe = recipe;
 		this.category = category;
 		this.inputs = new ObjectArrayList<>();
-		for (IIngredientType<?> type : ingredients.getInputIngredients().keySet()) {
+		for (IIngredientType<?> type : ingredients.getInputTypes()) {
 			List<List> typeInputs = (List) ingredients.getInputs(type);
 			List<Boolean> reusableInputs = type == VanillaTypes.ITEM ? getReusableInputs((List) typeInputs) : null;
 			populateInputType(typeInputs, reusableInputs);

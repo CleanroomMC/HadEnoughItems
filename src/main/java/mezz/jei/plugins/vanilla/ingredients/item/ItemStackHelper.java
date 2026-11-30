@@ -26,6 +26,7 @@ import javax.annotation.Nullable;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 public class ItemStackHelper implements IIngredientHelper<ItemStack> {
@@ -37,8 +38,18 @@ public class ItemStackHelper implements IIngredientHelper<ItemStack> {
 	}
 
 	@Override
-	public List<ItemStack> expandSubtypes(List<ItemStack> contained) {
-		return stackHelper.getAllSubtypes(contained);
+	public List<ItemStack> expandSubtypes(@Nullable List<ItemStack> contained) {
+		if (contained == null) {
+			return Collections.emptyList();
+		}
+
+		// Plain stacks need no expanding, so return them as they are instead of copying them
+		for (Object ingredient : contained) {
+			if (!(ingredient instanceof ItemStack) || ((ItemStack) ingredient).isEmpty() || ((ItemStack) ingredient).getItemDamage() == OreDictionary.WILDCARD_VALUE) {
+				return stackHelper.getAllSubtypes(contained);
+			}
+		}
+		return contained;
 	}
 
 	@Override
