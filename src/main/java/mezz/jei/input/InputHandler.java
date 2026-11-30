@@ -131,7 +131,7 @@ public class InputHandler {
 	 * and throw if queried for {@link mezz.jei.api.gui.IGuiProperties}, so only consult the screen that is open.
 	 */
 	private boolean isActiveScreenWithHei(GuiScreen guiScreen) {
-		return guiScreen == Minecraft.getMinecraft().currentScreen && guiScreenHelper.getGuiProperties(guiScreen) != null;
+		return guiScreen == guiScreen.mc.currentScreen && guiScreenHelper.getGuiProperties(guiScreen) != null;
 	}
 
 	@SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
