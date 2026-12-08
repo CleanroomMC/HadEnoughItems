@@ -45,7 +45,7 @@ public class RecipeBookmarkGroup extends BookmarkGroup {
 	private boolean builtWithRecipeBookmarksEnabled;
 	/**
 	 * Whether only the first recipe row is drawn. Purely a view setting: the chain, its solution and
-	 * autocrafting still see every step. Held for the session only, not written to the bookmark file.
+	 * autocrafting still see every step. Saved to the bookmark file as a flag line after the group marker.
 	 */
 	private boolean collapsed;
 	/** The first recipe row of {@link #displayElements}, rebuilt alongside it. */
@@ -110,6 +110,14 @@ public class RecipeBookmarkGroup extends BookmarkGroup {
 		}
 		collapsed = !collapsed;
 		return true;
+	}
+
+	/**
+	 * Restores the collapsed flag while loading bookmarks. Set as-is, because the chain is not built yet;
+	 * {@link #isCollapsed()} ignores the flag if the chain turns out to have only one row.
+	 */
+	public void setCollapsed(boolean collapsed) {
+		this.collapsed = collapsed;
 	}
 
 	/**

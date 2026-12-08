@@ -324,6 +324,7 @@ public class BookmarkGroupOrganizer {
 				&& area.contains(mouseX, mouseY)
 				&& group.group instanceof RecipeBookmarkGroup
 				&& ((RecipeBookmarkGroup) group.group).toggleCollapsed()) {
+				bookmarkList.saveBookmarks();
 				invalidateMissingIngredients();
 				if (bookmarkRenderer != null) {
 					// Rebuilds this.groups, so stop iterating it straight away.
