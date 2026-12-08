@@ -58,6 +58,7 @@ public class ConfigValues {
 	public boolean recipeIngredientPreviewEnabled = true;
 	public boolean showHiddenIngredientsInCreative = false;
 	public boolean skipShowingProgressBar = false;
+	public boolean startInBackground = false;
 	public Config.ButtonPosition configButtonPosition = Config.ButtonPosition.RIGHT;
     public boolean hideBottomLeftCornerBookmarkButton = false;
 	public Config.HistoryPosition historyPosition = Config.HistoryPosition.RIGHT;

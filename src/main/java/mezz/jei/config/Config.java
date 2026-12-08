@@ -15,6 +15,7 @@ import mezz.jei.ingredients.IngredientListElementFactory;
 import mezz.jei.network.packets.PacketRequestCheatPermission;
 import mezz.jei.startup.ForgeModIdHelper;
 import mezz.jei.startup.IModIdHelper;
+import mezz.jei.startup.JeiStarter;
 import mezz.jei.util.GiveMode;
 import mezz.jei.util.CollapsedClickAction;
 import mezz.jei.util.Log;
@@ -253,7 +254,7 @@ public final class Config {
 	}
 
 	public static boolean isBuildingSearchTreesOverTicks() {
-		return values.tickedSearchTreeBuilding;
+		return values.tickedSearchTreeBuilding || JeiStarter.onLoader();
 	}
 
 	public static boolean isPluginRegistrationParallel() {
@@ -411,7 +412,11 @@ public final class Config {
 	}
 
 	public static boolean skipShowingProgressBar() {
-		return values.skipShowingProgressBar;
+		return values.skipShowingProgressBar || JeiStarter.onLoader();
+	}
+
+	public static boolean isStartInBackground() {
+		return values.startInBackground;
 	}
 
 	public enum ButtonPosition {
@@ -656,6 +661,8 @@ public final class Config {
 		}
 
 		values.skipShowingProgressBar = config.getBoolean(CATEGORY_MISC, "skipShowingProgressBar", defaultValues.skipShowingProgressBar);
+
+		values.startInBackground = config.getBoolean(CATEGORY_MISC, "startInBackground", defaultValues.startInBackground);
 
 		values.configButtonPosition = config.getEnum("configButtonPosition", CATEGORY_MISC, defaultValues.configButtonPosition, ButtonPosition.values());
 

@@ -31,6 +31,7 @@ import mezz.jei.config.Config;
 import mezz.jei.ingredients.IngredientRegistry;
 import mezz.jei.ingredients.Ingredients;
 import mezz.jei.startup.IModIdHelper;
+import mezz.jei.startup.JeiStarter;
 
 public final class ErrorUtil {
 	@Nullable
@@ -271,7 +272,8 @@ public final class ErrorUtil {
 	@SuppressWarnings("ConstantConditions")
 	public static void assertMainThread() {
 		Minecraft minecraft = Minecraft.getMinecraft();
-		if (minecraft != null && !minecraft.isCallingFromMinecraftThread()) {
+		// the background start stands in for the main thread
+		if (minecraft != null && !minecraft.isCallingFromMinecraftThread() && !JeiStarter.onLoader()) {
 			Thread currentThread = Thread.currentThread();
 			throw new IllegalStateException(
 				"A HEI API method is being called by another mod from the wrong thread:\n" +

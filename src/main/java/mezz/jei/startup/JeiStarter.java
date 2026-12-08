@@ -53,22 +53,167 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Supplier;
 
 public class JeiStarter {
-	private boolean started;
+	private static final BlockingQueue<Runnable> CLIENT_STEPS = new LinkedBlockingQueue<>();
+	@Nullable
+	private static volatile Thread loader;
+	@Nullable
+	private static volatile CompletableFuture<Void> loading;
+	/** client thread only */
+	private static boolean stepping;
+
+	private volatile boolean started;
 
 	public void start(List<IModPlugin> plugins, Textures textures) {
-		load(plugins, textures, false);
+		if (!Config.isStartInBackground()) {
+			load(plugins, textures, false);
+			return;
+		}
+		Log.get().info("Starting {} in the background", Tags.MOD_NAME);
+		CompletableFuture<Void> future = new CompletableFuture<>();
+		Thread thread = new Thread(() -> {
+			try {
+				load(plugins, textures, false);
+				future.complete(null);
+			} catch (Throwable t) {
+				future.completeExceptionally(t);
+			}
+		}, Tags.MOD_NAME + " Start");
+		thread.setDaemon(true);
+		// Plugins
+		thread.setContextClassLoader(Thread.currentThread().getContextClassLoader());
+		loader = thread;
+		loading = future;
+		thread.start();
 	}
 
-	public void load(List<IModPlugin> plugins, Textures textures, boolean recipesOnly) {
-		// A plugin that fails is dropped for this load only, the next reload tries it again.
-		plugins = new ArrayList<>(plugins);
+	/**
+	 * Whether HEI is still starting in the background. The client thread sees it end at the next tick's start.
+	 */
+	public static boolean isStarting() {
+		return loading != null;
+	}
+
+	/**
+	 * Whether the caller is the thread that starts HEI in the background.
+	 */
+	public static boolean onLoader() {
+		return Thread.currentThread() == loader;
+	}
+
+	private static void onClient(Runnable step) {
+		onClient(() -> {
+			step.run();
+			return null;
+		});
+	}
+
+	/**
+	 * Runs {@code step} on the client thread when the background start calls, else on the caller. Plugins run there,
+	 * since they may touch GL or the client's state.
+	 */
+	private static <T> T onClient(Supplier<T> step) {
+		if (!onLoader()) {
+			return step.get();
+		}
+		FutureTask<T> task = new FutureTask<>(step::get);
+		CLIENT_STEPS.add(task);
+		try {
+			return task.get();
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			throw new IllegalStateException("Interrupted while waiting for the client thread", e);
+		} catch (ExecutionException e) {
+			throw rethrow(e.getCause());
+		}
+	}
+
+	/**
+	 * Runs the steps the background start handed over, on the client thread, and rethrows its failure.
+	 */
+	public static void drain() {
+		CompletableFuture<Void> future = loading;
+		if (future == null || !Minecraft.getMinecraft().isCallingFromMinecraftThread()) {
+			return;
+		}
+		Runnable step;
+		while ((step = CLIENT_STEPS.poll()) != null) {
+			step(step);
+		}
+		if (future.isDone()) {
+			finish(future);
+		}
+	}
+
+	/**
+	 * Waits on the client thread until the background start ends, running its steps meanwhile.
+	 */
+	public static void await() {
+		CompletableFuture<Void> future = loading;
+		if (future == null || stepping || !Minecraft.getMinecraft().isCallingFromMinecraftThread()) {
+			return;
+		}
+		long waiting = System.nanoTime();
+		while (!future.isDone() || !CLIENT_STEPS.isEmpty()) {
+			Runnable step;
+			try {
+				step = CLIENT_STEPS.poll(10, TimeUnit.MILLISECONDS);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+				throw new IllegalStateException("Interrupted while waiting for " + Tags.MOD_NAME + " to start", e);
+			}
+			if (step != null) {
+				step(step);
+			}
+		}
+		Log.get().info("Waited {} ms for {} to start", (System.nanoTime() - waiting) / 1_000_000, Tags.MOD_NAME);
+		finish(future);
+	}
+
+	private static void step(Runnable step) {
+		stepping = true;
+		try {
+			step.run();
+		} finally {
+			stepping = false;
+		}
+	}
+
+	private static void finish(CompletableFuture<Void> future) {
+		try {
+			future.join();
+		} catch (CompletionException e) {
+			// Failed start stays, the next tick has to crash after logging scheduled task errors
+			throw rethrow(e.getCause());
+		}
+		loading = null;
+		loader = null;
+	}
+
+	private static RuntimeException rethrow(Throwable failure) {
+		if (failure instanceof RuntimeException) {
+			return (RuntimeException) failure;
+		}
+		if (failure instanceof Error) {
+			throw (Error) failure;
+		}
+		return new IllegalStateException(failure);
+	}
+
+	public void load(List<IModPlugin> pluginList, Textures textures, boolean recipesOnly) {
+		// A plugin that fails is dropped for this load only, the next reload tries it again
+		List<IModPlugin> plugins = new ArrayList<>(pluginList);
 
 		LoggedTimer totalTime = new LoggedTimer();
 		totalTime.start("Starting " + Tags.MOD_NAME);
@@ -83,20 +228,20 @@ public class JeiStarter {
 
 		IModIdHelper modIdHelper = ForgeModIdHelper.getInstance();
 		ErrorUtil.setModIdHelper(modIdHelper);
-		registerModInfo(plugins, modIdHelper);
+		onClient(() -> registerModInfo(plugins, modIdHelper));
 
 		SubtypeRegistry subtypeRegistry = new SubtypeRegistry();
 		Internal.setSubtypeRegistry(subtypeRegistry);
 
-		registerItemSubtypes(plugins, subtypeRegistry);
+		onClient(() -> registerItemSubtypes(plugins, subtypeRegistry));
 
 		StackHelper stackHelper = new StackHelper(subtypeRegistry);
 		stackHelper.enableUidCache();
 		Internal.setStackHelper(stackHelper);
 
 		IngredientBlacklistInternal blacklist = new IngredientBlacklistInternal();
-		ModIngredientRegistration modIngredientRegistry = registerIngredients(plugins);
-		registerIngredientAliases(plugins, modIngredientRegistry);
+		ModIngredientRegistration modIngredientRegistry = onClient(() -> registerIngredients(plugins));
+		onClient(() -> registerIngredientAliases(plugins, modIngredientRegistry));
 		IngredientRegistry ingredientRegistry = modIngredientRegistry.createIngredientRegistry(modIdHelper, blacklist);
 		Internal.setIngredientRegistry(ingredientRegistry);
 
@@ -108,7 +253,7 @@ public class JeiStarter {
 
 		LoggedTimer timer = new LoggedTimer();
 		timer.start("Registering recipe categories");
-		registerCategories(plugins, modRegistry);
+		onClient(() -> registerCategories(plugins, modRegistry));
 		timer.stop();
 
 		boolean reuseFilter = recipesOnly && Internal.hasIngredientFilter();
@@ -116,7 +261,7 @@ public class JeiStarter {
 		if (!reuseFilter) {
 			timer.start("Registering advanced search");
 			AdvancedSearchRegistry advancedSearchRegistry = new AdvancedSearchRegistry(createDefaultSearchIndexBuilderFactory());
-			registerAdvancedSearches(plugins, advancedSearchRegistry);
+			onClient(() -> registerAdvancedSearches(plugins, advancedSearchRegistry));
 			newSearchIndexBuilderFactory = advancedSearchRegistry.getSearchIndexBuilderFactory();
 			timer.stop();
 		}
@@ -155,7 +300,7 @@ public class JeiStarter {
 		} else {
 			ingredientFilter = newIngredientFilter;
 			searchIndexBuilderFactory = filterSearchIndexBuilderFactory;
-			Internal.setIngredientFilter(ingredientFilter);
+			onClient(() -> Internal.setIngredientFilter(ingredientFilter));
 			if (started) {
 				// No server join follows a reload, so the search service has to end on its own
 				ingredientFilter.blockWhenBuilt();
@@ -164,7 +309,7 @@ public class JeiStarter {
 
 		CollapsibleGroupRegistry collapsibleGroupRegistry = new CollapsibleGroupRegistry();
 		Internal.setCollapsedGroupRegistry(collapsibleGroupRegistry);
-		registerCollapsibleGroups(plugins, collapsibleGroupRegistry);
+		onClient(() -> registerCollapsibleGroups(plugins, collapsibleGroupRegistry));
 		collapsibleGroupRegistry.loadCustomGroups();
 		// A reused filter still caches the previous blacklist and groups.
 		ingredientFilter.invalidateCache();
@@ -192,7 +337,7 @@ public class JeiStarter {
 
 		stackHelper.disableUidCache();
 
-		sendRuntime(plugins, jeiRuntime);
+		onClient(() -> sendRuntime(plugins, jeiRuntime));
 
 		LeftAreaDispatcher leftAreaDispatcher = new LeftAreaDispatcher(guiScreenHelper);
 		leftAreaDispatcher.addContent(bookmarkOverlay);
@@ -206,11 +351,11 @@ public class JeiStarter {
 		timer.stop();
 
 		GuiEventHandler guiEventHandler = new GuiEventHandler(guiScreenHelper, leftAreaDispatcher, ingredientListOverlay, recipeRegistry, ghostIngredientDragManager);
-		Internal.setGuiEventHandler(guiEventHandler);
+		onClient(() -> Internal.setGuiEventHandler(guiEventHandler));
 		InputHandler inputHandler = new InputHandler(jeiRuntime, ingredientRegistry, ingredientListOverlay, guiScreenHelper, leftAreaDispatcher, bookmarkList, ghostIngredientDragManager);
-		Internal.setInputHandler(inputHandler);
+		onClient(() -> Internal.setInputHandler(inputHandler));
 
-		Config.checkForModNameFormatOverride();
+		onClient(Config::checkForModNameFormatOverride);
 
 		started = true;
 		totalTime.stop();
@@ -456,7 +601,7 @@ public class JeiStarter {
 		try {
 			long start = System.currentTimeMillis();
 			Log.get().debug("Registering plugin: {} ...", plugin.getClass().getName());
-			plugin.register(modRegistry);
+			onClient(() -> plugin.register(modRegistry));
 			Log.get().debug("Registered  plugin: {} in {} ms", plugin.getClass().getName(), System.currentTimeMillis() - start);
 			return true;
 		} catch (RuntimeException | LinkageError e) {

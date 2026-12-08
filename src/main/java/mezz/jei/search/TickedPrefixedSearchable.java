@@ -3,6 +3,7 @@ package mezz.jei.search;
 import mezz.jei.api.search.ISearchIndexBuilder;
 import mezz.jei.config.Config;
 import mezz.jei.gui.ingredients.IIngredientListElement;
+import mezz.jei.startup.JeiStarter;
 import mezz.jei.util.LoggedTimer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.NonNullList;
@@ -75,6 +76,10 @@ public class TickedPrefixedSearchable extends PrefixedSearchable {
     public void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase == TickEvent.Phase.START) {
             budgetStarted = false;
+            return;
+        }
+        // Tooltips run mod code that isn't thread-safe
+        if (JeiStarter.isStarting()) {
             return;
         }
         if (!budgetStarted) {

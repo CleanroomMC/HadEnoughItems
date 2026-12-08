@@ -220,6 +220,8 @@ config.jei.misc.recipeIngredientPreviewEnabled.comment=When hovering a recipe sl
 config.jei.misc.showHiddenIngredientsInCreative=Show Hidden Ingredients in Creative Mode
 config.jei.misc.showHiddenIngredientsInCreative.comment=Show user-hidden ingredients when the player is in creative mode
 
+config.jei.misc.startInBackground=Start in Background
+config.jei.misc.startInBackground.comment=Start HEI on its own thread after the game loads, so the main menu shows sooner. The world and server lists wait for HEI to finish. Mods whose items or tooltips aren't thread-safe can break with this on.
 config.jei.misc.skipShowingProgressBar=Skip Showing Progress Bar
 config.jei.misc.skipShowingProgressBar.comment=Skip showing HEI's progress bars on load, can save up to a few seconds when loading
 
@@ -282,6 +284,8 @@ hei.tooltip.organizer.3=§6CTRL + SCROLL§7: Change Final Output
 hei.tooltip.organizer.4=§6%s§7: Autocraft
 hei.tooltip.organizer.6=§6%s§7: Collapse/Expand Chain
 hei.tooltip.recipe_group.collapsed=§eCollapsed§7: %d more recipe rows hidden
+
+hei.gui.starting=HEI is still starting...
 
 hei.gui.collapsible.title=Manage Groups
 hei.gui.collapsible.back=Back

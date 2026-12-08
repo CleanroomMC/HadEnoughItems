@@ -13,6 +13,7 @@ import mezz.jei.input.InputHandler;
 import mezz.jei.runtime.JeiHelpers;
 import mezz.jei.runtime.JeiRuntime;
 import mezz.jei.runtime.SubtypeRegistry;
+import mezz.jei.startup.JeiStarter;
 import mezz.jei.startup.StackHelper;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -80,6 +81,7 @@ public final class Internal {
 
 	@Nullable
 	public static JeiRuntime getRuntime() {
+		JeiStarter.await();
 		return runtime;
 	}
 
@@ -114,6 +116,7 @@ public final class Internal {
 	}
 
 	public static IngredientFilter getIngredientFilter() {
+		JeiStarter.await();
 		Preconditions.checkState(ingredientFilter != null, "Ingredient Filter has not been created yet.");
 		return ingredientFilter;
 	}
