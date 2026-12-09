@@ -108,7 +108,6 @@ public class IngredientFilter implements IIngredientFilter, IIngredientGridSourc
 		if (this.afterBlock) {
 			runnable.run();
 			invalidateCache();
-			buildCache();
 		} else {
 			if (this.delegatedActions == null) {
 				this.delegatedActions = new ArrayList<>();
@@ -176,11 +175,14 @@ public class IngredientFilter implements IIngredientFilter, IIngredientGridSourc
 				return;
 			}
 			Multimap<String, CollapsibleGroup> uids = HashMultimap.create();
-			List<Map.Entry<String, CollapsibleGroup>> wildcardEntries = new ArrayList<>();
+			Multimap<String, CollapsibleGroup> wildcardPrefixes = HashMultimap.create();
+			int maxPrefixLength = -1;
 			for (CollapsibleGroup group : groups.values()) {
 				for (String uid : group.getIngredient().getUids()) {
 					if (uid.endsWith(":*")) {
-						wildcardEntries.add(new AbstractMap.SimpleImmutableEntry<>(uid.substring(0, uid.length() - 2), group));
+						String prefix = uid.substring(0, uid.length() - 2);
+						wildcardPrefixes.put(prefix, group);
+						maxPrefixLength = Math.max(maxPrefixLength, prefix.length());
 					} else {
 						uids.put(uid, group);
 					}
@@ -193,18 +195,14 @@ public class IngredientFilter implements IIngredientFilter, IIngredientGridSourc
 			SetMultimap<CollapsibleGroup, IIngredientListElement<?>> gtoc = LinkedHashMultimap.create();
 			for (IIngredientListElement element : allVisibleIngredientsCache) {
 				String uid = element.getIngredientHelper().getUniqueId(element.getIngredient());
-				Collection<CollapsibleGroup> uidGroups = uids.get(uid);
-				if (!uidGroups.isEmpty()) {
-					groupMembershipCache.putAll(element, uidGroups);
-					for (CollapsibleGroup group : uidGroups) {
-						gtoc.put(group, element);
-					}
-				}
-				for (Map.Entry<String, CollapsibleGroup> entry : wildcardEntries) {
-					String prefix = entry.getKey();
-					if (uid.equals(prefix) || (uid.length() > prefix.length() && uid.charAt(prefix.length()) == ':' && uid.startsWith(prefix))) {
-						groupMembershipCache.put(element, entry.getValue());
-						gtoc.put(entry.getValue(), element);
+				addGroupMembership(element, uids.get(uid), gtoc);
+				if (!wildcardPrefixes.isEmpty()) {
+					addGroupMembership(element, wildcardPrefixes.get(uid), gtoc);
+
+					// "prefix:*" also matches any UID that continues the prefix with ':'.
+					// Looking up each such prefix of the UID costs one lookup per colon, not one check per wildcard.
+					for (int i = uid.indexOf(':'); i >= 0 && i <= maxPrefixLength; i = uid.indexOf(':', i + 1)) {
+						addGroupMembership(element, wildcardPrefixes.get(uid.substring(0, i)), gtoc);
 					}
 				}
 			}
@@ -214,6 +212,13 @@ public class IngredientFilter implements IIngredientFilter, IIngredientGridSourc
 				Collection<IIngredientListElement<?>> groupElements = groupToElementsCache.get(group);
 				group.getIngredient().setStableIngredients(groupElements.isEmpty() ? Collections.emptyList() : new ArrayList<>(groupElements));
 			}
+		}
+	}
+
+	private void addGroupMembership(IIngredientListElement<?> element, Collection<CollapsibleGroup> groups, SetMultimap<CollapsibleGroup, IIngredientListElement<?>> groupToElements) {
+		for (CollapsibleGroup group : groups) {
+			groupMembershipCache.put(element, group);
+			groupToElements.put(group, element);
 		}
 	}
 
@@ -299,7 +304,6 @@ public class IngredientFilter implements IIngredientFilter, IIngredientGridSourc
 		for (IIngredientListElement<?> element : this.elementSearch.getAllIngredients()) {
 			updateHiddenState(element);
 		}
-		buildCache();
 	}
 
 	public void requestRefresh() {
