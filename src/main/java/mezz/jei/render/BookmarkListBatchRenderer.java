@@ -1,5 +1,7 @@
 package mezz.jei.render;
 
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.objects.*;
@@ -18,8 +20,6 @@ import javax.annotation.Nullable;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -31,7 +31,7 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 	private final Set<BookmarkItem> bookmarkExpandedItems = new ObjectOpenHashSet<>();
 	private final List<Runnable> bookmarkCollapseListeners = new ArrayList<>();
 	private final Map<CollapsedGroupRenderer, BookmarkItem> collapsedRendererToBookmark = new Reference2ObjectOpenHashMap<>();
-	private final Map<IIngredientListElement, BookmarkItem> expandedElementToBookmark = new Reference2ObjectOpenHashMap<>();
+	private final Map<IngredientRenderer<?>, BookmarkItem<?>> expandedRendererToBookmark = new Reference2ObjectOpenHashMap<>();
 	private final Reference2LongMap<BookmarkItem<?>> bookmarkAddAnimations = new Reference2LongOpenHashMap<>();
 	private final Map<IngredientRenderer<?>, BookmarkItem<?>> ingredientRendererToBookmark = new Reference2ObjectOpenHashMap<>();
 
@@ -100,8 +100,8 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 	}
 
 	@Nullable
-	public BookmarkItem getBookmarkItemForExpandedElement(IIngredientListElement element) {
-		return expandedElementToBookmark.get(element);
+	public BookmarkItem<?> getBookmarkItemForExpandedRenderer(IngredientRenderer<?> renderer) {
+		return expandedRendererToBookmark.get(renderer);
 	}
 
 	public void addBookmarkCollapseListener(Runnable listener) {
@@ -129,7 +129,7 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 		IngredientRenderer<?> hovered = getHovered(mouseX, mouseY);
 		if (hovered != null) {
 			IIngredientListElement<?> element = hovered.getElement();
-			BookmarkItem<?> parentItem = expandedElementToBookmark.get(element);
+			BookmarkItem<?> parentItem = expandedRendererToBookmark.get(hovered);
 			if (parentItem != null) {
 				return ClickedIngredient.create(parentItem, hovered.getArea());
 			}
@@ -205,7 +205,7 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 		lastCollapsedList = collapsedList;
 		ingredientRendererToBookmark.clear();
 		collapsedRendererToBookmark.clear();
-		expandedElementToBookmark.clear();
+		expandedRendererToBookmark.clear();
 		if (!Config.areRecipeBookmarksEnabled()) {
 			super.setCollapsed(startIndex, collapsedList);
 			trackBookmarkRenderersFromSlots();
@@ -217,7 +217,7 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 		renderOther.clear();
 		renderCollapsed.clear();
 		collapsedStackIndexed.clear();
-		expandedElementToGroup.clear();
+		expandedRendererToGroup.clear();
 		expandedGroupSlots.clear();
 		maxSize = 0;
 		size = 0;
@@ -237,10 +237,11 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 		}
 
 		// Flatten: BookmarkItem<CollapsedGroupIngredient> → sub-elements (expanded) or single slot (collapsed).
-		// itemToGroupIndex preserves the bookmark's group index for sub-elements that don't carry it themselves.
+		// Owners are tracked by display index, since two expanded bookmarks can share an element.
+		// displayGroupIndices carries the bookmark's group index for sub-elements that don't carry it themselves.
 		List<IIngredientListElement> displayItems = new ArrayList<>();
-		Map<IIngredientListElement, CollapsedGroupIngredient> itemToCollapsed = new HashMap<>();
-		Object2IntMap<IIngredientListElement> itemToGroupIndex = new Object2IntOpenHashMap<>();
+		IntList displayGroupIndices = new IntArrayList();
+		Int2ObjectMap<BookmarkItem<?>> expandedBookmarks = new Int2ObjectOpenHashMap<>();
 		boolean previewGapAdded = insertionPreviewGroup == null;
 		int previewItemIndex = 0;
 
@@ -249,12 +250,12 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 			boolean isPreviewGroup = insertionPreviewGroup != null && element.getGroupIndex() == insertionPreviewGroup.id;
 			if (!isPreviewGroup && !previewGapAdded && previewItemIndex > 0) {
 				displayItems.add(null);
-				itemToGroupIndex.put(null, insertionPreviewGroup.id);
+				displayGroupIndices.add(insertionPreviewGroup.id);
 				previewGapAdded = true;
 			}
 			if (isPreviewGroup && !previewGapAdded && previewItemIndex >= insertionPreviewIndex) {
 				displayItems.add(null);
-				itemToGroupIndex.put(null, insertionPreviewGroup.id);
+				displayGroupIndices.add(insertionPreviewGroup.id);
 				previewGapAdded = true;
 			}
 			if (isPreviewGroup && ingredient == insertionPreviewDraggedItem) {
@@ -266,18 +267,17 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 				int groupIndex = element.getGroupIndex();
 				if (isBookmarkItemExpanded(bookmarkItem)) {
 					for (IIngredientListElement<?> subElement : collapsed.getIngredients()) {
+						expandedBookmarks.put(displayItems.size(), bookmarkItem);
 						displayItems.add(subElement);
-						itemToCollapsed.put(subElement, collapsed);
-						itemToGroupIndex.put(subElement, groupIndex);
-						expandedElementToBookmark.put(subElement, bookmarkItem);
+						displayGroupIndices.add(groupIndex);
 					}
 				} else {
 					displayItems.add(element);
-					itemToGroupIndex.put(element, groupIndex);
+					displayGroupIndices.add(groupIndex);
 				}
 			} else {
 				displayItems.add(element);
-				itemToGroupIndex.put(element, element.getGroupIndex());
+				displayGroupIndices.add(element.getGroupIndex());
 			}
 			if (isPreviewGroup) {
 				previewItemIndex++;
@@ -285,15 +285,12 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 		}
 		if (!previewGapAdded) {
 			displayItems.add(null);
-			itemToGroupIndex.put(null, insertionPreviewGroup.id);
+			displayGroupIndices.add(insertionPreviewGroup.id);
 		}
 
 		// Cache for sizePages — must happen before any early return so it's always current.
 		this.cachedDisplayElements = displayItems;
-		this.cachedDisplayGroupIndices = new IntArrayList(displayItems.size());
-		for (IIngredientListElement item : displayItems) {
-			cachedDisplayGroupIndices.add(getDisplayGroupIndex(item, itemToGroupIndex));
-		}
+		this.cachedDisplayGroupIndices = displayGroupIndices;
 
 		if (startIndex >= displayItems.size()) {
 			groupOrganizer.setBookmarkGroupIds(new IntArrayList());
@@ -303,7 +300,7 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 
 		int i = startIndex;
 		int slotIndex = 0;
-		int currentGroup = getDisplayGroupIndex(displayItems.get(i), itemToGroupIndex);
+		int currentGroup = displayGroupIndices.getInt(i);
 		IntList groupIndices = new IntArrayList();
 
 		for (List<IngredientListSlot> row : slots) {
@@ -321,7 +318,7 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 					break;
 				}
 				IIngredientListElement displayItem = displayItems.get(i);
-				int elemGroup = getDisplayGroupIndex(displayItem, itemToGroupIndex);
+				int elemGroup = displayGroupIndices.getInt(i);
 				if (elemGroup != currentGroup || displayItem != null && displayItem.startsNewRow()) {
 					currentGroup = elemGroup;
 					if (column > 0) {
@@ -350,14 +347,14 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 					collapsedRendererToBookmark.put(renderer, bookmarkItem);
 				} else {
 					set(ingredientListSlot, displayItem);
-					BookmarkItem<?> renderedBookmark = ingredient instanceof BookmarkItem
-						? (BookmarkItem<?>) ingredient
-						: expandedElementToBookmark.get(displayItem);
-					trackIngredientRenderer(ingredientListSlot, renderedBookmark);
-					CollapsedGroupIngredient parentCollapsed = itemToCollapsed.get(displayItem);
-					if (parentCollapsed != null) {
+					BookmarkItem<?> expandedBookmark = expandedBookmarks.get(i);
+					trackIngredientRenderer(ingredientListSlot, ingredient instanceof BookmarkItem ? (BookmarkItem<?>) ingredient : expandedBookmark);
+					if (expandedBookmark != null) {
+						CollapsedGroupIngredient parentCollapsed = (CollapsedGroupIngredient) expandedBookmark.getIngredient();
+						IngredientRenderer<?> renderer = ingredientListSlot.getIngredientRenderer();
 						collapsedStackIndexed.put(slotIndex, parentCollapsed);
-						expandedElementToGroup.put(displayItem, parentCollapsed);
+						expandedRendererToGroup.put(renderer, parentCollapsed);
+						expandedRendererToBookmark.put(renderer, expandedBookmark);
 						expandedGroupSlots.computeIfAbsent(parentCollapsed, k -> new ArrayList<>())
 							.add(new Rectangle(ingredientListSlot.getArea()));
 					}
@@ -370,11 +367,6 @@ public class BookmarkListBatchRenderer extends IngredientListBatchRenderer {
 
 		groupOrganizer.setBookmarkGroupIds(groupIndices);
 		invalidateBuffer();
-	}
-
-	private static int getDisplayGroupIndex(@Nullable IIngredientListElement item, Object2IntMap<IIngredientListElement> itemToGroupIndex) {
-		int groupIndex = itemToGroupIndex.getInt(item);
-		return groupIndex > -1 ? groupIndex : item.getGroupIndex();
 	}
 
 	@Override

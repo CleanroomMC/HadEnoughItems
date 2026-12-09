@@ -52,20 +52,29 @@ public final class CountUtil {
      * @param scale       True to scale down by 1/2 in the screen-space
      */
     public static void renderStringAsCount(FontRenderer font, String count, int xPosition, int yPosition, int color, boolean relative, boolean scale) {
+        renderStringAsCount(font, count, xPosition, yPosition, color, relative, scale ? 0.5F : 1.0F);
+    }
+
+    /**
+     * Same as {@link #renderStringAsCount(FontRenderer, String, int, int, int, boolean, boolean)},
+     * scaled by an arbitrary factor in the screen-space.
+     */
+    public static void renderStringAsCount(FontRenderer font, String count, int xPosition, int yPosition, int color, boolean relative, float scale) {
         GlStateManager.pushMatrix();
         GlStateManager.disableLighting();
         GlStateManager.disableDepth();
         GlStateManager.disableBlend();
 
-        if (scale) {
-            GlStateManager.scale(0.5F, 0.5F, 1.0F);
+        boolean scaled = scale != 1.0F;
+        if (scaled) {
+            GlStateManager.scale(scale, scale, 1.0F);
         }
 
-        int x = scale ?
-                (relative ? xPosition + 16 : xPosition) * 2 - font.getStringWidth(count) :
+        int x = scaled ?
+                (int) ((relative ? xPosition + 16 : xPosition) / scale) - font.getStringWidth(count) :
                 (relative ? xPosition + 17 : xPosition) - font.getStringWidth(count);
-        int y = scale ?
-                (relative ? yPosition + 16 : yPosition) * 2 - 8 :
+        int y = scaled ?
+                (int) ((relative ? yPosition + 16 : yPosition) / scale) - 8 :
                 relative ? yPosition + 9 : yPosition;
 
         font.drawStringWithShadow(count, x, y, color);

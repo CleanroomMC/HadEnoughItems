@@ -1,7 +1,10 @@
 package mezz.jei.render;
 
 import com.google.common.base.Preconditions;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import mezz.jei.api.ingredients.ISlowRenderItem;
 import mezz.jei.config.Config;
 import mezz.jei.gui.ingredients.IIngredientListElement;
@@ -42,7 +45,8 @@ public class IngredientListBatchRenderer {
 	protected final List<IngredientRenderer> renderOther = new ArrayList<>();
 	protected final List<CollapsedGroupRenderer> renderCollapsed = new ArrayList<>();
 	protected final Map<Integer, CollapsedGroupIngredient> collapsedStackIndexed = new HashMap<>();
-	protected final Map<IIngredientListElement<?>, CollapsedGroupIngredient> expandedElementToGroup = new HashMap<>();
+	// Keyed per slot renderer, since two expanded groups can show the same element.
+	protected final Map<IngredientRenderer<?>, CollapsedGroupIngredient> expandedRendererToGroup = new Reference2ObjectOpenHashMap<>();
 	// Per-group list of individual slot rectangles (used for per-slot fill + edge-detection border).
 	protected final Map<CollapsedGroupIngredient, List<Rectangle>> expandedGroupSlots = new HashMap<>();
 
@@ -87,7 +91,7 @@ public class IngredientListBatchRenderer {
 		renderOther.clear();
 		renderCollapsed.clear();
 		collapsedStackIndexed.clear();
-		expandedElementToGroup.clear();
+		expandedRendererToGroup.clear();
 		expandedGroupSlots.clear();
 		size = 0;
 		maxSize = 0;
@@ -142,7 +146,7 @@ public class IngredientListBatchRenderer {
 		renderOther.clear();
 		renderCollapsed.clear();
 		collapsedStackIndexed.clear();
-		expandedElementToGroup.clear();
+		expandedRendererToGroup.clear();
 		expandedGroupSlots.clear();
 		maxSize = 0;
 		size = 0;
@@ -162,7 +166,7 @@ public class IngredientListBatchRenderer {
 		renderOther.clear();
 		renderCollapsed.clear();
 		collapsedStackIndexed.clear();
-		expandedElementToGroup.clear();
+		expandedRendererToGroup.clear();
 		expandedGroupSlots.clear();
 		maxSize = 0;
 		size = 0;
@@ -177,7 +181,7 @@ public class IngredientListBatchRenderer {
 		// This ensures expanded groups don't break pagination — firstItemIndex is an index into
 		// the flattened view, which matches what collapsedSize() now returns.
 		List<IIngredientListElement> displayItems = new ArrayList<>();
-		Map<IIngredientListElement, CollapsedGroupIngredient> itemToCollapsed = new HashMap<>();
+		Int2ObjectMap<CollapsedGroupIngredient> expandedGroups = new Int2ObjectOpenHashMap<>();
 		for (IIngredientListElement obj : collapsedList) {
 			if (obj instanceof CollapsedGroupIngredient) {
 				CollapsedGroupIngredient collapsed = (CollapsedGroupIngredient) obj;
@@ -189,13 +193,13 @@ public class IngredientListBatchRenderer {
 					} else {
 						// Expanded: add each ingredient individually, track which belong to this group
 						for (IIngredientListElement<?> element : filterIngredients) {
+							expandedGroups.put(displayItems.size(), collapsed);
 							displayItems.add(element);
-							itemToCollapsed.put(element, collapsed);
 						}
 					}
 				} else if (collapsed.size() == 1) {
 					// Single-item group: render as a plain ingredient slot without collapsed visuals.
-					// Not tracked in itemToCollapsed so clicks/hover treat it as a normal item.
+					// Not tracked in expandedGroups so clicks/hover treat it as a normal item.
 					displayItems.add(collapsed.getDisplayIngredients().get(0));
 				} else {
 					// Collapsed: add the CollapsedStack itself as a single display item
@@ -229,10 +233,10 @@ public class IngredientListBatchRenderer {
 					collapsedStackIndexed.put(slotIndex, collapsed);
 				} else {
 					set(ingredientListSlot, displayItem);
-					CollapsedGroupIngredient parentCollapsed = itemToCollapsed.get(displayItem);
+					CollapsedGroupIngredient parentCollapsed = expandedGroups.get(i);
 					if (parentCollapsed != null) {
 						collapsedStackIndexed.put(slotIndex, parentCollapsed);
-						expandedElementToGroup.put(displayItem, parentCollapsed);
+						expandedRendererToGroup.put(ingredientListSlot.getIngredientRenderer(), parentCollapsed);
 						expandedGroupSlots.computeIfAbsent(parentCollapsed, k -> new ArrayList<>())
 							.add(new Rectangle(ingredientListSlot.getArea()));
 					}
@@ -408,7 +412,7 @@ public class IngredientListBatchRenderer {
 		if (hovered == null) {
 			return null;
 		}
-		return expandedElementToGroup.get(hovered.getElement());
+		return expandedRendererToGroup.get(hovered);
 	}
 
 	public void renderExpandedGroupOutlines() {

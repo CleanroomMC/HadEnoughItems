@@ -126,7 +126,7 @@ public class BookmarkGrid extends IngredientGrid {
 		if (CollapsibleGroupRegistry.isCollapseClick(mouseButton)) {
 			IngredientRenderer<?> hovered = renderer.getHovered(mouseX, mouseY);
 			if (hovered != null) {
-				BookmarkItem item = renderer.getBookmarkItemForExpandedElement(hovered.getElement());
+				BookmarkItem<?> item = renderer.getBookmarkItemForExpandedRenderer(hovered);
 				if (item != null) {
 					renderer.toggleBookmarkItemExpanded(item);
 					return true;

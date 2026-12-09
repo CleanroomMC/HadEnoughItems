@@ -6,6 +6,7 @@ import mezz.jei.gui.ingredients.IIngredientListElement;
 import mezz.jei.ingredients.group.CollapsedGroupIngredient;
 import mezz.jei.input.ClickedIngredient;
 import mezz.jei.util.CollapsedClickAction;
+import mezz.jei.util.CountUtil;
 import mezz.jei.util.Translator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -117,7 +118,7 @@ public class CollapsedGroupRenderer implements IIngredientRenderer<CollapsedGrou
 	 * 0.75x scale (12 px), offset 4 px so both stay entirely within the 16x16 slot area.
 	 *   Back  item (upper-right): screen origin (x+4, y+0), occupies (x+4..x+16, y..y+12)
 	 *   Front item (lower-left) : screen origin (x+0, y+4), occupies (x..x+12, y+4..y+16)
-	 * Count badge is drawn at 0.75x scale in orange in the bottom-right corner.
+	 * Count badge is drawn in orange in the bottom-right corner.
 	 */
 	private static void renderAt(Minecraft minecraft, CollapsedGroupIngredient ingredient, int x, int y) {
 		List<IIngredientListElement<?>> ingredients = ingredient.getDisplayIngredients();
@@ -155,26 +156,12 @@ public class CollapsedGroupRenderer implements IIngredientRenderer<CollapsedGrou
 			renderItem.zLevel = prevZLevel;
 		}
 
-		// Count badge: 0.75x scale, orange, right-aligned at the bottom of the slot
+		// Count badge: orange, right-aligned at the bottom of the slot.
+		// Four or more digits drop to 0.5x so they fit the slot; minifyCountString abbreviates past 9999.
 		int count = ingredient.size();
 		if (count > 1) {
-			FontRenderer fontRenderer = minecraft.fontRenderer;
-			String countStr = String.valueOf(count);
-			GlStateManager.disableLighting();
-			GlStateManager.disableDepth();
-			GlStateManager.disableBlend();
-			final float badgeScale = 0.75f;
-			// Convert desired screen position to scaled-coordinate space.
-			// Screen right edge: x+16 -> scaled coord (x+16)/badgeScale
-			// Screen top of text: y+10 -> scaled coord (y+10)/badgeScale
-			int textWidth = fontRenderer.getStringWidth(countStr);
-			int scaledRight = (int) ((x + 16) / badgeScale);
-			int scaledTop  = (int) ((y + 10) / badgeScale);
-			GlStateManager.pushMatrix();
-			GlStateManager.scale(badgeScale, badgeScale, 1.0f);
-			fontRenderer.drawStringWithShadow(countStr, scaledRight - textWidth, scaledTop, 0xFFAA00);
-			GlStateManager.popMatrix();
-			GlStateManager.enableDepth();
+			float badgeScale = count <= 999 ? 0.75F : 0.5F;
+			CountUtil.renderStringAsCount(minecraft.fontRenderer, CountUtil.minifyCountString(count), x, y, 0xFFAA00, true, badgeScale);
 		}
 
 		drawCollapsedBorder(x, y, ingredient.getBorderColor());
