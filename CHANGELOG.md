@@ -1,8 +1,45 @@
 # Changelog
 
+## 4.39.0-beta - 2026-12-09
+
+### Feature
+
+- **startup**: Optionally start HEI in the background, loads main menu sooner *[commit by [@Rongmario](https://github.com/Rongmario) in [04599a3](https://github.com/CleanroomMC/HadEnoughItems/commit/04599a3e7c9d5038222c0403f26da74627260acc)]*
+- **bookmarks**: Collapsible recipe bookmark groups *[PR by [@TheFriedEgg618](https://github.com/TheFriedEgg618) in [#280](https://github.com/CleanroomMC/HadEnoughItems/pull/280)]*
+
+### Bug Fix
+
+- Group entries of shared stacks & use CountUtil for badges *[commit by [@Rsslone](https://github.com/Rsslone) in [84b673b](https://github.com/CleanroomMC/HadEnoughItems/commit/84b673be08d80f6a6b4c5a5d18e9ecc3022814e4)]*
+- **bookmarks**: Save recipe group collapse preference while hidden *[commit by [@Rongmario](https://github.com/Rongmario) in [04d1046](https://github.com/CleanroomMC/HadEnoughItems/commit/04d1046abed71c4b82d9ace427ac44f97e320edb)]*
+- Draw slot hover highlight once *[commit by [@Rongmario](https://github.com/Rongmario), ZZZank in [13da414](https://github.com/CleanroomMC/HadEnoughItems/commit/13da414fb54e09f957ee3ae1ac5048d08b441d46)]*
+    *[Fixes issue #278 by [@ZZZank](https://github.com/ZZZank)]*
+- **input**: Don't query closed screens from input events *[PR by [@TheFriedEgg618](https://github.com/TheFriedEgg618) in [#279](https://github.com/CleanroomMC/HadEnoughItems/pull/279)]*
+- Run recipe slot tooltip callbacks in pinned tooltips *[commit by [@Rongmario](https://github.com/Rongmario) in [a5283ad](https://github.com/CleanroomMC/HadEnoughItems/commit/a5283add3df19fcbb27b675bbd3ca833f3293162)]*
+
+### Performance
+
+- **groups**: Index wildcard prefixes instead of building cache eagerly *[commit by [@Rongmario](https://github.com/Rongmario) in [8d13ec5](https://github.com/CleanroomMC/HadEnoughItems/commit/8d13ec58de496f08fafe351f13ed76c512fbb618)]*
+- **groups**: Cache other group membership in editor, snapshot group uids *[commit by [@Rongmario](https://github.com/Rongmario) in [5926da5](https://github.com/CleanroomMC/HadEnoughItems/commit/5926da5cd9900a7f111b803e2bfa4a9f27de8ac1)]*
+- Build cache early to improve init hickups *[PR by [@Rsslone](https://github.com/Rsslone) in [#205](https://github.com/CleanroomMC/HadEnoughItems/pull/205)]*
+- Cache uid's & dedupe rebuildCards. *[PR by [@Rsslone](https://github.com/Rsslone) in [#201](https://github.com/CleanroomMC/HadEnoughItems/pull/201)]*
+- **search trees**: Shared queue and build over several client ticks if needed *[commit by [@Rongmario](https://github.com/Rongmario) in [794e6fa](https://github.com/CleanroomMC/HadEnoughItems/commit/794e6fa18d0f130bdabd8b89cc92caa64b172319)]*
+- **registration**: Parallelize recipes *[commit by [@Rongmario](https://github.com/Rongmario) in [88b8561](https://github.com/CleanroomMC/HadEnoughItems/commit/88b85613ccc95013716d244410028ee25b9a14bb)]*
+- **registration**: Parallelize plugins *[commit by [@Rongmario](https://github.com/Rongmario) in [a1989b2](https://github.com/CleanroomMC/HadEnoughItems/commit/a1989b2a6cc7b70c89fa1b66b0254568598deb47)]*
+- Cut allocations when building + reading ingredients *[commit by [@Rongmario](https://github.com/Rongmario) in [cc251ca](https://github.com/CleanroomMC/HadEnoughItems/commit/cc251ca4a526bec45f0d881299f90a32e0b7298a)]*
+
+### Build and Dependencies
+
+- **deps**: Update Conventions to 1.8.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [ae9a664](https://github.com/CleanroomMC/HadEnoughItems/commit/ae9a66416190483ee6081d1e9e17b554d685e0ae)]*
+
+### First-time Contributors
+
+- **[@TheFriedEgg618](https://github.com/TheFriedEgg618) made their first contribution!**
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.38.1...4.39.0-beta
+
 ## 4.38.1 - 2026-11-16
 
-## Bug Fix
+### Bug Fix
 
 - Stop recipe transfer handlers from stacking tooltip callbacks *[commit by [@Rongmario](https://github.com/Rongmario) in [dde1bcc](https://github.com/CleanroomMC/HadEnoughItems/commit/dde1bccae465a02353ac6149ed603cde144131a2)]*
 
@@ -10,13 +47,13 @@
 
 ## 4.38.0 - 2026-11-13
 
-## Bug Fix
+### Bug Fix
 
 - Guard against extremely invalid RecipesGui dimensions *[commit by [@Rongmario](https://github.com/Rongmario) in [38d06a1](https://github.com/CleanroomMC/HadEnoughItems/commit/38d06a1272343e56c5f5bc9eb5c77738f8350187)]*
 - Disable candidate tooltip and `+` marker when ingredient preview config is disabled *[PR by [@ZZZank](https://github.com/ZZZank) in [#272](https://github.com/CleanroomMC/HadEnoughItems/pull/272)]*
 - Complex item (stair, tank) rendering in tooltip preview *[PR by [@ZZZank](https://github.com/ZZZank) in [#276](https://github.com/CleanroomMC/HadEnoughItems/pull/276)]*
 
-## Refactor
+### Refactor
 
 - **render**: Improvements on buffering ingredients *[commit by [@Rongmario](https://github.com/Rongmario) in [a17b607](https://github.com/CleanroomMC/HadEnoughItems/commit/a17b60725c06162b8ac4fb24b8eb6bf4b4051d18)]*
 - Draw `+` marker at top-right instead of bottom-right *[PR by [@ZZZank](https://github.com/ZZZank) in [#273](https://github.com/CleanroomMC/HadEnoughItems/pull/273)]*
@@ -26,31 +63,31 @@
 
 ## 4.37.3 - 2026-11-02
 
-## Feature
+### Feature
 
 - **lang**: Update Simplified Chinese localization *[PR by [@ZHAY10086](https://github.com/ZHAY10086), Rongmario in [#197](https://github.com/CleanroomMC/HadEnoughItems/pull/197)]*
 - Display all ingredient candidates in tooltip when showing ingredient's usage *[PR by [@ZZZank](https://github.com/ZZZank) in [#271](https://github.com/CleanroomMC/HadEnoughItems/pull/271)]*
 
-## Bug Fix
+### Bug Fix
 
 - Regression caused by unstable modular machinery ce mixin *[commit by [@Rongmario](https://github.com/Rongmario) in [19799c8](https://github.com/CleanroomMC/HadEnoughItems/commit/19799c86d6373a586d64416920eda17e60241288)]*
-    *[Fixes issue #268 by @Butterfly-Kiyo]*
+    *[Fixes issue #268 by [@Butterfly-Kiyo](https://github.com/Butterfly-Kiyo)]*
 - Regression in highlighted button texture *[commit by [@Rongmario](https://github.com/Rongmario) in [e8ca267](https://github.com/CleanroomMC/HadEnoughItems/commit/e8ca267b6a8050eda2cc71a0debe07b58d2d024e)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.37.2...4.37.3
 
 ## 4.37.2 - 2026-10-31
 
-## Bug Fix
+### Bug Fix
 
 - Regression that did not consider binary compatibility *[commit by [@Rongmario](https://github.com/Rongmario) in [f8b0c6b](https://github.com/CleanroomMC/HadEnoughItems/commit/f8b0c6b7c4108e766d5a3b7d2094287133e93579)]*
-    *[Fixes issue #269 by @Circulate233]*
+    *[Fixes issue #269 by [@Circulate233](https://github.com/Circulate233)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.37.1...4.37.2
 
 ## 4.37.1 - 2026-10-30
 
-## Bug Fix
+### Bug Fix
 
 - Regression in AE2FC transformation compatibility *[commit by [@Rongmario](https://github.com/Rongmario) in [264b353](https://github.com/CleanroomMC/HadEnoughItems/commit/264b353a2ca9b4f3ce3e2e7f982e9c584c3b7d67)]*
 - Pause recipe cycling keybind not working *[commit by [@Rongmario](https://github.com/Rongmario) in [ecdb0c6](https://github.com/CleanroomMC/HadEnoughItems/commit/ecdb0c6f34560aa992ac478058b4543fd22eb813)]*
@@ -59,7 +96,7 @@
 
 ## 4.37.0 - 2026-10-29
 
-## Feature
+### Feature
 
 - **groups**: Toggle collapsible groups with Alt+middle click so Alt+click can cheat to the inventory *[commit by [@Rongmario](https://github.com/Rongmario) in [6f683a0](https://github.com/CleanroomMC/HadEnoughItems/commit/6f683a00839060dfd99fcf67f2df2305ed935e40)]*
 - **cheat**: Add Alt+click shortcuts to cheat items straight into the inventory *[commit by [@Rongmario](https://github.com/Rongmario) in [5bbb125](https://github.com/CleanroomMC/HadEnoughItems/commit/5bbb125f61aa4bcae31184ebb335da139e76adcd)]*
@@ -80,7 +117,7 @@
 - **api**: Add cosmetic recipe transfer errors that keep the transfer button usable *[commit by [@Rongmario](https://github.com/Rongmario) in [9065e1e](https://github.com/CleanroomMC/HadEnoughItems/commit/9065e1e5922cad2bc95c37a9b2d0e0da3fd55511)]*
 - **anvil**: Allow anvil recipes with mismatched input sizes or no right input *[commit by [@Rongmario](https://github.com/Rongmario) in [0fa8513](https://github.com/CleanroomMC/HadEnoughItems/commit/0fa8513e3d0e9dd077e45839f299e4ef5b920980)]*
 
-## Bug Fix
+### Bug Fix
 
 - **recipes**: Show the shapeless tooltip only over the shapeless icon *[commit by [@Rongmario](https://github.com/Rongmario) in [13c8b6c](https://github.com/CleanroomMC/HadEnoughItems/commit/13c8b6c75fac614a5e08db17e9d88b5b2356e71d)]*
 - **catalysts**: Skip recipe catalysts that are invalid or missing on the server *[commit by [@Rongmario](https://github.com/Rongmario) in [cb36981](https://github.com/CleanroomMC/HadEnoughItems/commit/cb36981f3a12689a1e86c2e275ab9309c5fd7829)]*
@@ -118,7 +155,7 @@
 - **recipes**: Choose the closest recipe handler when several match *[commit by [@Rongmario](https://github.com/Rongmario) in [c47480d](https://github.com/CleanroomMC/HadEnoughItems/commit/c47480d3f1bf09a5f480ba68bcfe4a0f9c0b66c5)]*
 - **smelting**: Skip invalid smelting recipes and survive broken experience lookups *[commit by [@Rongmario](https://github.com/Rongmario) in [980cd3d](https://github.com/CleanroomMC/HadEnoughItems/commit/980cd3d813f5e3dec4dbb2936d42cb40c2db7675)]*
 
-## Build and Dependencies
+### Build and Dependencies
 
 - Register access transformers on applyJST so changes reach the decompiled sources *[commit by [@Rongmario](https://github.com/Rongmario) in [2755eeb](https://github.com/CleanroomMC/HadEnoughItems/commit/2755eeb825116fce34fbf9591f3958a324ad964f)]*
 
@@ -126,11 +163,11 @@
 
 ## 4.36.1 - 2026-10-13
 
-## Feature
+### Feature
 
 - **bookmarks**: Press twice to remove a bookmark group *[commit by [@Rongmario](https://github.com/Rongmario) in [05ad007](https://github.com/CleanroomMC/HadEnoughItems/commit/05ad007590dc954c0ca14f0580ed323923d6c3fd)]*
 
-## Bug Fix
+### Bug Fix
 
 - **config**: Mix-up between recipeBookmarksEnabled & autocraftingEnabled *[commit by [@Rongmario](https://github.com/Rongmario) in [e110d8b](https://github.com/CleanroomMC/HadEnoughItems/commit/e110d8b45e7a847a09d9e62fd86659baa17d82d2)]*
 - **reload**: Ensure erroneous plugins aren't removed globally *[commit by [@Rongmario](https://github.com/Rongmario) in [0ed3bd5](https://github.com/CleanroomMC/HadEnoughItems/commit/0ed3bd5c5d2479dc690b9a9c955060d1a57223d6)]*
@@ -139,18 +176,18 @@
 
 ## 4.36.0 - 2026-10-09
 
-## Feature
+### Feature
 
 - History grid from JEI Utilities *[PR by [@Rongmario](https://github.com/Rongmario), tttsaurus in [#264](https://github.com/CleanroomMC/HadEnoughItems/pull/264)]*
 - **reload**: Warn about third-party plugin leaks on reload *[commit by [@Rongmario](https://github.com/Rongmario) in [318b280](https://github.com/CleanroomMC/HadEnoughItems/commit/318b28079627369b7957a8ee59bc16451e92368e)]*
 
-## Bug Fix
+### Bug Fix
 
 - **bookmark**: Unwrap bookmarks when editing the blacklist in edit mode *[commit by [@Rongmario](https://github.com/Rongmario) in [173564f](https://github.com/CleanroomMC/HadEnoughItems/commit/173564f6c1f6a13eebdc2a48226825a21a9e6175)]*
 - **bookmark**: Return the bookmarked ingredient from the bookmark overlay API *[commit by [@Rongmario](https://github.com/Rongmario) in [5b511c2](https://github.com/CleanroomMC/HadEnoughItems/commit/5b511c2898f9ba1745ff61c7b9648dc9c6169d91)]*
-    *[Fixes issue #236 by @Cal-Is-Burning]*
+    *[Fixes issue #236 by [@Cal-Is-Burning](https://github.com/Cal-Is-Burning)]*
 - **bookmark**: Disallow dragging when bookmarks are disabled *[commit by [@Rongmario](https://github.com/Rongmario) in [34c65b3](https://github.com/CleanroomMC/HadEnoughItems/commit/34c65b3ae704f5d988ff123ed6f02d6f42588a6b)]*
-    *[Fixes issue #234 by @Circulate233]*
+    *[Fixes issue #234 by [@Circulate233](https://github.com/Circulate233)]*
 - **reload**: Drop stale anvil and brewing caches on reload *[commit by [@Rongmario](https://github.com/Rongmario) in [f8698e1](https://github.com/CleanroomMC/HadEnoughItems/commit/f8698e140c4ba1d80de28c88a4a668388ee6d7ee)]*
 - **reload**: Reset the order tracker and string interner on full reload *[commit by [@Rongmario](https://github.com/Rongmario) in [638b109](https://github.com/CleanroomMC/HadEnoughItems/commit/638b109aec668e63d87e6c9d0c083469203438ca)]*
 - **reload**: Refresh the reused ingredient filter on recipes-only reload *[commit by [@Rongmario](https://github.com/Rongmario) in [63f3452](https://github.com/CleanroomMC/HadEnoughItems/commit/63f3452cf0d630b6d61af945612ed216b2fca10d)]*
@@ -162,7 +199,7 @@
 - **reload**: Clear stale filter listeners on recipes-only reload *[commit by [@Rongmario](https://github.com/Rongmario) in [dc02c36](https://github.com/CleanroomMC/HadEnoughItems/commit/dc02c368154fa63923461eee9f82f7628fecd890)]*
 - **reload**: Unregister previous EnchantedBookCache on reload *[commit by [@Rongmario](https://github.com/Rongmario) in [d04f890](https://github.com/CleanroomMC/HadEnoughItems/commit/d04f8901b60091a9f1c04503438abe26da5502b3)]*
 
-## Refactor
+### Refactor
 
 - **ghost**: Pass the raw ingredient under the mouse to ghost dragging *[commit by [@Rongmario](https://github.com/Rongmario) in [2a325c0](https://github.com/CleanroomMC/HadEnoughItems/commit/2a325c02967c3cc6291d57bd7c32a188b6a85d68)]*
 - **bookmark**: Redirect bookmark focuses and unwraps through the helper *[commit by [@Rongmario](https://github.com/Rongmario) in [fb0497a](https://github.com/CleanroomMC/HadEnoughItems/commit/fb0497a74d51be1ce44fa94d928cfdb65bb34938)]*
@@ -171,7 +208,7 @@
 
 ## 4.35.1 - 2026-10-07
 
-## Feature
+### Feature
 
 - Improve Russian translations for JEI tooltips *[PR by [@GitNell](https://github.com/GitNell) in [#254](https://github.com/CleanroomMC/HadEnoughItems/pull/254)]*
 - Implement Config button position settings *[PR by [@atferrys](https://github.com/atferrys) in [#262](https://github.com/CleanroomMC/HadEnoughItems/pull/262)]*
@@ -179,31 +216,30 @@
 - Remove amount limit when creating GuiIngredient *[PR by [@ZZZank](https://github.com/ZZZank) in [#256](https://github.com/CleanroomMC/HadEnoughItems/pull/256)]*
 - **api**: Expose "recipe by:" id tooltip callback *[PR by [@jbredwards](https://github.com/jbredwards) in [#258](https://github.com/CleanroomMC/HadEnoughItems/pull/258)]*
 
-## Bug Fix
+### Bug Fix
 
 - Tooltip preview for GuiIngredients bigger than 16*16 *[PR by [@ZZZank](https://github.com/ZZZank) in [#260](https://github.com/CleanroomMC/HadEnoughItems/pull/260)]*
 
-## Other
+### Other
 
 - Revert "Close #2951 Update recipe transfer handlers every tick" *[PR by [@ZZZank](https://github.com/ZZZank) in [#261](https://github.com/CleanroomMC/HadEnoughItems/pull/261)]*
     *[Fixes issue #2951]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@GitNell](https://github.com/GitNell) made their first contribution!**
 - **[@atferrys](https://github.com/atferrys) made their first contribution!**
 - **[@jbredwards](https://github.com/jbredwards) made their first contribution!**
-- **[@github-actions[bot]](https://github.com/github-actions[bot]) made their first contribution!**
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.35.0...4.35.1
 
 ## 4.35.0 - 2026-09-20
 
-## Build and Dependencies
+### Build and Dependencies
 
 - Conventions *[commit by [@Rongmario](https://github.com/Rongmario) in [977ed05](https://github.com/CleanroomMC/HadEnoughItems/commit/977ed05592ee18cabf2c833d6d3d7de14a608811)]*
 
-## Other
+### Other
 
 - Cherrypick some commits from JEI *[PR by [@ZZZank](https://github.com/ZZZank), Rongmario, mezz in [#243](https://github.com/CleanroomMC/HadEnoughItems/pull/243)]*
     *[Fixes issue #2890]*
@@ -217,20 +253,16 @@
 - Ingredient tooltip *[PR by [@ZZZank](https://github.com/ZZZank) in [#251](https://github.com/CleanroomMC/HadEnoughItems/pull/251)]*
 - Add scroll bar to `IngredientInfoRecipe` *[PR by [@ZZZank](https://github.com/ZZZank) in [#248](https://github.com/CleanroomMC/HadEnoughItems/pull/248)]*
 - Fix texture trim handling *[PR by [@ZZZank](https://github.com/ZZZank) in [#247](https://github.com/CleanroomMC/HadEnoughItems/pull/247)]*
-- Fixes #237, restored compatibility with AE2FC + forks' class transformations *[commit by [@Rongmario](https://github.com/Rongmario) in [0b571da](https://github.com/CleanroomMC/HadEnoughItems/commit/0b571da8c2b04538b39494742b161bd5fc3e2d95)]*
-    *[Fixes issue #237 by @bartoszkiljanski]*
-- Resolves #235 *[commit by [@Rongmario](https://github.com/Rongmario) in [d60fcb5](https://github.com/CleanroomMC/HadEnoughItems/commit/d60fcb5ed8c4de2c8df894142c1aed0dd821f225)]*
-    *[Fixes issue #235 by @Circulate233]*
-- Fixes #245 *[commit by [@Rongmario](https://github.com/Rongmario) in [2c7753d](https://github.com/CleanroomMC/HadEnoughItems/commit/2c7753db63e88c9e2599ac95ec468a577ad221a0)]*
-    *[Fixes issue #245 by @FunkyPotao]*
-- Fixes #242 *[commit by [@Rongmario](https://github.com/Rongmario) in [3198b05](https://github.com/CleanroomMC/HadEnoughItems/commit/3198b05ef40f663bd286fabd3a681a3c7c160929)]*
-    *[Fixes issue #242 by @FlashyGuitar603]*
+- Fixes #237, restored compatibility with AE2FC + forks' class transformations *[commit by [@Rongmario](https://github.com/Rongmario) in [0b571da](https://github.com/CleanroomMC/HadEnoughItems/commit/0b571da8c2b04538b39494742b161bd5fc3e2d95), issue by [@bartoszkiljanski](https://github.com/bartoszkiljanski)]*
+- Resolves #235 *[commit by [@Rongmario](https://github.com/Rongmario) in [d60fcb5](https://github.com/CleanroomMC/HadEnoughItems/commit/d60fcb5ed8c4de2c8df894142c1aed0dd821f225), issue by [@Circulate233](https://github.com/Circulate233)]*
+- Fixes #245 *[commit by [@Rongmario](https://github.com/Rongmario) in [2c7753d](https://github.com/CleanroomMC/HadEnoughItems/commit/2c7753db63e88c9e2599ac95ec468a577ad221a0), issue by [@FunkyPotao](https://github.com/FunkyPotao)]*
+- Fixes #242 *[commit by [@Rongmario](https://github.com/Rongmario) in [3198b05](https://github.com/CleanroomMC/HadEnoughItems/commit/3198b05ef40f663bd286fabd3a681a3c7c160929), issue by [@FlashyGuitar603](https://github.com/FlashyGuitar603)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.34.3...4.35.0
 
 ## 4.34.3 - 2026-08-14
 
-## Other
+### Other
 
 - Fixed autocrafting sometimes throwing NPE when creating recipe layout - Bump to 4.34.3 *[commit by [@Rongmario](https://github.com/Rongmario) in [3a8ef14](https://github.com/CleanroomMC/HadEnoughItems/commit/3a8ef14fea9b2396c4df196ac26dce5a500215cd)]*
 - Play animation for every item in a recipe bookmark when it is added *[commit by [@Rongmario](https://github.com/Rongmario) in [3edbbe3](https://github.com/CleanroomMC/HadEnoughItems/commit/3edbbe357175d47461e80a8f5381bd6fb5f631ad)]*
@@ -241,14 +273,12 @@
 
 ## 4.34.2 - 2026-08-14
 
-## Other
+### Other
 
 - Update README with new version string *[commit by [@Rongmario](https://github.com/Rongmario) in [5f9dcea](https://github.com/CleanroomMC/HadEnoughItems/commit/5f9dcea5058c5f51afaed39d2c72d81311c2dafe)]*
 - Bump to 4.34.2 *[commit by [@Rongmario](https://github.com/Rongmario) in [35fc334](https://github.com/CleanroomMC/HadEnoughItems/commit/35fc3344c2d7e551a0f213a1790fb46084d363e4)]*
-- Fixes #240 *[commit by [@Rongmario](https://github.com/Rongmario) in [46a17d3](https://github.com/CleanroomMC/HadEnoughItems/commit/46a17d34a614a39f78bba9e21c66d554fe2dfa97)]*
-    *[Fixes issue #240 by @MaGeBZz]*
-- Fixes #238 *[commit by [@Rongmario](https://github.com/Rongmario) in [b6de808](https://github.com/CleanroomMC/HadEnoughItems/commit/b6de8087d5f0241c8e1e48c9bdc08e054a80873f)]*
-    *[Fixes issue #238 by @FlashyGuitar603]*
+- Fixes #240 *[commit by [@Rongmario](https://github.com/Rongmario) in [46a17d3](https://github.com/CleanroomMC/HadEnoughItems/commit/46a17d34a614a39f78bba9e21c66d554fe2dfa97), issue by [@MaGeBZz](https://github.com/MaGeBZz)]*
+- Fixes #238 *[commit by [@Rongmario](https://github.com/Rongmario) in [b6de808](https://github.com/CleanroomMC/HadEnoughItems/commit/b6de8087d5f0241c8e1e48c9bdc08e054a80873f), issue by [@FlashyGuitar603](https://github.com/FlashyGuitar603)]*
 - Handle multiple outputs a little better for bookmarked recipes *[commit by [@Rongmario](https://github.com/Rongmario) in [e334caa](https://github.com/CleanroomMC/HadEnoughItems/commit/e334caab3d7aca45f75b85840714d5af36e4441a)]*
 - Fixed bookmark hotkey bypasses some checks *[commit by [@Rongmario](https://github.com/Rongmario) in [61c64b3](https://github.com/CleanroomMC/HadEnoughItems/commit/61c64b3c294163c92a36e628e4bd62bc794469d0)]*
 
@@ -256,31 +286,28 @@
 
 ## 4.34.1 - 2026-08-06
 
-## Other
+### Other
 
-- Fixes #233 - Bump to 4.34.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [500327b](https://github.com/CleanroomMC/HadEnoughItems/commit/500327b92c663d38caec1c0e8398b2886e6b5aee)]*
-    *[Fixes issue #233 by @Krutoy242]*
-- Disable async index building due to Resource Hogs issue, fixes #141 *[commit by [@Rongmario](https://github.com/Rongmario) in [a3048b5](https://github.com/CleanroomMC/HadEnoughItems/commit/a3048b5e7ea1d0db7ac57f078392d6defab6f704)]*
-    *[Fixes issue #141 by @Apis035]*
+- Fixes #233 - Bump to 4.34.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [500327b](https://github.com/CleanroomMC/HadEnoughItems/commit/500327b92c663d38caec1c0e8398b2886e6b5aee), issue by [@Krutoy242](https://github.com/Krutoy242)]*
+- Disable async index building due to Resource Hogs issue, fixes #141 *[commit by [@Rongmario](https://github.com/Rongmario) in [a3048b5](https://github.com/CleanroomMC/HadEnoughItems/commit/a3048b5e7ea1d0db7ac57f078392d6defab6f704), issue by [@Apis035](https://github.com/Apis035)]*
 - Guard against wider exceptions when building search indices *[commit by [@Rongmario](https://github.com/Rongmario) in [e45949e](https://github.com/CleanroomMC/HadEnoughItems/commit/e45949e1b65e1d045759b07e1e16f7aedbe750b3)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.34.0...4.34.1
 
 ## 4.34.0 - 2026-08-04
 
-## Other
+### Other
 
 - Bump to 4.34.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [348a90b](https://github.com/CleanroomMC/HadEnoughItems/commit/348a90bf09e63c5a18696a8ca35e6db997ae3fb0)]*
 - Fix atlas bleed shown in certain cases when arrows are being drawn *[commit by [@Rongmario](https://github.com/Rongmario) in [9f848a5](https://github.com/CleanroomMC/HadEnoughItems/commit/9f848a5a494f317f3eea36d3cf04dc5ad9ff76e9)]*
-- Fix bookmarks dragging + new config to resolve #3 *[commit by [@Rongmario](https://github.com/Rongmario) in [6874713](https://github.com/CleanroomMC/HadEnoughItems/commit/68747137da1876a97d043f0016ce8a4f6fc11093)]*
-    *[Fixes issue #3 by @PrototypeTrousers]*
+- Fix bookmarks dragging + new config to resolve #3 *[commit by [@Rongmario](https://github.com/Rongmario) in [6874713](https://github.com/CleanroomMC/HadEnoughItems/commit/68747137da1876a97d043f0016ce8a4f6fc11093), issue by [@PrototypeTrousers](https://github.com/PrototypeTrousers)]*
 - Fix bookmarks not able to be dragged *[commit by [@Rongmario](https://github.com/Rongmario) in [ecf39d7](https://github.com/CleanroomMC/HadEnoughItems/commit/ecf39d78db2d81046540e046c505c3eb8b5132c8)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.33.0...4.34.0
 
 ## 4.33.0 - 2026-08-04
 
-## Other
+### Other
 
 - Revert bump and bump to 4.33.0 instead for compatibility's sake *[commit by [@Rongmario](https://github.com/Rongmario) in [8f380d2](https://github.com/CleanroomMC/HadEnoughItems/commit/8f380d22b05f2e163870d90884f4216a58535e45)]*
 - Dumb *[commit by [@Rongmario](https://github.com/Rongmario) in [d44f65b](https://github.com/CleanroomMC/HadEnoughItems/commit/d44f65b786a96d6496e99a2bca25462637f8e9be)]*
@@ -288,12 +315,9 @@
 - Setup publishing, bump to 5.0.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [e79041c](https://github.com/CleanroomMC/HadEnoughItems/commit/e79041c1253634e3bf164a8a41cd2de7914f526b)]*
 - Preparation to bump major versioning *[commit by [@Rongmario](https://github.com/Rongmario) in [bb7eb30](https://github.com/CleanroomMC/HadEnoughItems/commit/bb7eb30c3830eedded9c425b6bf806c94e217501)]*
 - Introduce search index replacing API, for JECh/HECh + cleanup *[commit by [@Rongmario](https://github.com/Rongmario) in [29ae2e5](https://github.com/CleanroomMC/HadEnoughItems/commit/29ae2e5437222cc52ebdfd9dbddb297cbe7fce99)]*
-- Fixed blacklisting issues, resolves #84 *[commit by [@Rongmario](https://github.com/Rongmario) in [e3467cb](https://github.com/CleanroomMC/HadEnoughItems/commit/e3467cbebd0f850e62d92400a213b7f79201d4a9)]*
-    *[Fixes issue #84 by @FlashyGuitar603]*
-- Disable categories through config, resolves #116 *[commit by [@Rongmario](https://github.com/Rongmario) in [ed6a21e](https://github.com/CleanroomMC/HadEnoughItems/commit/ed6a21eb12105a720dee560e878a2774bdca4c77)]*
-    *[Fixes issue #116 by @Bronitt]*
-- Animate adding bookmark ingredients, resolves #82 *[commit by [@Rongmario](https://github.com/Rongmario) in [ca05671](https://github.com/CleanroomMC/HadEnoughItems/commit/ca0567179629577f7c8ed90eff0df7ad19a27608)]*
-    *[Fixes issue #82 by @xJon]*
+- Fixed blacklisting issues, resolves #84 *[commit by [@Rongmario](https://github.com/Rongmario) in [e3467cb](https://github.com/CleanroomMC/HadEnoughItems/commit/e3467cbebd0f850e62d92400a213b7f79201d4a9), issue by [@FlashyGuitar603](https://github.com/FlashyGuitar603)]*
+- Disable categories through config, resolves #116 *[commit by [@Rongmario](https://github.com/Rongmario) in [ed6a21e](https://github.com/CleanroomMC/HadEnoughItems/commit/ed6a21eb12105a720dee560e878a2774bdca4c77), issue by [@Bronitt](https://github.com/Bronitt)]*
+- Animate adding bookmark ingredients, resolves #82 *[commit by [@Rongmario](https://github.com/Rongmario) in [ca05671](https://github.com/CleanroomMC/HadEnoughItems/commit/ca0567179629577f7c8ed90eff0df7ad19a27608), issue by [@xJon](https://github.com/xJon)]*
 - Improve navigation layout around GUI exclusion areas *[PR by [@Circulate233](https://github.com/Circulate233) in [#225](https://github.com/CleanroomMC/HadEnoughItems/pull/225)]*
 - Search indexing powered by mezz's new library + token fixes *[PR by [@Rongmario](https://github.com/Rongmario) in [#231](https://github.com/CleanroomMC/HadEnoughItems/pull/231)]*
 - Avoid consuming scroll event if mouse is in exclusion area *[PR by [@ZZZank](https://github.com/ZZZank) in [#222](https://github.com/CleanroomMC/HadEnoughItems/pull/222)]*
@@ -304,13 +328,10 @@
 - Button now abide the hideOnSinglePage, enabled only when there are adjacent pages *[PR by [@default-dx](https://github.com/default-dx) in [#227](https://github.com/CleanroomMC/HadEnoughItems/pull/227)]*
 - Dedupe updateLayout on first open. *[PR by [@Rsslone](https://github.com/Rsslone) in [#203](https://github.com/CleanroomMC/HadEnoughItems/pull/203)]*
 - Allow mods to expose a slot's ingredient type through providers *[PR by [@romanfedyniak](https://github.com/romanfedyniak) in [#230](https://github.com/CleanroomMC/HadEnoughItems/pull/230)]*
-    *[Fixes issue #229 by @romanfedyniak]*
-- Store actions separately from buttons to prevent collisions, fixes #206 *[commit by [@Rongmario](https://github.com/Rongmario) in [d490998](https://github.com/CleanroomMC/HadEnoughItems/commit/d49099824da2ce5f569ddd02a0aba1bcf3283eac)]*
-    *[Fixes issue #206 by @gberguy]*
-- Skip HEI keybinds if text field is focused, fixes #168 *[commit by [@Rongmario](https://github.com/Rongmario) in [3b5e182](https://github.com/CleanroomMC/HadEnoughItems/commit/3b5e18248c8c014468b3aa72125c5e1ce889ee37)]*
-    *[Fixes issue #168 by @romanfedyniak]*
-- Fixes #226 *[commit by [@Rongmario](https://github.com/Rongmario) in [1ad8fa7](https://github.com/CleanroomMC/HadEnoughItems/commit/1ad8fa7aeafc4d77111177de3d149fde03a34b13)]*
-    *[Fixes issue #226 by @ChromaPIE]*
+    *[Fixes issue #229 by [@romanfedyniak](https://github.com/romanfedyniak)]*
+- Store actions separately from buttons to prevent collisions, fixes #206 *[commit by [@Rongmario](https://github.com/Rongmario) in [d490998](https://github.com/CleanroomMC/HadEnoughItems/commit/d49099824da2ce5f569ddd02a0aba1bcf3283eac), issue by [@gberguy](https://github.com/gberguy)]*
+- Skip HEI keybinds if text field is focused, fixes #168 *[commit by [@Rongmario](https://github.com/Rongmario) in [3b5e182](https://github.com/CleanroomMC/HadEnoughItems/commit/3b5e18248c8c014468b3aa72125c5e1ce889ee37), issue by [@romanfedyniak](https://github.com/romanfedyniak)]*
+- Fixes #226 *[commit by [@Rongmario](https://github.com/Rongmario) in [1ad8fa7](https://github.com/CleanroomMC/HadEnoughItems/commit/1ad8fa7aeafc4d77111177de3d149fde03a34b13), issue by [@ChromaPIE](https://github.com/ChromaPIE)]*
 - Use the new up and down bookmarks *[commit by [@Rongmario](https://github.com/Rongmario) in [f6e3c9a](https://github.com/CleanroomMC/HadEnoughItems/commit/f6e3c9a5a5a9332f74361b79e1a2bcbaa3f321dd)]*
 - Only open the bookmark overlay once a recipe is bookmarked *[commit by [@Rongmario](https://github.com/Rongmario) in [3c26b03](https://github.com/CleanroomMC/HadEnoughItems/commit/3c26b03e39e26e3a21de41a6d61edc479b6658a7)]*
 - README on keybinds *[commit by [@Rongmario](https://github.com/Rongmario) in [96a2919](https://github.com/CleanroomMC/HadEnoughItems/commit/96a29192b70ce6a0069ee20c2aaf6e6aee14592c)]*
@@ -319,7 +340,7 @@
 - A little bookmarks & autocrafting rewrite *[commit by [@Rongmario](https://github.com/Rongmario) in [202bc45](https://github.com/CleanroomMC/HadEnoughItems/commit/202bc45c238da112eb41b4118d5830594ff7deed)]*
 - Update gradle + RFG *[commit by [@Rongmario](https://github.com/Rongmario) in [51d34db](https://github.com/CleanroomMC/HadEnoughItems/commit/51d34dba1cf634606c5883aa918bb34d489df4bf)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@default-dx](https://github.com/default-dx) made their first contribution!**
 - **[@romanfedyniak](https://github.com/romanfedyniak) made their first contribution!**
@@ -328,22 +349,21 @@
 
 ## 4.32.0 - 2026-07-10
 
-## Bug Fix
+### Bug Fix
 
 - Fix wrong lang key ids *[PR by [@WaitingIdly](https://github.com/WaitingIdly) in [#211](https://github.com/CleanroomMC/HadEnoughItems/pull/211)]*
 
-## Other
+### Other
 
 - Bump to 4.32.0 - Beta *[commit by [@Rongmario](https://github.com/Rongmario) in [44ea858](https://github.com/CleanroomMC/HadEnoughItems/commit/44ea858b0e715767d25dc68dfc6cdcc7928d6c9d)]*
 - Consider crafting grid as part of the inventory *[commit by [@Rongmario](https://github.com/Rongmario) in [d684b38](https://github.com/CleanroomMC/HadEnoughItems/commit/d684b38801d79ba2eff906a585338091035a66dc)]*
 - Autocrafting fixes + cyclical recipe fixes *[commit by [@Rongmario](https://github.com/Rongmario) in [3170fe0](https://github.com/CleanroomMC/HadEnoughItems/commit/3170fe0ae6921b80742fedf055b2f4b5aacbf64e)]*
 - Search recipe in both favorite-d and other bookmarked recipes *[PR by [@ZZZank](https://github.com/ZZZank) in [#216](https://github.com/CleanroomMC/HadEnoughItems/pull/216)]*
 - Optimize AnvilRecipe storage *[PR by [@jchung01](https://github.com/jchung01) in [#208](https://github.com/CleanroomMC/HadEnoughItems/pull/208)]*
-- Fixes #217 *[commit by [@Rongmario](https://github.com/Rongmario) in [befac97](https://github.com/CleanroomMC/HadEnoughItems/commit/befac972009d36f968ac0fd09569568e8fc576bf)]*
-    *[Fixes issue #217 by @Romz24]*
+- Fixes #217 *[commit by [@Rongmario](https://github.com/Rongmario) in [befac97](https://github.com/CleanroomMC/HadEnoughItems/commit/befac972009d36f968ac0fd09569568e8fc576bf), issue by [@Romz24](https://github.com/Romz24)]*
 - Fix race conditions with recipe wrappers casting to the wrong classes *[commit by [@Rongmario](https://github.com/Rongmario) in [d5a4491](https://github.com/CleanroomMC/HadEnoughItems/commit/d5a449180fbf29744114ee3c062683a961cafea7)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@ZZZank](https://github.com/ZZZank) made their first contribution!**
 - **[@jchung01](https://github.com/jchung01) made their first contribution!**
@@ -352,11 +372,11 @@
 
 ## 4.31.2 - 2026-05-13
 
-## Bug Fix
+### Bug Fix
 
 - Fix enable mode for filter *[PR by [@Goldenlion5648](https://github.com/Goldenlion5648) in [#200](https://github.com/CleanroomMC/HadEnoughItems/pull/200)]*
 
-## Other
+### Other
 
 - Bump to 4.31.2 *[commit by [@Rongmario](https://github.com/Rongmario) in [8ec006c](https://github.com/CleanroomMC/HadEnoughItems/commit/8ec006c48573556f1ce4a0a24f11b98fa085d3d0)]*
 - PairList *[commit by [@Rongmario](https://github.com/Rongmario) in [c127dd9](https://github.com/CleanroomMC/HadEnoughItems/commit/c127dd9d45ccdca36f8792ced1cb3685e242a5b0)]*
@@ -365,7 +385,7 @@
 
 ## 4.31.1 - 2026-04-28
 
-## Other
+### Other
 
 - Bump to 4.31.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [ae3d26b](https://github.com/CleanroomMC/HadEnoughItems/commit/ae3d26b643902237710900a75ab4cdf08a4e2ca5)]*
 - Ungrab search on update *[PR by [@WaitingIdly](https://github.com/WaitingIdly) in [#199](https://github.com/CleanroomMC/HadEnoughItems/pull/199)]*
@@ -377,7 +397,7 @@
 
 ## 4.31.0 - 2026-04-26
 
-## Other
+### Other
 
 - Bump to 4.31.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [2b9f28a](https://github.com/CleanroomMC/HadEnoughItems/commit/2b9f28a331099ce862de05af370336d0b8f5d8b6)]*
 - Recipe Search/Filtering *[PR by [@WaitingIdly](https://github.com/WaitingIdly) in [#188](https://github.com/CleanroomMC/HadEnoughItems/pull/188)]*
@@ -387,7 +407,7 @@
 - Add category uid to tooltip *[PR by [@WaitingIdly](https://github.com/WaitingIdly) in [#190](https://github.com/CleanroomMC/HadEnoughItems/pull/190)]*
 - Improve Node's `contains` performance *[commit by [@Rongmario](https://github.com/Rongmario) in [ba0b631](https://github.com/CleanroomMC/HadEnoughItems/commit/ba0b631520942cafe3de401813efb557dc1e09cf)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Goldenlion5648](https://github.com/Goldenlion5648) made their first contribution!**
 
@@ -395,7 +415,7 @@
 
 ## 4.30.3 - 2026-04-17
 
-## Other
+### Other
 
 - Bump to 4.30.3 *[commit by [@Rongmario](https://github.com/Rongmario) in [79f8eca](https://github.com/CleanroomMC/HadEnoughItems/commit/79f8eca5683952ebc729d392a4019c8f3f734521)]*
 - Recipe Category Header Fix *[PR by [@WaitingIdly](https://github.com/WaitingIdly) in [#189](https://github.com/CleanroomMC/HadEnoughItems/pull/189)]*
@@ -411,7 +431,7 @@
 
 ## 4.30.2 - 2026-04-09
 
-## Other
+### Other
 
 - Bump to 4.30.2 *[commit by [@Rongmario](https://github.com/Rongmario) in [4c8ec67](https://github.com/CleanroomMC/HadEnoughItems/commit/4c8ec6728645a5c627e01d18ee35094e1d1789c2)]*
 - Fixed weird extra spaces *[commit by [@Rongmario](https://github.com/Rongmario) in [d9648e5](https://github.com/CleanroomMC/HadEnoughItems/commit/d9648e50e348fa011746435b9c2fc7e655c15976)]*
@@ -429,7 +449,7 @@
 
 ## 4.30.1 - 2026-04-07
 
-## Other
+### Other
 
 - Bump to 4.30.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [d915e24](https://github.com/CleanroomMC/HadEnoughItems/commit/d915e24e5e7d288628e624aee4a08dfa98305846)]*
 - Update Simplified Chinese localization *[PR by [@ZHAY10086](https://github.com/ZHAY10086) in [#178](https://github.com/CleanroomMC/HadEnoughItems/pull/178)]*
@@ -439,11 +459,11 @@
 
 ## 4.30.0 - 2026-04-07
 
-## Bug Fix
+### Bug Fix
 
 - Fix bug *[PR by [@Circulate233](https://github.com/Circulate233) in [#176](https://github.com/CleanroomMC/HadEnoughItems/pull/176)]*
 
-## Other
+### Other
 
 - 4.30.0 Beta *[commit by [@Rongmario](https://github.com/Rongmario) in [d1b584b](https://github.com/CleanroomMC/HadEnoughItems/commit/d1b584b3add0a44192586748ab0ff986b7cd6950)]*
 - Add ability to reorder bookmark groups, hotkey for adding recipes to bookmarks *[PR by [@kacperoo29](https://github.com/kacperoo29) in [#171](https://github.com/CleanroomMC/HadEnoughItems/pull/171)]*
@@ -460,7 +480,7 @@
 - Since javadoc marker for new RecipeUtil class *[commit by [@Rongmario](https://github.com/Rongmario) in [b092ffc](https://github.com/CleanroomMC/HadEnoughItems/commit/b092ffc518521c740a9d6047c68d80ef15668613)]*
 - Helps modders search for recipes quickly *[commit by [@Rongmario](https://github.com/Rongmario) in [2f839d9](https://github.com/CleanroomMC/HadEnoughItems/commit/2f839d9429b2bd8a2516dc26688783d6ad121b4c)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@kacperoo29](https://github.com/kacperoo29) made their first contribution!**
 - **[@Monniasza](https://github.com/Monniasza) made their first contribution!**
@@ -471,22 +491,19 @@
 
 ## 4.29.15 - 2026-01-24
 
-## Other
+### Other
 
 - Bump to 4.29.15 *[commit by [@Rongmario](https://github.com/Rongmario) in [1c5a70d](https://github.com/CleanroomMC/HadEnoughItems/commit/1c5a70d75513a5218474477a36b69c50103cc03d)]*
 - Minify payload for PacketCraftUpdate *[commit by [@Rongmario](https://github.com/Rongmario) in [3bc82ae](https://github.com/CleanroomMC/HadEnoughItems/commit/3bc82aed617bb5bb8a692f29395165c4d514dc03)]*
-- Run item crafted tracker on server side, fixes #166 *[commit by [@Rongmario](https://github.com/Rongmario) in [aa9bab4](https://github.com/CleanroomMC/HadEnoughItems/commit/aa9bab49f27c5644d65e8747d0320569d7e11885)]*
-    *[Fixes issue #166 by @saovenn]*
-- Fixes #167, only attempt to remove old search entries when config is old *[commit by [@Rongmario](https://github.com/Rongmario) in [52b7e21](https://github.com/CleanroomMC/HadEnoughItems/commit/52b7e2191077cd001717b5f2e2137758e4203acc)]*
-    *[Fixes issue #167 by @Apis035]*
-- Toggle overlay to work in GUIs and when text isn't focused, fixes #164 *[commit by [@Rongmario](https://github.com/Rongmario) in [246fc70](https://github.com/CleanroomMC/HadEnoughItems/commit/246fc70b05fef9596d3310d96bec17f159c4b347)]*
-    *[Fixes issue #164 by @ProTriforcer]*
+- Run item crafted tracker on server side, fixes #166 *[commit by [@Rongmario](https://github.com/Rongmario) in [aa9bab4](https://github.com/CleanroomMC/HadEnoughItems/commit/aa9bab49f27c5644d65e8747d0320569d7e11885), issue by [@saovenn](https://github.com/saovenn)]*
+- Fixes #167, only attempt to remove old search entries when config is old *[commit by [@Rongmario](https://github.com/Rongmario) in [52b7e21](https://github.com/CleanroomMC/HadEnoughItems/commit/52b7e2191077cd001717b5f2e2137758e4203acc), issue by [@Apis035](https://github.com/Apis035)]*
+- Toggle overlay to work in GUIs and when text isn't focused, fixes #164 *[commit by [@Rongmario](https://github.com/Rongmario) in [246fc70](https://github.com/CleanroomMC/HadEnoughItems/commit/246fc70b05fef9596d3310d96bec17f159c4b347), issue by [@ProTriforcer](https://github.com/ProTriforcer)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.29.14...4.29.15
 
 ## 4.29.14 - 2025-12-28
 
-## Other
+### Other
 
 - Bump to 4.29.14 *[commit by [@Rongmario](https://github.com/Rongmario) in [c8d2088](https://github.com/CleanroomMC/HadEnoughItems/commit/c8d2088994a9b8774a3e7a20aaf2373fa99651ee)]*
 - Make sure packet releases regardless of player existence *[commit by [@Rongmario](https://github.com/Rongmario) in [e93f1d7](https://github.com/CleanroomMC/HadEnoughItems/commit/e93f1d7c7d30e61f436f5311619932b60874b928)]*
@@ -495,7 +512,7 @@
 - Fix Fluid Rendering in Bookmarks *[PR by [@IntegerLimit](https://github.com/IntegerLimit) in [#161](https://github.com/CleanroomMC/HadEnoughItems/pull/161)]*
 - Allow Using Keypad Enter to Give Up Focus *[PR by [@IntegerLimit](https://github.com/IntegerLimit) in [#160](https://github.com/CleanroomMC/HadEnoughItems/pull/160)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@mlbv](https://github.com/mlbv) made their first contribution!**
 
@@ -503,7 +520,7 @@
 
 ## 4.29.13 - 2025-12-16
 
-## Other
+### Other
 
 - Bump to 4.29.13 *[commit by [@Rongmario](https://github.com/Rongmario) in [7236ccd](https://github.com/CleanroomMC/HadEnoughItems/commit/7236ccd55888b709269c2ad1c264f043ceb96205)]*
 - Formatting *[commit by [@Rongmario](https://github.com/Rongmario) in [929efab](https://github.com/CleanroomMC/HadEnoughItems/commit/929efabcf41c2bb63e706c9fda127b1b67d50b3a)]*
@@ -514,7 +531,7 @@
 
 ## 4.29.12 - 2025-12-01
 
-## Other
+### Other
 
 - Bump to 4.29.12 *[commit by [@Rongmario](https://github.com/Rongmario) in [30c139e](https://github.com/CleanroomMC/HadEnoughItems/commit/30c139ea594bb0b52ecd8e1a07e71a4b23c76a52)]*
 - Allow left panel to have wrapped prev/next pages, original behaviour *[commit by [@Rongmario](https://github.com/Rongmario) in [b8e9608](https://github.com/CleanroomMC/HadEnoughItems/commit/b8e9608bfd8fe54ea91ff0c54be6d1bd579637ad)]*
@@ -524,7 +541,7 @@
 
 ## 4.29.11 - 2025-11-19
 
-## Other
+### Other
 
 - Bump to 4.29.11 *[commit by [@Rongmario](https://github.com/Rongmario) in [a060e5e](https://github.com/CleanroomMC/HadEnoughItems/commit/a060e5eb86973f947465397eb5e3c161d31806b4)]*
 - Fixed erroneous rendering on labels that should be hidden *[commit by [@Rongmario](https://github.com/Rongmario) in [de71ddb](https://github.com/CleanroomMC/HadEnoughItems/commit/de71ddb12a5fe2d9235dce8f8591fa5a85815893)]*
@@ -533,7 +550,7 @@
 
 ## 4.29.10 - 2025-11-18
 
-## Other
+### Other
 
 - Bump to 4.29.10 *[commit by [@Rongmario](https://github.com/Rongmario) in [c269e1e](https://github.com/CleanroomMC/HadEnoughItems/commit/c269e1e8558bd925a6e16e4f722336287706c22c)]*
 - Leave gap on the left hand side for navigation + bookmark button *[commit by [@Rongmario](https://github.com/Rongmario) in [f4cf4eb](https://github.com/CleanroomMC/HadEnoughItems/commit/f4cf4eb57aa0b1a7167c4bb7ba16a111de6c3f3d)]*
@@ -544,7 +561,7 @@
 - Show recipe id only when advanced tooltips is on and shift is pressed *[commit by [@Rongmario](https://github.com/Rongmario) in [42e3170](https://github.com/CleanroomMC/HadEnoughItems/commit/42e317017860c288aa152d2a574f2eda2fdc5a7f)]*
 - Fixed sources jar containing api classes instead of sources *[commit by [@Rongmario](https://github.com/Rongmario) in [2560363](https://github.com/CleanroomMC/HadEnoughItems/commit/2560363724f1b65396dd5e792dbe7c3be5e334a0)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@ihfuhgljclhflhc](https://github.com/ihfuhgljclhflhc) made their first contribution!**
 
@@ -552,29 +569,25 @@
 
 ## 4.29.9 - 2025-11-02
 
-## Other
+### Other
 
 - Bump to 4.29.9 *[commit by [@Rongmario](https://github.com/Rongmario) in [34bf2b4](https://github.com/CleanroomMC/HadEnoughItems/commit/34bf2b448d6ae7a879fd875cd0b1d6c35440fb7c)]*
 - Fix Search Bar Not Giving Up Focus *[PR by [@IntegerLimit](https://github.com/IntegerLimit) in [#154](https://github.com/CleanroomMC/HadEnoughItems/pull/154)]*
 - Backwards Compatibility for Old Bookmark Files *[PR by [@IntegerLimit](https://github.com/IntegerLimit) in [#153](https://github.com/CleanroomMC/HadEnoughItems/pull/153)]*
-- Fixed #150 *[commit by [@Rongmario](https://github.com/Rongmario) in [ad5c142](https://github.com/CleanroomMC/HadEnoughItems/commit/ad5c142861c24a5ea771bdeacfa570324f003c45)]*
-    *[Fixes issue #150 by @daveytan1117]*
-- Resolves #144 *[commit by [@Rongmario](https://github.com/Rongmario) in [6912ce8](https://github.com/CleanroomMC/HadEnoughItems/commit/6912ce81c3331cb8b6a6ce6184b89d2e1b5db6d9)]*
-    *[Fixes issue #144 by @Bronitt]*
-- Rebuild search trees on any search category configs changing, fixes #151 *[commit by [@Rongmario](https://github.com/Rongmario) in [4e9746d](https://github.com/CleanroomMC/HadEnoughItems/commit/4e9746d0f67ee7ee8fb8ec30887a3dc460886fdb)]*
-    *[Fixes issue #151 by @lordPhantom397]*
-- Failsafe when paginating, resolves #146 *[commit by [@Rongmario](https://github.com/Rongmario) in [fc95c81](https://github.com/CleanroomMC/HadEnoughItems/commit/fc95c81741f5974ca005a6a8f9f3dceadb243bee)]*
-    *[Fixes issue #146 by @twowzh]*
+- Fixed #150 *[commit by [@Rongmario](https://github.com/Rongmario) in [ad5c142](https://github.com/CleanroomMC/HadEnoughItems/commit/ad5c142861c24a5ea771bdeacfa570324f003c45), issue by [@daveytan1117](https://github.com/daveytan1117)]*
+- Resolves #144 *[commit by [@Rongmario](https://github.com/Rongmario) in [6912ce8](https://github.com/CleanroomMC/HadEnoughItems/commit/6912ce81c3331cb8b6a6ce6184b89d2e1b5db6d9), issue by [@Bronitt](https://github.com/Bronitt)]*
+- Rebuild search trees on any search category configs changing, fixes #151 *[commit by [@Rongmario](https://github.com/Rongmario) in [4e9746d](https://github.com/CleanroomMC/HadEnoughItems/commit/4e9746d0f67ee7ee8fb8ec30887a3dc460886fdb), issue by [@lordPhantom397](https://github.com/lordPhantom397)]*
+- Failsafe when paginating, resolves #146 *[commit by [@Rongmario](https://github.com/Rongmario) in [fc95c81](https://github.com/CleanroomMC/HadEnoughItems/commit/fc95c81741f5974ca005a6a8f9f3dceadb243bee), issue by [@twowzh](https://github.com/twowzh)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.29.8...4.29.9
 
 ## 4.29.8 - 2025-10-02
 
-## Bug Fix
+### Bug Fix
 
 - Backwards compat with AE2 *[PR by [@bruberu](https://github.com/bruberu) in [#145](https://github.com/CleanroomMC/HadEnoughItems/pull/145)]*
 
-## Other
+### Other
 
 - Bump to 4.29.8 *[commit by [@Rongmario](https://github.com/Rongmario) in [feaf4b2](https://github.com/CleanroomMC/HadEnoughItems/commit/feaf4b2e3ba75519903e8a14a95058d0c0232bae)]*
 - Update README *[commit by [@Rongmario](https://github.com/Rongmario) in [cd941eb](https://github.com/CleanroomMC/HadEnoughItems/commit/cd941ebe3aa61752b4ba9fa7500dd25bfacaa95e)]*
@@ -583,20 +596,19 @@
 
 ## 4.29.7 - 2025-09-04
 
-## Bug Fix
+### Bug Fix
 
 - UI logic *[PR by [@bruberu](https://github.com/bruberu) in [#135](https://github.com/CleanroomMC/HadEnoughItems/pull/135)]*
 
-## Other
+### Other
 
 - Bump to 4.29.7 *[commit by [@Rongmario](https://github.com/Rongmario) in [12b6e09](https://github.com/CleanroomMC/HadEnoughItems/commit/12b6e093cd29e35ff67836e2e561d791eeca602e)]*
 - Ctor reordering *[commit by [@Rongmario](https://github.com/Rongmario) in [2409769](https://github.com/CleanroomMC/HadEnoughItems/commit/24097697dfef75f2a9fa8917cb032b52af14346e)]*
-- Fixes #137, backwards compatibility with PacketRecipeTransfer ctors *[commit by [@Rongmario](https://github.com/Rongmario) in [24990be](https://github.com/CleanroomMC/HadEnoughItems/commit/24990beb837137766474eb782e28d4143c84b6f4)]*
-    *[Fixes issue #137 by @Circulate233]*
+- Fixes #137, backwards compatibility with PacketRecipeTransfer ctors *[commit by [@Rongmario](https://github.com/Rongmario) in [24990be](https://github.com/CleanroomMC/HadEnoughItems/commit/24990beb837137766474eb782e28d4143c84b6f4), issue by [@Circulate233](https://github.com/Circulate233)]*
 - Add logo *[PR by duckuser123 in [#139](https://github.com/CleanroomMC/HadEnoughItems/pull/139)]*
 - Fix incorrect key *[PR by [@Circulate233](https://github.com/Circulate233) in [#136](https://github.com/CleanroomMC/HadEnoughItems/pull/136)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Circulate233](https://github.com/Circulate233) made their first contribution!**
 
@@ -604,44 +616,39 @@
 
 ## 4.29.6 - 2025-08-26
 
-## Other
+### Other
 
 - Bump to 4.29.6 (Beta) *[commit by [@Rongmario](https://github.com/Rongmario) in [7be2c43](https://github.com/CleanroomMC/HadEnoughItems/commit/7be2c431ca4e65c18f9006fbd6491fd2a832f327)]*
-- Fixes #129 *[commit by [@Rongmario](https://github.com/Rongmario) in [7619670](https://github.com/CleanroomMC/HadEnoughItems/commit/7619670c90bb7b62524e7459aec1fe2d71bf8c30)]*
-    *[Fixes issue #129 by @ChromaPIE]*
+- Fixes #129 *[commit by [@Rongmario](https://github.com/Rongmario) in [7619670](https://github.com/CleanroomMC/HadEnoughItems/commit/7619670c90bb7b62524e7459aec1fe2d71bf8c30), issue by [@ChromaPIE](https://github.com/ChromaPIE)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.29.5...4.29.6
 
 ## 4.29.5 - 2025-08-26
 
-## Bug Fix
+### Bug Fix
 
 - Autocrafting issues round 4 *[PR by [@bruberu](https://github.com/bruberu) in [#132](https://github.com/CleanroomMC/HadEnoughItems/pull/132)]*
 
-## Other
+### Other
 
 - Bump to 4.29.5 (Beta) *[commit by [@Rongmario](https://github.com/Rongmario) in [962822e](https://github.com/CleanroomMC/HadEnoughItems/commit/962822e5693d732ee0f993ca4573c8d66fd45824)]*
-- Bandaged fix, resolves #129 *[commit by [@Rongmario](https://github.com/Rongmario) in [38418c0](https://github.com/CleanroomMC/HadEnoughItems/commit/38418c03f8c1e35bc10affb1aeb657731162219f)]*
-    *[Fixes issue #129 by @ChromaPIE]*
+- Bandaged fix, resolves #129 *[commit by [@Rongmario](https://github.com/Rongmario) in [38418c0](https://github.com/CleanroomMC/HadEnoughItems/commit/38418c03f8c1e35bc10affb1aeb657731162219f), issue by [@ChromaPIE](https://github.com/ChromaPIE)]*
 - Replaced some lang mentions of JEI to HEI *[commit by [@Rongmario](https://github.com/Rongmario) in [45ea99e](https://github.com/CleanroomMC/HadEnoughItems/commit/45ea99ea4be5e9ea5224ca9ee91f21ebe08372cf)]*
 - Fixed up some lang entries *[commit by [@Rongmario](https://github.com/Rongmario) in [3a0b966](https://github.com/CleanroomMC/HadEnoughItems/commit/3a0b966825ba701157581deb11cf1b99472062cd)]*
-- Decoupled count rendering, use it on bookmarks, resolves #124 *[commit by [@Rongmario](https://github.com/Rongmario) in [48c7c95](https://github.com/CleanroomMC/HadEnoughItems/commit/48c7c95856085f3748d3fdc82fc162cdde9698d5)]*
-    *[Fixes issue #124 by @cpq456y]*
+- Decoupled count rendering, use it on bookmarks, resolves #124 *[commit by [@Rongmario](https://github.com/Rongmario) in [48c7c95](https://github.com/CleanroomMC/HadEnoughItems/commit/48c7c95856085f3748d3fdc82fc162cdde9698d5), issue by [@cpq456y](https://github.com/cpq456y)]*
 - Cleanup recipe layout button methods *[commit by [@Rongmario](https://github.com/Rongmario) in [748a267](https://github.com/CleanroomMC/HadEnoughItems/commit/748a267477568b4157cb4236638e1cf1da69ad31)]*
-- Resolves #131 with a null check *[commit by [@Rongmario](https://github.com/Rongmario) in [b7b527c](https://github.com/CleanroomMC/HadEnoughItems/commit/b7b527ca6d20f89467fd2d11c9dc222513da78ca)]*
-    *[Fixes issue #131 by @Xplodin]*
-- Resolves #127, the root issue needs investigating *[commit by [@Rongmario](https://github.com/Rongmario) in [4f5c8b4](https://github.com/CleanroomMC/HadEnoughItems/commit/4f5c8b4190c68113454829018c25cd3af1bd6128)]*
-    *[Fixes issue #127 by @Xplodin]*
+- Resolves #131 with a null check *[commit by [@Rongmario](https://github.com/Rongmario) in [b7b527c](https://github.com/CleanroomMC/HadEnoughItems/commit/b7b527ca6d20f89467fd2d11c9dc222513da78ca), issue by [@Xplodin](https://github.com/Xplodin)]*
+- Resolves #127, the root issue needs investigating *[commit by [@Rongmario](https://github.com/Rongmario) in [4f5c8b4](https://github.com/CleanroomMC/HadEnoughItems/commit/4f5c8b4190c68113454829018c25cd3af1bd6128), issue by [@Xplodin](https://github.com/Xplodin)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.29.4...4.29.5
 
 ## 4.29.4 - 2025-08-25
 
-## Bug Fix
+### Bug Fix
 
 - CME *[PR by [@bruberu](https://github.com/bruberu) in [#130](https://github.com/CleanroomMC/HadEnoughItems/pull/130)]*
 
-## Other
+### Other
 
 - Bump to 4.29.4 (Beta) *[commit by [@Rongmario](https://github.com/Rongmario) in [836af6c](https://github.com/CleanroomMC/HadEnoughItems/commit/836af6cf1c58df742483dfc8278d56954a4b9e95)]*
 - Fix buffering ingredients not working properly with bookmark grid *[commit by [@Rongmario](https://github.com/Rongmario) in [90b86fd](https://github.com/CleanroomMC/HadEnoughItems/commit/90b86fd1f534308532c82e300bd91ba712decbd2)]*
@@ -650,17 +657,16 @@
 
 ## 4.29.3 - 2025-08-20
 
-## Bug Fix
+### Bug Fix
 
 - Autocrafting issues, round 2 *[PR by [@bruberu](https://github.com/bruberu) in [#123](https://github.com/CleanroomMC/HadEnoughItems/pull/123)]*
-    *[Fixes issue #122 by @Xplodin]*
+    *[Fixes issue #122 by [@Xplodin](https://github.com/Xplodin)]*
 
-## Other
+### Other
 
 - Bump to 4.29.3 (Beta) *[commit by [@Rongmario](https://github.com/Rongmario) in [c318ea3](https://github.com/CleanroomMC/HadEnoughItems/commit/c318ea3fc6d7f0c910b563ae191bba3586f2ed07)]*
 - Copy only once in removeNulls method *[commit by [@Rongmario](https://github.com/Rongmario) in [7999d6b](https://github.com/CleanroomMC/HadEnoughItems/commit/7999d6bce31e047abcd854243c5defbc8da96561)]*
-- Fixes #125, reintroduces a method, deprecate it and warn in logs *[commit by [@Rongmario](https://github.com/Rongmario) in [a85c18e](https://github.com/CleanroomMC/HadEnoughItems/commit/a85c18e1339afc08ef9e1d8ffe9c74e25e5a961d)]*
-    *[Fixes issue #125 by @Inbalurgator]*
+- Fixes #125, reintroduces a method, deprecate it and warn in logs *[commit by [@Rongmario](https://github.com/Rongmario) in [a85c18e](https://github.com/CleanroomMC/HadEnoughItems/commit/a85c18e1339afc08ef9e1d8ffe9c74e25e5a961d), issue by [@Inbalurgator](https://github.com/Inbalurgator)]*
 - Eliminate unnecessary lookups & a typo fix from last commit *[commit by [@Rongmario](https://github.com/Rongmario) in [6bbd2ea](https://github.com/CleanroomMC/HadEnoughItems/commit/6bbd2ead754c03764965957209cb460615128eb1)]*
 - Use correctly typed primitive interfaces for correct method calls *[commit by [@Rongmario](https://github.com/Rongmario) in [fdbe09f](https://github.com/CleanroomMC/HadEnoughItems/commit/fdbe09f379d17c85bd24eb4f989829d5df786163)]*
 - Removed duplicated recipeIds map insertion *[commit by [@Rongmario](https://github.com/Rongmario) in [240de45](https://github.com/CleanroomMC/HadEnoughItems/commit/240de45cc1b0489b0446f22e433120f6abb17d32)]*
@@ -671,11 +677,11 @@
 
 ## 4.29.2 - 2025-08-08
 
-## Bug Fix
+### Bug Fix
 
 - Autocrafting issues, round 1 *[PR by [@bruberu](https://github.com/bruberu) in [#119](https://github.com/CleanroomMC/HadEnoughItems/pull/119)]*
 
-## Other
+### Other
 
 - Bump to 4.29.2 (Beta) *[commit by [@Rongmario](https://github.com/Rongmario) in [8651b7d](https://github.com/CleanroomMC/HadEnoughItems/commit/8651b7ddefb7eeb9d627e7a720e961dafec7d062)]*
 
@@ -683,7 +689,7 @@
 
 ## 4.29.1 - 2025-07-30
 
-## Other
+### Other
 
 - Bump to 4.29.1 (Beta) *[commit by [@Rongmario](https://github.com/Rongmario) in [b600b95](https://github.com/CleanroomMC/HadEnoughItems/commit/b600b95e46c9f3764d9a07e562f8016d7f25a081)]*
 - Mark nullable for bookmark item's group *[commit by [@Rongmario](https://github.com/Rongmario) in [a176e65](https://github.com/CleanroomMC/HadEnoughItems/commit/a176e65599505cf5eb1110ab33dc87b369a60457)]*
@@ -693,15 +699,15 @@
 
 ## 4.29.0 - 2025-07-29
 
-## Feature
+### Feature
 
 - Autocrafting *[PR by [@bruberu](https://github.com/bruberu), romanfedyniak in [#115](https://github.com/CleanroomMC/HadEnoughItems/pull/115)]*
 
-## Other
+### Other
 
 - Bump to 4.29.0 (Beta) *[commit by [@Rongmario](https://github.com/Rongmario) in [8c7bd0b](https://github.com/CleanroomMC/HadEnoughItems/commit/8c7bd0b00ed651a184bd0f53f260ce8914bf12d8)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@bruberu](https://github.com/bruberu) made their first contribution!**
 
@@ -709,16 +715,15 @@
 
 ## 4.28.1 - 2025-07-29
 
-## Other
+### Other
 
 - Bump to 4.28.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [46024a5](https://github.com/CleanroomMC/HadEnoughItems/commit/46024a57f6af40e1bf11ef74e49ba8b95f57a811)]*
-- Better way of moving bookmark file, closes #110, thanks @Exaxxion! *[commit by [@Rongmario](https://github.com/Rongmario) in [520cef7](https://github.com/CleanroomMC/HadEnoughItems/commit/520cef79ef315f107807d0e427c296d0b0df81e2)]*
-    *[Fixes issue #110 by @Exaxxion]*
+- Better way of moving bookmark file, closes #110, thanks @Exaxxion! *[commit by [@Rongmario](https://github.com/Rongmario) in [520cef7](https://github.com/CleanroomMC/HadEnoughItems/commit/520cef79ef315f107807d0e427c296d0b0df81e2), issue by [@Exaxxion](https://github.com/Exaxxion)]*
 - Simplify logic when rendering stacks (Thanks to ne01nvader for the heads up) *[commit by [@Rongmario](https://github.com/Rongmario) in [963f1b9](https://github.com/CleanroomMC/HadEnoughItems/commit/963f1b9f136806a0fbf013172ac19138825db679)]*
 - Fix Alignment of Counts in Custom Renderer *[PR by [@IntegerLimit](https://github.com/IntegerLimit) in [#111](https://github.com/CleanroomMC/HadEnoughItems/pull/111)]*
 - Change Default Start to Recipe Only False *[PR by [@IntegerLimit](https://github.com/IntegerLimit) in [#112](https://github.com/CleanroomMC/HadEnoughItems/pull/112)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@IntegerLimit](https://github.com/IntegerLimit) made their first contribution!**
 
@@ -726,7 +731,7 @@
 
 ## 4.28.0 - 2025-04-25
 
-## Other
+### Other
 
 - Bump to 4.28.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [97cac76](https://github.com/CleanroomMC/HadEnoughItems/commit/97cac76b521d4a7baf768ddf20ec2bf2dbc55f5d)]*
 - Added experimental way to skip ingredients when reloading recipes only *[commit by [@Rongmario](https://github.com/Rongmario) in [c3fea78](https://github.com/CleanroomMC/HadEnoughItems/commit/c3fea788a2950ed36feb20f97c8afaf4a60a2725)]*
@@ -738,7 +743,7 @@
 - Further optimizes memory layout of search trees *[commit by [@Rongmario](https://github.com/Rongmario) in [7423693](https://github.com/CleanroomMC/HadEnoughItems/commit/7423693983fcfb0f6993a225f2c8bc9b91abb23a)]*
 - Update gradle + RFG *[commit by [@Rongmario](https://github.com/Rongmario) in [2793f06](https://github.com/CleanroomMC/HadEnoughItems/commit/2793f06ba25a19b629232b0e4e0c49171f5ee675)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@gardenevery](https://github.com/gardenevery) made their first contribution!**
 
@@ -746,7 +751,7 @@
 
 ## 4.27.3 - 2025-02-12
 
-## Other
+### Other
 
 - Bump to 4.27.3 *[commit by [@Rongmario](https://github.com/Rongmario) in [1f0a3c4](https://github.com/CleanroomMC/HadEnoughItems/commit/1f0a3c49313252b478471565d7a22d25193dfa6b)]*
 - Allow ordered temp map to be linked too *[commit by [@Rongmario](https://github.com/Rongmario) in [b3f4f56](https://github.com/CleanroomMC/HadEnoughItems/commit/b3f4f56ea75eef7c4e96ca03807a2dedaadb0031)]*
@@ -756,7 +761,7 @@
 
 ## 4.27.2 - 2025-02-11
 
-## Other
+### Other
 
 - Bump to 4.27.2 *[commit by [@Rongmario](https://github.com/Rongmario) in [7558139](https://github.com/CleanroomMC/HadEnoughItems/commit/7558139a95d2b4f4e2efeeaa02f8f3dec2717ba6)]*
 - Separated OrderedMultiMap from MultiMap *[PR by [@tttsaurus](https://github.com/tttsaurus) in [#99](https://github.com/CleanroomMC/HadEnoughItems/pull/99)]*
@@ -765,31 +770,26 @@
 
 ## 4.27.1 - 2025-02-09
 
-## Other
+### Other
 
 - Bump to 4.27.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [fba2c92](https://github.com/CleanroomMC/HadEnoughItems/commit/fba2c924565832e53c28473959e18402043a8ab2)]*
 - Better MultiMap.entrySet *[PR by [@tttsaurus](https://github.com/tttsaurus) in [#97](https://github.com/CleanroomMC/HadEnoughItems/pull/97)]*
-- Fixes #52, and resolves sp614x/optifine#4476 *[commit by [@Rongmario](https://github.com/Rongmario) in [95de948](https://github.com/CleanroomMC/HadEnoughItems/commit/95de948047acc58672bc54bf222434b9e73961bc)]*
-    *[Fixes issue #52 by @RuiXuqi]*
-    *[Fixes issue sp614x/optifine#4476 by @Lassebq]*
+- Fixes #52, and resolves sp614x/optifine#4476 *[commit by [@Rongmario](https://github.com/Rongmario) in [95de948](https://github.com/CleanroomMC/HadEnoughItems/commit/95de948047acc58672bc54bf222434b9e73961bc), issue by [@RuiXuqi](https://github.com/RuiXuqi), [@Lassebq](https://github.com/Lassebq)]*
 - Update README to account for new version *[commit by [@Rongmario](https://github.com/Rongmario) in [ba8fb97](https://github.com/CleanroomMC/HadEnoughItems/commit/ba8fb97769cd4ecb9adb2724771cb96f34ade897)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.27.0...4.27.1
 
 ## 4.27.0 - 2025-02-09
 
-## Other
+### Other
 
 - Bump to 4.27.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [34285d4](https://github.com/CleanroomMC/HadEnoughItems/commit/34285d42658f7ae2f846fb91bcce170f2356b5dd)]*
-- Shift+A to move a bookmark entry to the front, resolves #85 *[PR by [@tttsaurus](https://github.com/tttsaurus) in [#96](https://github.com/CleanroomMC/HadEnoughItems/pull/96)]*
-    *[Fixes issue #85 by @Goldenlion5648]*
-- Resolves #91 and resolves #93 *[PR by [@tttsaurus](https://github.com/tttsaurus) in [#95](https://github.com/CleanroomMC/HadEnoughItems/pull/95)]*
-    *[Fixes issue #91 by @faeldray]*
-    *[Fixes issue #93 by @strubium]*
+- Shift+A to move a bookmark entry to the front, resolves #85 *[PR by [@tttsaurus](https://github.com/tttsaurus) in [#96](https://github.com/CleanroomMC/HadEnoughItems/pull/96), issue by [@Goldenlion5648](https://github.com/Goldenlion5648)]*
+- Resolves #91 and resolves #93 *[PR by [@tttsaurus](https://github.com/tttsaurus) in [#95](https://github.com/CleanroomMC/HadEnoughItems/pull/95), issue by [@faeldray](https://github.com/faeldray), [@strubium](https://github.com/strubium)]*
 - Don't draw HEI's own tooltips in excluded areas *[commit by [@Rongmario](https://github.com/Rongmario) in [874db44](https://github.com/CleanroomMC/HadEnoughItems/commit/874db443e9b217599ac26823dac5e59fabbc9ab8)]*
 - Add a "for devs" section on README *[PR by Ametsuchi in [#90](https://github.com/CleanroomMC/HadEnoughItems/pull/90)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@tttsaurus](https://github.com/tttsaurus) made their first contribution!**
 
@@ -797,12 +797,12 @@
 
 ## 4.26.2 - 2024-11-16
 
-## Other
+### Other
 
 - Bump to 4.26.2 *[commit by [@Rongmario](https://github.com/Rongmario) in [be2bec8](https://github.com/CleanroomMC/HadEnoughItems/commit/be2bec825ada592b8d387372ecfec078d4c18c8a)]*
 - Improve OptiFine compat for buffer ingredient renderers *[PR by [@lingmo0909](https://github.com/lingmo0909) in [#87](https://github.com/CleanroomMC/HadEnoughItems/pull/87)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@lingmo0909](https://github.com/lingmo0909) made their first contribution!**
 
@@ -810,40 +810,35 @@
 
 ## 4.26.1 - 2024-10-15
 
-## Other
+### Other
 
 - Bump to 4.26.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [e5d3a85](https://github.com/CleanroomMC/HadEnoughItems/commit/e5d3a85d0a6931e667af74a4c957f880d41f0260)]*
-- Fixes #86 *[commit by [@Rongmario](https://github.com/Rongmario) in [ba17ad7](https://github.com/CleanroomMC/HadEnoughItems/commit/ba17ad77fc73ad761f257c3de3b166bbe1f140bb)]*
-    *[Fixes issue #86 by @tttsaurus]*
+- Fixes #86 *[commit by [@Rongmario](https://github.com/Rongmario) in [ba17ad7](https://github.com/CleanroomMC/HadEnoughItems/commit/ba17ad77fc73ad761f257c3de3b166bbe1f140bb), issue by [@tttsaurus](https://github.com/tttsaurus)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.26.0...4.26.1
 
 ## 4.26.0 - 2024-09-15
 
-## Other
+### Other
 
 - Bump to 4.26.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [b0c21c6](https://github.com/CleanroomMC/HadEnoughItems/commit/b0c21c6bdf01f17e68aa7be9f277ab96b4e06304)]*
-- Fixes #62 *[commit by [@Rongmario](https://github.com/Rongmario) in [7c16830](https://github.com/CleanroomMC/HadEnoughItems/commit/7c16830bbe095ae61adfa905d29836049b3dec03)]*
-    *[Fixes issue #62 by @Atricos]*
+- Fixes #62 *[commit by [@Rongmario](https://github.com/Rongmario) in [7c16830](https://github.com/CleanroomMC/HadEnoughItems/commit/7c16830bbe095ae61adfa905d29836049b3dec03), issue by [@Atricos](https://github.com/Atricos)]*
 - Remove remnants of old issue template/stale plugin config *[commit by [@Rongmario](https://github.com/Rongmario) in [2a1986c](https://github.com/CleanroomMC/HadEnoughItems/commit/2a1986c98b53e4a2d35a267fae9c06c76359f316)]*
-- Resolves #74, improved ingredient loading message as well *[commit by [@Rongmario](https://github.com/Rongmario) in [e888878](https://github.com/CleanroomMC/HadEnoughItems/commit/e888878b95aaadcf80f23aaca7ca0a4982f9aef0)]*
-    *[Fixes issue #74 by @Krutoy242]*
-- Implemented command to reload bookmarks, closes #63 *[commit by [@Rongmario](https://github.com/Rongmario) in [84f9d6a](https://github.com/CleanroomMC/HadEnoughItems/commit/84f9d6a83877d57bd849049b60c5f3881283f13c)]*
-    *[Fixes issue #63 by @Krutoy242]*
-- Fixes #42 *[commit by [@Rongmario](https://github.com/Rongmario) in [12ab457](https://github.com/CleanroomMC/HadEnoughItems/commit/12ab4579817a8e826d4d0e448be76c58b658cb21)]*
-    *[Fixes issue #42 by @ProTriforcer]*
+- Resolves #74, improved ingredient loading message as well *[commit by [@Rongmario](https://github.com/Rongmario) in [e888878](https://github.com/CleanroomMC/HadEnoughItems/commit/e888878b95aaadcf80f23aaca7ca0a4982f9aef0), issue by [@Krutoy242](https://github.com/Krutoy242)]*
+- Implemented command to reload bookmarks, closes #63 *[commit by [@Rongmario](https://github.com/Rongmario) in [84f9d6a](https://github.com/CleanroomMC/HadEnoughItems/commit/84f9d6a83877d57bd849049b60c5f3881283f13c), issue by [@Krutoy242](https://github.com/Krutoy242)]*
+- Fixes #42 *[commit by [@Rongmario](https://github.com/Rongmario) in [12ab457](https://github.com/CleanroomMC/HadEnoughItems/commit/12ab4579817a8e826d4d0e448be76c58b658cb21), issue by [@ProTriforcer](https://github.com/ProTriforcer)]*
 - Amend buildscript + publish to maven *[commit by [@Rongmario](https://github.com/Rongmario) in [d677ac1](https://github.com/CleanroomMC/HadEnoughItems/commit/d677ac103b766eab62ca8185b94c002ce382421b)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.25.5...4.26.0
 
 ## 4.25.5 - 2024-06-25
 
-## Other
+### Other
 
 - Bump to 4.25.5 *[commit by [@Rongmario](https://github.com/Rongmario) in [b7748e4](https://github.com/CleanroomMC/HadEnoughItems/commit/b7748e4bd453b85c3ffe725a8fc2b6d1bc8eed18)]*
 - Temporary fix for #75 *[PR by [@vfyjxf](https://github.com/vfyjxf) in [#77](https://github.com/CleanroomMC/HadEnoughItems/pull/77)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@vfyjxf](https://github.com/vfyjxf) made their first contribution!**
 
@@ -851,7 +846,7 @@
 
 ## 4.25.4 - 2024-04-02
 
-## Other
+### Other
 
 - Expose isIngredientBlacklistedByApi + better short-circuit on isVisible *[commit by [@Rongmario](https://github.com/Rongmario) in [c4a1e13](https://github.com/CleanroomMC/HadEnoughItems/commit/c4a1e13fa0eb8d376bb311998497a1f8d904c850)]*
 - Show hidden ingredients in creative mode feature *[PR by [@ACGaming](https://github.com/ACGaming) in [#73](https://github.com/CleanroomMC/HadEnoughItems/pull/73)]*
@@ -861,7 +856,7 @@
 
 ## 4.25.3 - 2024-03-25
 
-## Other
+### Other
 
 - Bump to 4.25.3 *[commit by [@Rongmario](https://github.com/Rongmario) in [e94cfed](https://github.com/CleanroomMC/HadEnoughItems/commit/e94cfed17f0ac89d39eb42de93075427c531e38a)]*
 - Scheduling updateHidden on the main client thread *[commit by [@Rongmario](https://github.com/Rongmario) in [e24ea33](https://github.com/CleanroomMC/HadEnoughItems/commit/e24ea339c7f0264769ba74beab146fb5c3a28a16)]*
@@ -870,7 +865,7 @@
 
 ## 4.25.2 - 2024-03-03
 
-## Other
+### Other
 
 - Bump to 4.25.2 *[commit by [@Rongmario](https://github.com/Rongmario) in [31a763b](https://github.com/CleanroomMC/HadEnoughItems/commit/31a763b4282e2865c0f47e069d82acc80edd7f23)]*
 - Caching and invalidation of the locale for translations *[commit by [@Rongmario](https://github.com/Rongmario) in [912ce1d](https://github.com/CleanroomMC/HadEnoughItems/commit/912ce1d7ad8a10adc7427565a928e89afe1cdc5a)]*
@@ -879,19 +874,18 @@
 
 ## 4.25.1 - 2023-10-22
 
-## Other
+### Other
 
 - Bump to 4.25.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [c758ecb](https://github.com/CleanroomMC/HadEnoughItems/commit/c758ecb461c97587914474e364c6399b23cb101c)]*
 - Migrate to RFG + Gradle 8.4 + remove deprecated version checker *[commit by [@Rongmario](https://github.com/Rongmario) in [249ea8d](https://github.com/CleanroomMC/HadEnoughItems/commit/249ea8d2c9c903704c3ed3f6beb6b6a86789aaec)]*
-- Fixes #66, defends against unmodifiable lists *[commit by [@Rongmario](https://github.com/Rongmario) in [4038ab2](https://github.com/CleanroomMC/HadEnoughItems/commit/4038ab2067e3af59be1780dc633f9ee66f6e1bb6)]*
-    *[Fixes issue #66 by @ChromaPIE]*
+- Fixes #66, defends against unmodifiable lists *[commit by [@Rongmario](https://github.com/Rongmario) in [4038ab2](https://github.com/CleanroomMC/HadEnoughItems/commit/4038ab2067e3af59be1780dc633f9ee66f6e1bb6), issue by [@ChromaPIE](https://github.com/ChromaPIE)]*
 - Add ko_KR *[PR by [@yor42](https://github.com/yor42) in [#60](https://github.com/CleanroomMC/HadEnoughItems/pull/60)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.25.0...4.25.1
 
 ## 4.25.0 - 2023-06-07
 
-## Other
+### Other
 
 - Bump to 4.25.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [2daa804](https://github.com/CleanroomMC/HadEnoughItems/commit/2daa804b21035e49f3e3a9a3fc817b8d7596cd48)]*
 - Smarter reload logic when reloading resource packs *[PR by [@embeddedt](https://github.com/embeddedt) in [#58](https://github.com/CleanroomMC/HadEnoughItems/pull/58)]*
@@ -900,7 +894,7 @@
 
 ## 4.24.7 - 2023-05-19
 
-## Other
+### Other
 
 - Bump to 4.24.7 *[commit by [@Rongmario](https://github.com/Rongmario) in [861f00b](https://github.com/CleanroomMC/HadEnoughItems/commit/861f00ba6080d859670bcc0c8f913945b365b7bd)]*
 - Mezz/JustEnoughItems#3218 *[commit by [@Rongmario](https://github.com/Rongmario) in [ad2be2b](https://github.com/CleanroomMC/HadEnoughItems/commit/ad2be2b6954381ead12bec3a4bd10c4cb9f2333b)]*
@@ -909,7 +903,7 @@
 
 ## 4.24.6 - 2023-04-25
 
-## Other
+### Other
 
 - 4.24.6 - last async fix, otherwise its getting binned until Cleanroom *[commit by [@Rongmario](https://github.com/Rongmario) in [01912e0](https://github.com/CleanroomMC/HadEnoughItems/commit/01912e0d8eb490a0fad23764df1e57b5229dfa51)]*
 - Only schedule delegated actions for the client thread to run *[commit by [@Rongmario](https://github.com/Rongmario) in [a293c8b](https://github.com/CleanroomMC/HadEnoughItems/commit/a293c8bab3aebac08127d161b27d0181b0d36a47)]*
@@ -919,52 +913,46 @@
 
 ## 4.24.5 - 2023-03-22
 
-## Other
+### Other
 
 - Bump to 4.24.5 - fixed diacritic CME *[commit by [@Rongmario](https://github.com/Rongmario) in [0521f27](https://github.com/CleanroomMC/HadEnoughItems/commit/0521f2700cfd0728fff435505c0e9133a5560b0e)]*
-- Fixes #49 *[commit by [@Rongmario](https://github.com/Rongmario) in [f66ae63](https://github.com/CleanroomMC/HadEnoughItems/commit/f66ae63d546463a0b1e1e2967bf3d9561f8fdcba)]*
-    *[Fixes issue #49 by @blazenight]*
+- Fixes #49 *[commit by [@Rongmario](https://github.com/Rongmario) in [f66ae63](https://github.com/CleanroomMC/HadEnoughItems/commit/f66ae63d546463a0b1e1e2967bf3d9561f8fdcba), issue by [@blazenight](https://github.com/blazenight)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.24.4...4.24.5
 
 ## 4.24.4 - 2023-03-22
 
-## Other
+### Other
 
 - Bump to 4.24.4 - fixed issue from not blocking the main thread *[commit by [@Rongmario](https://github.com/Rongmario) in [0826f61](https://github.com/CleanroomMC/HadEnoughItems/commit/0826f61bbe7e54751b80474266bb6a649687b330)]*
-- Fixes #51 *[commit by [@Rongmario](https://github.com/Rongmario) in [58c7ff3](https://github.com/CleanroomMC/HadEnoughItems/commit/58c7ff3d4c97f753cd03463eee592694416531e5)]*
-    *[Fixes issue #51 by @MagmaSlime123]*
+- Fixes #51 *[commit by [@Rongmario](https://github.com/Rongmario) in [58c7ff3](https://github.com/CleanroomMC/HadEnoughItems/commit/58c7ff3d4c97f753cd03463eee592694416531e5), issue by [@MagmaSlime123](https://github.com/MagmaSlime123)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.24.3...4.24.4
 
 ## 4.24.3 - 2023-03-17
 
-## Other
+### Other
 
 - Bump to 4.24.3 - fixes + furnace recipe optimization & improvements *[commit by [@Rongmario](https://github.com/Rongmario) in [03ea228](https://github.com/CleanroomMC/HadEnoughItems/commit/03ea228a9b8b1c9a4c992fc7c3babc615fecd21f)]*
 - Correct "fix" for Optifine *[PR by [@Asek3](https://github.com/Asek3) in [#47](https://github.com/CleanroomMC/HadEnoughItems/pull/47)]*
 - Missed out ingredient addition actions *[commit by [@Rongmario](https://github.com/Rongmario) in [07e3b00](https://github.com/CleanroomMC/HadEnoughItems/commit/07e3b00cfc57bbea45e588fc1e013c6d7194cce6)]*
 - Run runtime actions just before the player joins the world *[commit by [@Rongmario](https://github.com/Rongmario) in [211c65d](https://github.com/CleanroomMC/HadEnoughItems/commit/211c65d625f015ae7a5fdd9cd2805ea9f7b0a285)]*
 - Update to Forge 2847 *[commit by [@Rongmario](https://github.com/Rongmario) in [c70fe72](https://github.com/CleanroomMC/HadEnoughItems/commit/c70fe72fbdd77c716111fb09f6b5ea25d606e2f6)]*
-- Tooltip searchtree building non async, fixes #50 and EIO issues *[commit by [@Rongmario](https://github.com/Rongmario) in [fb161c7](https://github.com/CleanroomMC/HadEnoughItems/commit/fb161c7b3e1ef80e5e7cd621ac35f7c85dacd575)]*
-    *[Fixes issue #50 by @Shazuli]*
+- Tooltip searchtree building non async, fixes #50 and EIO issues *[commit by [@Rongmario](https://github.com/Rongmario) in [fb161c7](https://github.com/CleanroomMC/HadEnoughItems/commit/fb161c7b3e1ef80e5e7cd621ac35f7c85dacd575), issue by [@Shazuli](https://github.com/Shazuli)]*
 - Cache RecipeCategory catalyst for icon rendering *[commit by [@Rongmario](https://github.com/Rongmario) in [58e0cc8](https://github.com/CleanroomMC/HadEnoughItems/commit/58e0cc882eed49a4e42da474a9c76fd75e1a1bb5)]*
 - Don't sort again after creating base ingredient list *[commit by [@Rongmario](https://github.com/Rongmario) in [03811f2](https://github.com/CleanroomMC/HadEnoughItems/commit/03811f25688c18970be36f46cbe057f9afddafda)]*
 - Clear intermediary list when errored *[commit by [@Rongmario](https://github.com/Rongmario) in [60cfc21](https://github.com/CleanroomMC/HadEnoughItems/commit/60cfc21dffec2e748f7446612217f80034429317)]*
 - Re-use stack NonNullList *[commit by [@Rongmario](https://github.com/Rongmario) in [009a169](https://github.com/CleanroomMC/HadEnoughItems/commit/009a1696afa95a7dbc98a5364d644ca8e3bd52b3)]*
 - Group fuel recipes together and ordered *[commit by [@Rongmario](https://github.com/Rongmario) in [9e0dd9b](https://github.com/CleanroomMC/HadEnoughItems/commit/9e0dd9bd4c263fa88ccb5f608dc9e7b5e48bef28)]*
 - Short circuit bufferIngredientRenders when Optifine is installed *[commit by [@Rongmario](https://github.com/Rongmario) in [eec8041](https://github.com/CleanroomMC/HadEnoughItems/commit/eec804124346f2dedbee893b003553d28f1530f0)]*
-- Fixes #45 *[commit by [@Rongmario](https://github.com/Rongmario) in [e6a064e](https://github.com/CleanroomMC/HadEnoughItems/commit/e6a064e8b5a25826f5ec09941b44fdd34a462b47)]*
-    *[Fixes issue #45 by @xJon]*
+- Fixes #45 *[commit by [@Rongmario](https://github.com/Rongmario) in [e6a064e](https://github.com/CleanroomMC/HadEnoughItems/commit/e6a064e8b5a25826f5ec09941b44fdd34a462b47), issue by [@xJon](https://github.com/xJon)]*
 - Shows burn time in ticks for furnace fuels *[commit by [@Rongmario](https://github.com/Rongmario) in [7ef0284](https://github.com/CleanroomMC/HadEnoughItems/commit/7ef02840ba9848a44b8f0c617f5f6c3ed9b45403)]*
 - Optimized + simplified smelting recipes *[commit by [@Rongmario](https://github.com/Rongmario) in [2819193](https://github.com/CleanroomMC/HadEnoughItems/commit/281919398715c84220192a0d1443cf3baedd2fdb)]*
 - Fixed dev env server crash found by @KorewaLidesu *[commit by [@Rongmario](https://github.com/Rongmario) in [c22ec3b](https://github.com/CleanroomMC/HadEnoughItems/commit/c22ec3ba9109823d5ffaa6a01c56af71440dda16)]*
-- Fixes #18 *[commit by [@Rongmario](https://github.com/Rongmario) in [f568517](https://github.com/CleanroomMC/HadEnoughItems/commit/f56851743edc2f8ac55e5c72a94f76ef45ad1027)]*
-    *[Fixes issue #18 by @Exzept1on]*
-- Restructure mod support, fixes #17 patchouli bug *[commit by [@Rongmario](https://github.com/Rongmario) in [6f6bf7d](https://github.com/CleanroomMC/HadEnoughItems/commit/6f6bf7df8884ccea7acef012d85fd4ff14047bfe)]*
-    *[Fixes issue #17 by @xemnes]*
+- Fixes #18 *[commit by [@Rongmario](https://github.com/Rongmario) in [f568517](https://github.com/CleanroomMC/HadEnoughItems/commit/f56851743edc2f8ac55e5c72a94f76ef45ad1027), issue by [@Exzept1on](https://github.com/Exzept1on)]*
+- Restructure mod support, fixes #17 patchouli bug *[commit by [@Rongmario](https://github.com/Rongmario) in [6f6bf7d](https://github.com/CleanroomMC/HadEnoughItems/commit/6f6bf7df8884ccea7acef012d85fd4ff14047bfe), issue by [@xemnes](https://github.com/xemnes)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Asek3](https://github.com/Asek3) made their first contribution!**
 
@@ -972,13 +960,13 @@
 
 ## 4.24.2 - 2022-11-24
 
-## Other
+### Other
 
 - Bump to 4.24.2 *[commit by [@Rongmario](https://github.com/Rongmario) in [c9e735d](https://github.com/CleanroomMC/HadEnoughItems/commit/c9e735d3fdcc1ce89e5cef302f12baccd15339af)]*
 - Fixed fluid rendering for large integer numbers *[PR by [@Srdjan-V](https://github.com/Srdjan-V) in [#40](https://github.com/CleanroomMC/HadEnoughItems/pull/40)]*
 - Russian language *[PR by [@Romz24](https://github.com/Romz24) in [#39](https://github.com/CleanroomMC/HadEnoughItems/pull/39)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Srdjan-V](https://github.com/Srdjan-V) made their first contribution!**
 - **[@Romz24](https://github.com/Romz24) made their first contribution!**
@@ -987,12 +975,12 @@
 
 ## 4.24.1 - 2022-11-13
 
-## Other
+### Other
 
 - Add missing pop to runtime ingredients progress logic *[PR by [@embeddedt](https://github.com/embeddedt) in [#38](https://github.com/CleanroomMC/HadEnoughItems/pull/38)]*
 - Russian language *[PR by [@Xikaro](https://github.com/Xikaro) in [#33](https://github.com/CleanroomMC/HadEnoughItems/pull/33)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@embeddedt](https://github.com/embeddedt) made their first contribution!**
 
@@ -1000,13 +988,13 @@
 
 ## 4.24.0 - 2022-08-29
 
-## Other
+### Other
 
 - 4.24.0 - Supports transfers where ingredients have more than 1 count *[commit by [@Rongmario](https://github.com/Rongmario) in [fcc4e07](https://github.com/CleanroomMC/HadEnoughItems/commit/fcc4e076681490b963b42e8bf003426d6d7d23e6)]*
 - Update zh_cn.lang *[PR by [@mczph](https://github.com/mczph) in [#28](https://github.com/CleanroomMC/HadEnoughItems/pull/28)]*
 - State changes/features implemented in HEI *[commit by [@Rongmario](https://github.com/Rongmario) in [49c168b](https://github.com/CleanroomMC/HadEnoughItems/commit/49c168b27b98c76f0ce560a503b7bb516195aef7)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@mczph](https://github.com/mczph) made their first contribution!**
 
@@ -1014,14 +1002,14 @@
 
 ## 4.23.0 - 2022-08-14
 
-## Other
+### Other
 
 - Bump to 4.23 *[commit by [@Rongmario](https://github.com/Rongmario) in [55dac08](https://github.com/CleanroomMC/HadEnoughItems/commit/55dac08709977339ab454beefed9b1eebd0b6961)]*
 - Fix discord invite in README *[commit by [@Rongmario](https://github.com/Rongmario) in [560468d](https://github.com/CleanroomMC/HadEnoughItems/commit/560468d6f05ee1868d4bb210b9748d5cb2202806)]*
 - Update README.md *[PR by [@Exaxxion](https://github.com/Exaxxion) in [#30](https://github.com/CleanroomMC/HadEnoughItems/pull/30)]*
 - Implement toggle for Recipe By in item tooltip *[PR by [@Caedis](https://github.com/Caedis) in [#29](https://github.com/CleanroomMC/HadEnoughItems/pull/29)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Exaxxion](https://github.com/Exaxxion) made their first contribution!**
 
@@ -1029,7 +1017,7 @@
 
 ## 4.22.2 - 2022-07-07
 
-## Other
+### Other
 
 - Bump to 4.22.2 *[commit by [@Rongmario](https://github.com/Rongmario) in [05f41f7](https://github.com/CleanroomMC/HadEnoughItems/commit/05f41f7afd826cbe87833b7e1ee09d5723cb6786)]*
 - Fix typo for getOrdinal *[commit by [@Rongmario](https://github.com/Rongmario) in [8725aec](https://github.com/CleanroomMC/HadEnoughItems/commit/8725aecca32e0aa38b2803530b416c9025d2cf22)]*
@@ -1037,7 +1025,7 @@
 - Cleanup getIngredientListUncached *[commit by [@Rongmario](https://github.com/Rongmario) in [d191c72](https://github.com/CleanroomMC/HadEnoughItems/commit/d191c72403cc381f2465ace612012b363881cd6b)]*
 - Order by metadata when orderIndex is the same *[PR by [@Caedis](https://github.com/Caedis) in [#27](https://github.com/CleanroomMC/HadEnoughItems/pull/27)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Caedis](https://github.com/Caedis) made their first contribution!**
 
@@ -1045,13 +1033,13 @@
 
 ## 4.22.1 - 2022-06-14
 
-## Other
+### Other
 
 - Bump to 4.22.1 - updated ko_kr + ru_ru lang files *[commit by [@Rongmario](https://github.com/Rongmario) in [01e4336](https://github.com/CleanroomMC/HadEnoughItems/commit/01e433690e234eb68558f3db6ba3faaed6e5cd4d)]*
 - Update ru_ru.lang *[PR by [@Xikaro](https://github.com/Xikaro) in [#19](https://github.com/CleanroomMC/HadEnoughItems/pull/19)]*
 - Add missing entries for ko_kr.lang *[PR by [@yor42](https://github.com/yor42) in [#20](https://github.com/CleanroomMC/HadEnoughItems/pull/20)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Xikaro](https://github.com/Xikaro) made their first contribution!**
 - **[@yor42](https://github.com/yor42) made their first contribution!**
@@ -1060,7 +1048,7 @@
 
 ## 4.22.0 - 2022-05-22
 
-## Other
+### Other
 
 - Fix lang mentioning JEI *[commit by [@Rongmario](https://github.com/Rongmario) in [472506a](https://github.com/CleanroomMC/HadEnoughItems/commit/472506a9147d3732ef7ea881fc2e0c4212d6307b)]*
 - Bump to 4.22 - also further emphasise in lang key *[commit by [@Rongmario](https://github.com/Rongmario) in [6ec95bf](https://github.com/CleanroomMC/HadEnoughItems/commit/6ec95bf813b80f2bab3741943b938673f80aeecd)]*
@@ -1071,7 +1059,7 @@
 
 ## 4.21.1 - 2022-05-04
 
-## Other
+### Other
 
 - 4.21.1 - Fixes NPE *[commit by [@Rongmario](https://github.com/Rongmario) in [c7ce8f2](https://github.com/CleanroomMC/HadEnoughItems/commit/c7ce8f20d3719887b4a375c59f2385e20a8015d9)]*
 
@@ -1079,7 +1067,7 @@
 
 ## 4.21.0 - 2022-05-03
 
-## Other
+### Other
 
 - Bump to 4.21.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [32a585c](https://github.com/CleanroomMC/HadEnoughItems/commit/32a585c4dce73cc5fda6b66fd0c8a00e96d2b788)]*
 - Move bookmark file location to instance root *[PR by [@WaitingIdly](https://github.com/WaitingIdly) in [#14](https://github.com/CleanroomMC/HadEnoughItems/pull/14)]*
@@ -1094,18 +1082,17 @@
 
 ## 4.20.3 - 2022-04-28
 
-## Other
+### Other
 
 - Bump to 4.20.3 *[commit by [@Rongmario](https://github.com/Rongmario) in [7fc87dc](https://github.com/CleanroomMC/HadEnoughItems/commit/7fc87dcb539777680324da0ea089d3ff19d46ef6)]*
-- Block threads before sending runtime state to plugins, fixes #8 *[commit by [@Rongmario](https://github.com/Rongmario) in [27abac6](https://github.com/CleanroomMC/HadEnoughItems/commit/27abac6bc6925fc73c8659105ed70cdbcede89c9)]*
-    *[Fixes issue #8 by @freopt]*
+- Block threads before sending runtime state to plugins, fixes #8 *[commit by [@Rongmario](https://github.com/Rongmario) in [27abac6](https://github.com/CleanroomMC/HadEnoughItems/commit/27abac6bc6925fc73c8659105ed70cdbcede89c9), issue by [@freopt](https://github.com/freopt)]*
 - Update zh_cn.lang *[commit by [@Tki-sor](https://github.com/Tki-sor) in [19854b8](https://github.com/CleanroomMC/HadEnoughItems/commit/19854b83396b1564990bab81921ed66221f3b9c0)]*
 - Option controlling the position of new bookmarks *[commit by [@WaitingIdly](https://github.com/WaitingIdly) in [07a350e](https://github.com/CleanroomMC/HadEnoughItems/commit/07a350ecf02b1ba455f9ff3abd7d6729b328853b)]*
 - Stuff here and there *[commit by [@Rongmario](https://github.com/Rongmario) in [6144c7a](https://github.com/CleanroomMC/HadEnoughItems/commit/6144c7a1b2c456b69b0911a87675ab263a31aa37)]*
 - Update German translation *[commit by [@ACGaming](https://github.com/ACGaming) in [04cb0cb](https://github.com/CleanroomMC/HadEnoughItems/commit/04cb0cbd1b0bc41cfb87607069c22fe4d3257065)]*
 - Sort search results using default ingredient comparator *[commit by [@Rongmario](https://github.com/Rongmario) in [6274dd9](https://github.com/CleanroomMC/HadEnoughItems/commit/6274dd9a300887a225120348af6a0bb9ba8be035)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@WaitingIdly](https://github.com/WaitingIdly) made their first contribution!**
 - **[@Tki-sor](https://github.com/Tki-sor) made their first contribution!**
@@ -1115,17 +1102,16 @@
 
 ## 4.20.2 - 2022-04-24
 
-## Other
+### Other
 
 - Bump to 4.20.2 *[commit by [@Rongmario](https://github.com/Rongmario) in [ec48238](https://github.com/CleanroomMC/HadEnoughItems/commit/ec48238f4a8d83fcbe13c9071bf9100d95cf4beb)]*
-- Patchouli Support, Closes #9 *[commit by [@Rongmario](https://github.com/Rongmario) in [3470c55](https://github.com/CleanroomMC/HadEnoughItems/commit/3470c55ff2d52d244ac4ba3a0469502888201803)]*
-    *[Fixes issue #9 by @freopt]*
+- Patchouli Support, Closes #9 *[commit by [@Rongmario](https://github.com/Rongmario) in [3470c55](https://github.com/CleanroomMC/HadEnoughItems/commit/3470c55ff2d52d244ac4ba3a0469502888201803), issue by [@freopt](https://github.com/freopt)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.20.1...4.20.2
 
 ## 4.20.1 - 2022-04-22
 
-## Other
+### Other
 
 - Bump to 4.20.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [58588e3](https://github.com/CleanroomMC/HadEnoughItems/commit/58588e3ec318cce8326113b4860b1d34037c1bc2)]*
 - Catch errors when building search trees async, processing them later *[commit by [@Rongmario](https://github.com/Rongmario) in [857ea3f](https://github.com/CleanroomMC/HadEnoughItems/commit/857ea3f1b2217917370a7106b803f22dd887343f)]*
@@ -1135,7 +1121,7 @@
 
 ## 4.20.0 - 2022-04-21
 
-## Other
+### Other
 
 - Bump to 4.20.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [1ded6cc](https://github.com/CleanroomMC/HadEnoughItems/commit/1ded6cc60618abd398dcbc638060157dcbd3ee4f)]*
 - Async all the way with sanity thread block when loading into a world *[commit by [@Rongmario](https://github.com/Rongmario) in [62c7dcd](https://github.com/CleanroomMC/HadEnoughItems/commit/62c7dcd9258861650a9490059defa5b67ec1c4d5)]*
@@ -1157,7 +1143,7 @@
 
 ## 4.19.0 - 2022-04-11
 
-## Other
+### Other
 
 - Bump to 4.19.0 *[commit by [@Rongmario](https://github.com/Rongmario) in [7d77768](https://github.com/CleanroomMC/HadEnoughItems/commit/7d777681e446fc604d770515654a1fc56d4197ce)]*
 - Add lang for new config *[commit by [@Rongmario](https://github.com/Rongmario) in [c65f50b](https://github.com/CleanroomMC/HadEnoughItems/commit/c65f50beeb6c007ddf640edbec4d9c3b60d660a0)]*
@@ -1169,17 +1155,16 @@
 
 ## 4.18.2 - 2022-03-13
 
-## Other
+### Other
 
-- Bump to 4.18.2 - Fixes #4, #5, #6 *[commit by [@Rongmario](https://github.com/Rongmario) in [cb15590](https://github.com/CleanroomMC/HadEnoughItems/commit/cb15590cd48a0fe3625cc9d9401dca90b90e6e84)]*
-    *[Fixes issue #4 by @Krutoy242]*
+- Bump to 4.18.2 - Fixes #4, #5, #6 *[commit by [@Rongmario](https://github.com/Rongmario) in [cb15590](https://github.com/CleanroomMC/HadEnoughItems/commit/cb15590cd48a0fe3625cc9d9401dca90b90e6e84), issue by [@Krutoy242](https://github.com/Krutoy242)]*
 - Eliminate usage of java Optional when querying SearchToken *[commit by [@Rongmario](https://github.com/Rongmario) in [424064a](https://github.com/CleanroomMC/HadEnoughItems/commit/424064a43d91da7c5e47954c292eb8466fa2e6c6)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.18.1...4.18.2
 
 ## 4.18.1 - 2022-03-03
 
-## Other
+### Other
 
 - 4.18.1 *[commit by [@Rongmario](https://github.com/Rongmario) in [5c240da](https://github.com/CleanroomMC/HadEnoughItems/commit/5c240dab4b420a9e7044ec711dbe6f8daf72ff2a)]*
 - Mouse-click to see recipe/usages now toggleable via config *[commit by [@Rongmario](https://github.com/Rongmario) in [bdbdbbb](https://github.com/CleanroomMC/HadEnoughItems/commit/bdbdbbbd6bff8f0cc9812b1c988dad300e3dd7da)]*
@@ -1190,17 +1175,17 @@
 
 ## 4.18 - 2022-03-02
 
-## Other
+### Other
 
 - Rename build + bump version *[commit by [@Rongmario](https://github.com/Rongmario) in [0df49cc](https://github.com/CleanroomMC/HadEnoughItems/commit/0df49cc333bea521e6284f81b73cab513145aeb5)]*
 - Backported mezz's substring PR and added further optimizations *[commit by [@Rongmario](https://github.com/Rongmario) in [301c36f](https://github.com/CleanroomMC/HadEnoughItems/commit/301c36fb85676b54748fd15644fcfcc258423781)]*
-    *[Fixes issue #2 by @Krutoy242]*
+    *[Fixes issue #2 by [@Krutoy242](https://github.com/Krutoy242)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.17.1...4.18
 
 ## 4.17.1 - 2022-03-02
 
-## Other
+### Other
 
 - 4.17.1 - fix and restore cheat-mode item deletion behaviour *[commit by [@Rongmario](https://github.com/Rongmario) in [eef0a36](https://github.com/CleanroomMC/HadEnoughItems/commit/eef0a360d7c17f43c367fcf0728657f5bbbf6bb6)]*
 
@@ -1211,7 +1196,7 @@
 > [!IMPORTANT]
 > This is a new major version (v4.x → 4.x).
 
-## Other
+### Other
 
 - 4.17 - fluid goodness *[commit by [@Rongmario](https://github.com/Rongmario) in [4858e26](https://github.com/CleanroomMC/HadEnoughItems/commit/4858e26ad499c1581c9fb04b009f1c0cf270ad9a)]*
 - Cleanup + use fastutil data structures *[commit by [@Rongmario](https://github.com/Rongmario) in [0dddb4d](https://github.com/CleanroomMC/HadEnoughItems/commit/0dddb4d8bacb317559edae3cc9f3b7b8b3bd5059)]*
@@ -1220,7 +1205,7 @@
 - Revert "Update to FG3" *[commit by [@mezz](https://github.com/mezz) in [1fa2459](https://github.com/CleanroomMC/HadEnoughItems/commit/1fa2459ee701590950c2f6a90f535fba2b662022)]*
 - Revert "Add resources with Forge 1.12.2 and FG3" *[commit by [@mezz](https://github.com/mezz) in [8d69a82](https://github.com/CleanroomMC/HadEnoughItems/commit/8d69a82f7ad43c94af8cffef1deea14830cd4d05)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Rongmario](https://github.com/Rongmario) made their first contribution!**
 
@@ -1228,7 +1213,7 @@
 
 ## v4.16.1 - 2020-08-23
 
-## Other
+### Other
 
 - Fix #2017 Exploit when transferring recipes in containers with locked slots *[commit by [@mezz](https://github.com/mezz) in [a677394](https://github.com/CleanroomMC/HadEnoughItems/commit/a67739408843a2e96348edcfd776895bbdba4bf9)]*
     *[Fixes issue #2017]*
@@ -1237,7 +1222,7 @@
 
 ## v4.16.0 - 2020-08-02
 
-## Other
+### Other
 
 - Version 4.16.0 *[commit by [@mezz](https://github.com/mezz) in [8f312c5](https://github.com/CleanroomMC/HadEnoughItems/commit/8f312c5000a2dfefaf72d15dd3dd994b9e101b4e)]*
 - Add resources with Forge 1.12.2 and FG3 *[commit by [@basdxz](https://github.com/basdxz) in [4bde32a](https://github.com/CleanroomMC/HadEnoughItems/commit/4bde32ad9084bc67f85c4b195a901f156c0ba772)]*
@@ -1286,7 +1271,7 @@
 - Fix #1507 Memory is wasted by UID cache after loading *[commit by [@mezz](https://github.com/mezz) in [a43490c](https://github.com/CleanroomMC/HadEnoughItems/commit/a43490c42acd56062f05e12584b4ded7d6185f1c)]*
     *[Fixes issue #1507]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@basdxz](https://github.com/basdxz) made their first contribution!**
 - **[@gdar463](https://github.com/gdar463) made their first contribution!**
@@ -1298,7 +1283,7 @@
 
 ## v4.15.0 - 2019-03-03
 
-## Other
+### Other
 
 - Close #1491 Add API to get ingredients hovered in the bookmark overlay *[commit by [@mezz](https://github.com/mezz) in [650cf1e](https://github.com/CleanroomMC/HadEnoughItems/commit/650cf1e136a08981a594270b447a1081f05957b5)]*
     *[Fixes issue #1491]*
@@ -1334,7 +1319,7 @@
 
 ## v4.14.4 - 2019-01-12
 
-## Other
+### Other
 
 - Convert texture atlas to a dynamic texture map with separate images *[commit by [@mezz](https://github.com/mezz) in [4a23a95](https://github.com/CleanroomMC/HadEnoughItems/commit/4a23a953ec99ae9344688f5c28dd6b308674e594)]*
 - Improve bookmark icon (thanks @Gokuchan) *[commit by [@mezz](https://github.com/mezz) in [3a836d2](https://github.com/CleanroomMC/HadEnoughItems/commit/3a836d228dd50dad99ff644df44884b856c5630b)]*
@@ -1353,7 +1338,7 @@
 - Improve German translation *[commit by Sven G in [62b42c2](https://github.com/CleanroomMC/HadEnoughItems/commit/62b42c25b49e3eb81d3409f6f88626570c9e16f2)]*
 - Update fr_fr.lang *[commit by Neerwan in [3b64419](https://github.com/CleanroomMC/HadEnoughItems/commit/3b64419ef635e88b3e081eeaf990a818cf0e4d25)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@mc-kaishixiaxue](https://github.com/mc-kaishixiaxue) made their first contribution!**
 
@@ -1361,12 +1346,12 @@
 
 ## v4.14.3 - 2018-12-10
 
-## Other
+### Other
 
 - Fix #1202 Modded enchanted books are incorrect *[commit by [@naqaden](https://github.com/naqaden) in [82123bf](https://github.com/CleanroomMC/HadEnoughItems/commit/82123bf14c7189be7614ac9bb596a836a648bcaf)]*
     *[Fixes issue #1202]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@naqaden](https://github.com/naqaden) made their first contribution!**
 
@@ -1374,7 +1359,7 @@
 
 ## v4.14.2 - 2018-12-09
 
-## Other
+### Other
 
 - Move some specially-handled ItemStack cases into the vanilla plugin *[commit by [@mezz](https://github.com/mezz) in [92cf9db](https://github.com/CleanroomMC/HadEnoughItems/commit/92cf9dbe33d2a6dd42913506f76a770bfffa0c04)]*
 - Organize ingredients into subfolders *[commit by [@mezz](https://github.com/mezz) in [2590a8b](https://github.com/CleanroomMC/HadEnoughItems/commit/2590a8b61506f91f5aead6a61e0b610914e9761c)]*
@@ -1384,7 +1369,7 @@
 
 ## v4.14.1 - 2018-12-09
 
-## Other
+### Other
 
 - Add support for anvil recipe left side being a list *[commit by [@tterrag1098](https://github.com/tterrag1098) in [7fb2b05](https://github.com/CleanroomMC/HadEnoughItems/commit/7fb2b05e490a68b1e4f86d3a5434cf095e116865)]*
 - Updated Polish translation *[commit by [@Greg-21](https://github.com/Greg-21) in [7aa957d](https://github.com/CleanroomMC/HadEnoughItems/commit/7aa957d048ce8cf3cb0d67a35cef5d77303a6c80)]*
@@ -1397,7 +1382,7 @@
 
 ## v4.14.0 - 2018-12-03
 
-## Other
+### Other
 
 - Add API to allow utility mods to set areas where JEI should not draw *[commit by [@mezz](https://github.com/mezz) in [2d10205](https://github.com/CleanroomMC/HadEnoughItems/commit/2d102051e46ad4ff0a5533e46f9894af5aa30332)]*
 - Update ru_ru.lang (Bookmarks) *[commit by [@vkutov1](https://github.com/vkutov1) in [b517f23](https://github.com/CleanroomMC/HadEnoughItems/commit/b517f2353a595e4899368c7bf121fe2fc301de46)]*
@@ -1411,7 +1396,7 @@
 - Pass a null player to getTooltip *[commit by [@josephcsible](https://github.com/josephcsible) in [e20c3a5](https://github.com/CleanroomMC/HadEnoughItems/commit/e20c3a588c20e41b44794b1909b11c7c840a497b)]*
 - Update zh_cn.lang *[commit by [@3TUSK](https://github.com/3TUSK) in [fa69944](https://github.com/CleanroomMC/HadEnoughItems/commit/fa6994491f2e25601ef6b21ed991251bbd766a09)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@vkutov1](https://github.com/vkutov1) made their first contribution!**
 
@@ -1419,12 +1404,12 @@
 
 ## v4.13.1 - 2018-10-03
 
-## Other
+### Other
 
 - Add a hook for getting the hovered ingredient in the recipe gui *[commit by [@Hubry](https://github.com/Hubry) in [73bd2d0](https://github.com/CleanroomMC/HadEnoughItems/commit/73bd2d0b37cb29f2b080955228a0559ce5f0fd62)]*
 - Update to latest stable MCP mappings *[commit by [@mezz](https://github.com/mezz) in [034ec85](https://github.com/CleanroomMC/HadEnoughItems/commit/034ec8539d7eb4f6ad652b8448adff243211fdd2)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Hubry](https://github.com/Hubry) made their first contribution!**
 
@@ -1432,7 +1417,7 @@
 
 ## v4.13.0 - 2018-09-30
 
-## Other
+### Other
 
 - Close #1298 add API method for hiding recipe categories *[commit by [@mezz](https://github.com/mezz) in [4b483f7](https://github.com/CleanroomMC/HadEnoughItems/commit/4b483f7102af464c50a62b1f52d604975df32e23)]*
     *[Fixes issue #1298]*
@@ -1441,7 +1426,7 @@
 
 ## v4.12.1 - 2018-09-27
 
-## Other
+### Other
 
 - V4.12.1 *[commit by [@mezz](https://github.com/mezz) in [8aad20b](https://github.com/CleanroomMC/HadEnoughItems/commit/8aad20b75796c1260f689421036c21945a5b9e0c)]*
 - Fix #1355 Stopwatch is not reset when measuring plugin method execution time *[commit by [@mezz](https://github.com/mezz) in [47e0117](https://github.com/CleanroomMC/HadEnoughItems/commit/47e011777906e1d14b4462412c85757dc7c56f38)]*
@@ -1450,7 +1435,7 @@
 - Update uk_ua.lang *[commit by [@burunduk](https://github.com/burunduk) in [f5acb39](https://github.com/CleanroomMC/HadEnoughItems/commit/f5acb392ccdbc5ed8b6de6181f30bf0e42442957)]*
 - Fix broken info recipes *[commit by [@mezz](https://github.com/mezz) in [8c07836](https://github.com/CleanroomMC/HadEnoughItems/commit/8c078368a12404011e03c1098f1868a0dcf0de86)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@burunduk](https://github.com/burunduk) made their first contribution!**
 
@@ -1458,7 +1443,7 @@
 
 ## v4.12.0 - 2018-08-13
 
-## Other
+### Other
 
 - Use IIngredientType instead of raw ingredient Classes *[commit by [@mezz](https://github.com/mezz) in [3330e87](https://github.com/CleanroomMC/HadEnoughItems/commit/3330e8711830ae837aeb234c26a2963b99048e36)]*
 - Improve performance of adding strings to a Suffix Tree *[commit by [@BloodWorkXGaming](https://github.com/BloodWorkXGaming) in [e57a772](https://github.com/CleanroomMC/HadEnoughItems/commit/e57a7729c85f384891d5beac92cd5bbd4ee21f2b)]*
@@ -1475,7 +1460,7 @@
 - Update(pt_BR) maxRecipeGuiHeight *[commit by Diego in [d8f520f](https://github.com/CleanroomMC/HadEnoughItems/commit/d8f520fdd460cab217d4da5ab16b7ba3c1499d70)]*
 - Update ja_jp.lang *[commit by [@koh-gh](https://github.com/koh-gh) in [5ce630e](https://github.com/CleanroomMC/HadEnoughItems/commit/5ce630e81e6d76235f2424ea6666eaccb25763c8)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@BloodWorkXGaming](https://github.com/BloodWorkXGaming) made their first contribution!**
 
@@ -1483,7 +1468,7 @@
 
 ## v4.11.0 - 2018-07-02
 
-## Other
+### Other
 
 - Fix handling clicks in modded gui exclusion areas *[commit by [@mezz](https://github.com/mezz) in [744573a](https://github.com/CleanroomMC/HadEnoughItems/commit/744573a9dee84bec5c2444675a135b1654c36bcb)]*
 - Add config for the max height of the recipe gui *[commit by [@mezz](https://github.com/mezz) in [4e2db7d](https://github.com/CleanroomMC/HadEnoughItems/commit/4e2db7d0789bd7807bf109c6aee338fd5b7018e4)]*
@@ -1503,7 +1488,7 @@
 
 ## v4.10.0 - 2018-06-09
 
-## Other
+### Other
 
 - GUI refactor. Draw borders around recipes. Recipes GUI scales to screen height. *[commit by [@mezz](https://github.com/mezz) in [b56816d](https://github.com/CleanroomMC/HadEnoughItems/commit/b56816d8baa06eed47d015d37411986bbffd9b74)]*
 - Fix #1245 Ghost ingredient dragging continues after gui is closed, causing issues *[commit by [@mezz](https://github.com/mezz) in [4166f25](https://github.com/CleanroomMC/HadEnoughItems/commit/4166f257bdf4b4c72adb9b99cc2a44789b09c51f)]*
@@ -1515,19 +1500,18 @@
 
 ## v4.9.2 - 2018-05-26
 
-## Bug Fix
+### Bug Fix
 
 - Fix(pt-BR) "item list" to "ingredient list" *[commit by Diego in [07b333d](https://github.com/CleanroomMC/HadEnoughItems/commit/07b333dd6eeb7c3d00869725fb6121729267b4ae)]*
 
-## Other
+### Other
 
 - Bump version to 4.9.2 *[commit by [@mezz](https://github.com/mezz) in [677d286](https://github.com/CleanroomMC/HadEnoughItems/commit/677d286ae25772e812f1938a24bac1be2fd7125e)]*
 - Close #1184 Allow recipe category buttons to wrap between first and last pages *[commit by [@mezz](https://github.com/mezz) in [3de9742](https://github.com/CleanroomMC/HadEnoughItems/commit/3de9742b09adf867338783c6588e0a2e60a6405b)]*
     *[Fixes issue #1184]*
 - Fix #1217 unhide recipes if they are added again *[commit by [@mezz](https://github.com/mezz) in [bbbaf24](https://github.com/CleanroomMC/HadEnoughItems/commit/bbbaf24a63bb4fa14c61bcc74e319296d2d2d6bd)]*
     *[Fixes issue #1217]*
-- Fix #195 Simplify ingredient hiding, allow un-hiding individual ingredients. *[commit by [@mezz](https://github.com/mezz) in [6c262f1](https://github.com/CleanroomMC/HadEnoughItems/commit/6c262f160c678e83ae6a75dd5d09829b74a7134f)]*
-    *[Fixes issue #195 by @RecursivePineapple]*
+- Fix #195 Simplify ingredient hiding, allow un-hiding individual ingredients. *[commit by [@mezz](https://github.com/mezz) in [6c262f1](https://github.com/CleanroomMC/HadEnoughItems/commit/6c262f160c678e83ae6a75dd5d09829b74a7134f), issue by [@RecursivePineapple](https://github.com/RecursivePineapple)]*
 - Use FastUtil instead of Trove *[commit by [@mezz](https://github.com/mezz) in [576fb94](https://github.com/CleanroomMC/HadEnoughItems/commit/576fb94c73aaefd17d3385c6bd5efc0df4be64b5)]*
 - Fix recipe errors when there is a null ingredient in a display rotation *[commit by [@mezz](https://github.com/mezz) in [499afdf](https://github.com/CleanroomMC/HadEnoughItems/commit/499afdf065a065519f7eecc78d19ce59a883ae09)]*
 - Update sv_se.lang *[commit by [@Regnander](https://github.com/Regnander) in [bd49408](https://github.com/CleanroomMC/HadEnoughItems/commit/bd49408b20153e8ad595fa3c952871b87f182412)]*
@@ -1564,7 +1548,7 @@
 - Fix #1197 Truncate long recipe category titles so they fit in the gui *[commit by [@mezz](https://github.com/mezz) in [6994209](https://github.com/CleanroomMC/HadEnoughItems/commit/6994209f472537570c461185922fc8dc2814d389)]*
     *[Fixes issue #1197]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@TimeConqueror](https://github.com/TimeConqueror) made their first contribution!**
 - **[@Xandoria](https://github.com/Xandoria) made their first contribution!**
@@ -1577,7 +1561,7 @@
 
 ## v4.9.1 - 2018-04-22
 
-## Other
+### Other
 
 - Add built-in IDrawable for drawing basic ingredients *[commit by [@mezz](https://github.com/mezz) in [50d773f](https://github.com/CleanroomMC/HadEnoughItems/commit/50d773faf5661356d07107d1ae6288f8125fe449)]*
 - Fix #1192 Fix hiding ingredients at runtime without a resource reload *[commit by [@mezz](https://github.com/mezz) in [bc646c4](https://github.com/CleanroomMC/HadEnoughItems/commit/bc646c45c0cddeb1fdbdde2a30c4d221cb378d1e)]*
@@ -1588,7 +1572,7 @@
 
 ## v4.9.0 - 2018-04-19
 
-## Other
+### Other
 
 - Hide recipe categories when all their crafting catalysts are hidden *[commit by [@mezz](https://github.com/mezz) in [156f46e](https://github.com/CleanroomMC/HadEnoughItems/commit/156f46ed2be24d7f9d36bf515ded4d776fd223d7)]*
 - Fix #1161 Empty Recipe Screen shows when all recipes in category are hidden *[commit by [@mezz](https://github.com/mezz) in [cb8ea93](https://github.com/CleanroomMC/HadEnoughItems/commit/cb8ea93f61efd0006def06303b1b7bb3f1798b98)]*
@@ -1599,7 +1583,7 @@
 
 ## v4.8.6 - 2018-04-15
 
-## Other
+### Other
 
 - Fix #1145 Blacklist not re-applying after Resource Reload *[commit by [@mezz](https://github.com/mezz) in [e694844](https://github.com/CleanroomMC/HadEnoughItems/commit/e694844d1d6e8153252f16f8a5d3f6877545e04c)]*
     *[Fixes issue #1145]*
@@ -1640,7 +1624,7 @@
 - Use ClientConnectedToServerEvent instead of EntityJoinWorldEvent *[commit by [@mezz](https://github.com/mezz) in [0099699](https://github.com/CleanroomMC/HadEnoughItems/commit/0099699e144c847107aad810a0bd0f682067240a)]*
 - Check for disabled brewing recipes using a BrewingRecipeRegistry#hasOutput *[commit by [@kindlich](https://github.com/kindlich) in [570f499](https://github.com/CleanroomMC/HadEnoughItems/commit/570f4996bb6048fd5f86ed206b6f778a8519f547)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@pembem22](https://github.com/pembem22) made their first contribution!**
 - **[@RoCoKo](https://github.com/RoCoKo) made their first contribution!**
@@ -1654,7 +1638,7 @@
 
 ## v4.8.5 - 2017-12-03
 
-## Other
+### Other
 
 - Close #953 Hide item from client if it doesn't exist in the server *[commit by [@mezz](https://github.com/mezz) in [de7f7c9](https://github.com/CleanroomMC/HadEnoughItems/commit/de7f7c9bcbf4f34920f35752ad4946dd190fa486)]*
     *[Fixes issue #953]*
@@ -1663,7 +1647,7 @@
 - Fix #1055 Crash when searching using OR(|) operator *[commit by [@mezz](https://github.com/mezz) in [e2351c9](https://github.com/CleanroomMC/HadEnoughItems/commit/e2351c981572d0abd0902cf89281d9e0dac11e8b)]*
     *[Fixes issue #1055]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Greg-21](https://github.com/Greg-21) made their first contribution!**
 
@@ -1671,7 +1655,7 @@
 
 ## v4.8.4 - 2017-11-26
 
-## Other
+### Other
 
 - Cleanup *[commit by [@mezz](https://github.com/mezz) in [2e3c1b7](https://github.com/CleanroomMC/HadEnoughItems/commit/2e3c1b7deb52b4089ae52ece8a76539bbc8fb5cd)]*
 - Prevent duplicate ingredients in the list when using an | (or) search *[commit by [@mezz](https://github.com/mezz) in [f04ac59](https://github.com/CleanroomMC/HadEnoughItems/commit/f04ac5960d5ba050183babc0879eaf37850cbfb0)]*
@@ -1685,7 +1669,7 @@
 
 ## v4.8.3 - 2017-11-23
 
-## Other
+### Other
 
 - Close #1051 Use hotkeys to spawn to hotbar slots *[commit by [@mezz](https://github.com/mezz) in [99cd293](https://github.com/CleanroomMC/HadEnoughItems/commit/99cd293c279d240a6a6b2877ce3c5046d3ea7063)]*
     *[Fixes issue #1051]*
@@ -1695,7 +1679,7 @@
 
 ## v4.8.2 - 2017-11-22
 
-## Other
+### Other
 
 - Help performance for mods adding and removing items *[commit by [@mezz](https://github.com/mezz) in [be435cb](https://github.com/CleanroomMC/HadEnoughItems/commit/be435cbcbf6773b6fec6748ebb09614503e1300c)]*
 - Fix #1050 Messages in "inventory" give mode always logs items as "air" *[commit by [@mezz](https://github.com/mezz) in [eb5d8ab](https://github.com/CleanroomMC/HadEnoughItems/commit/eb5d8ab97e32a2800e01c899e1ad69f293715379)]*
@@ -1705,7 +1689,7 @@
 
 ## v4.8.1 - 2017-11-21
 
-## Other
+### Other
 
 - Version 4.8.1 *[commit by [@mezz](https://github.com/mezz) in [fabf1c6](https://github.com/CleanroomMC/HadEnoughItems/commit/fabf1c606bdca8ab9f15094f86e204a4b8bb092e)]*
 - Cheat items to the mouse, like the creative menu. (with config option) *[commit by [@mezz](https://github.com/mezz) in [e0a4fae](https://github.com/CleanroomMC/HadEnoughItems/commit/e0a4fae562d0c0a040f1d42a13e96ccab640adff)]*
@@ -1736,7 +1720,7 @@
 - Fix #1011 Fluid itemstacks are not visible *[commit by [@mezz](https://github.com/mezz) in [65b0089](https://github.com/CleanroomMC/HadEnoughItems/commit/65b00897b2ecf2b445fdf57cc0a788d5e3801313)]*
     *[Fixes issue #1011]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@raspopov](https://github.com/raspopov) made their first contribution!**
 
@@ -1744,7 +1728,7 @@
 
 ## v4.8.0 - 2017-10-03
 
-## Other
+### Other
 
 - Use new Forge item.getCreatorModId feature *[commit by [@mezz](https://github.com/mezz) in [0f4c4a5](https://github.com/CleanroomMC/HadEnoughItems/commit/0f4c4a50d2a0305a3172a7bd2ee812b89a7ba834)]*
 - Improve item rendering optimizations *[commit by [@mezz](https://github.com/mezz) in [4f82726](https://github.com/CleanroomMC/HadEnoughItems/commit/4f82726ab72e35baa250227c98172665fd17c6ee)]*
@@ -1755,7 +1739,7 @@
 
 ## v4.7.11 - 2017-09-24
 
-## Other
+### Other
 
 - Add ISlowRenderItem to let advanced mods skip JEI's render optimizations *[commit by [@mezz](https://github.com/mezz) in [8a8c254](https://github.com/CleanroomMC/HadEnoughItems/commit/8a8c25448c126decefe8f12f65fc88cae94d4012)]*
 - Improve rendering performance of ItemStacks in ingredient list *[commit by [@mezz](https://github.com/mezz) in [782ba8c](https://github.com/CleanroomMC/HadEnoughItems/commit/782ba8cca6b0e8f20c60474606df3c09685b5dd8)]*
@@ -1765,7 +1749,7 @@
 
 ## v4.7.10 - 2017-09-21
 
-## Other
+### Other
 
 - Close #964 Move crafting recipe info to the output item's tooltip *[commit by [@mezz](https://github.com/mezz) in [96768b3](https://github.com/CleanroomMC/HadEnoughItems/commit/96768b3904de4a335dd6fa168e12241e6fd1ee67)]*
     *[Fixes issue #964]*
@@ -1774,7 +1758,7 @@
 
 ## v4.7.9 - 2017-09-19
 
-## Other
+### Other
 
 - Update for 1.12.2 *[commit by [@mezz](https://github.com/mezz) in [a339af3](https://github.com/CleanroomMC/HadEnoughItems/commit/a339af3fceb142be5398ef856f81e3c89413349e)]*
 - Fix #932 Make mod name tooltip format match with other mods that add it *[commit by [@mezz](https://github.com/mezz) in [7f4160e](https://github.com/CleanroomMC/HadEnoughItems/commit/7f4160ed969fad85e8c4a14809c66402c51592b2)]*
@@ -1790,7 +1774,7 @@
 
 ## v4.7.7 - 2017-08-25
 
-## Other
+### Other
 
 - Add API to hide and unhide recipes *[commit by [@mezz](https://github.com/mezz) in [64e9f32](https://github.com/CleanroomMC/HadEnoughItems/commit/64e9f321bf0297f4101105ce526b2567b698b1b7)]*
 
@@ -1798,7 +1782,7 @@
 
 ## v4.7.6 - 2017-08-24
 
-## Other
+### Other
 
 - Close #981 API request: get recipe category in recipe layout *[commit by [@mezz](https://github.com/mezz) in [af02d15](https://github.com/CleanroomMC/HadEnoughItems/commit/af02d15f4f78b210ac1175b6110cad5261072cbb)]*
     *[Fixes issue #981]*
@@ -1814,7 +1798,7 @@
 
 ## v4.7.5 - 2017-08-07
 
-## Other
+### Other
 
 - Version 4.7.5 *[commit by [@mezz](https://github.com/mezz) in [8c5bcb4](https://github.com/CleanroomMC/HadEnoughItems/commit/8c5bcb4ea2f7856cd9764ad8d9aa4ecb2d9bddb6)]*
 - Fix ingredients with subtypes missing from the ingredient list *[commit by [@mezz](https://github.com/mezz) in [6a74708](https://github.com/CleanroomMC/HadEnoughItems/commit/6a7470899ffe625d47b943bb094da369624bd47c)]*
@@ -1828,7 +1812,7 @@
 
 ## v4.7.4 - 2017-07-30
 
-## Other
+### Other
 
 - Added separate overlay draw call to IRecipeLayoutDrawable *[commit by [@mezz](https://github.com/mezz) in [3452328](https://github.com/CleanroomMC/HadEnoughItems/commit/345232838313cfd034112dc3649bc47a5eb06b76)]*
 - Fix #963 Filter curser always jumps to the end when you type *[commit by [@mezz](https://github.com/mezz) in [70c1b04](https://github.com/CleanroomMC/HadEnoughItems/commit/70c1b0480ba14bc43b25375111414714bb16c8cf)]*
@@ -1839,7 +1823,7 @@
 
 ## v4.7.3 - 2017-07-29
 
-## Other
+### Other
 
 - Deprecate adding and removing at runtime, MC1.12 does not support it *[commit by [@mezz](https://github.com/mezz) in [3c2c307](https://github.com/CleanroomMC/HadEnoughItems/commit/3c2c30797b2f8e28669ac89a6c5a711b69835ed3)]*
 - Fix recipe transfer tooltip not updating when the language changes *[commit by [@mezz](https://github.com/mezz) in [f71dd44](https://github.com/CleanroomMC/HadEnoughItems/commit/f71dd447b30d00c62339ef8f4a71f26e5f406d20)]*
@@ -1850,7 +1834,7 @@
 
 ## v4.7.2 - 2017-07-15
 
-## Other
+### Other
 
 - Cleanup *[commit by [@mezz](https://github.com/mezz) in [a08d5a0](https://github.com/CleanroomMC/HadEnoughItems/commit/a08d5a0b3e5491408bfd13751b7f93eedddaf8fd)]*
 - Use new FluidUtil method for getting universal buckets *[commit by [@mezz](https://github.com/mezz) in [c84422d](https://github.com/CleanroomMC/HadEnoughItems/commit/c84422dab0ca2d5dfc138ed550fea42a8f380175)]*
@@ -1870,7 +1854,7 @@
 
 ## v4.7.1 - 2017-06-30
 
-## Other
+### Other
 
 - Update Forge and MCP *[commit by [@mezz](https://github.com/mezz) in [6431332](https://github.com/CleanroomMC/HadEnoughItems/commit/643133267e8aa02a300b21818d7b5878c56f2d18)]*
 - Fix rendering by guis that do not draw the default background FIx #914 *[commit by [@mezz](https://github.com/mezz) in [63d973e](https://github.com/CleanroomMC/HadEnoughItems/commit/63d973e1bc689b54b01a7665faf9cf54706d4f69)]*
@@ -1881,7 +1865,7 @@
 
 ## v4.7.0 - 2017-06-24
 
-## Other
+### Other
 
 - Update for Forge registry change *[commit by [@mezz](https://github.com/mezz) in [aab5438](https://github.com/CleanroomMC/HadEnoughItems/commit/aab5438e27482807fea0328a7ec52de1e8996b4c)]*
 
@@ -1889,7 +1873,7 @@
 
 ## v4.6.0 - 2017-06-24
 
-## Other
+### Other
 
 - Do not auto-blacklist broken ingredients *[commit by [@mezz](https://github.com/mezz) in [caaa47b](https://github.com/CleanroomMC/HadEnoughItems/commit/caaa47bdafef33256c5c1419e57fbe1d5311cdb4)]*
 - Fix displaying items that have no creative tabs *[commit by [@mezz](https://github.com/mezz) in [b0c1b84](https://github.com/CleanroomMC/HadEnoughItems/commit/b0c1b843d8ca7735ea2d975712ba9b6bb71216ce)]*
@@ -1921,7 +1905,7 @@
 
 ## v4.5.0 - 2017-06-07
 
-## Other
+### Other
 
 - Organize API better, use more general ingredients instead of ItemStack *[commit by [@mezz](https://github.com/mezz) in [19f6086](https://github.com/CleanroomMC/HadEnoughItems/commit/19f6086722b86b7e54e84f0e6c1c44e37ad30592)]*
 - Hide maxSubtypes from the in-game config gui (it requries a restart) *[commit by [@mezz](https://github.com/mezz) in [cf7c945](https://github.com/CleanroomMC/HadEnoughItems/commit/cf7c945c09ea4caa214052eb28169b09aa310caa)]*
@@ -1930,7 +1914,7 @@
 
 ## v4.4.1 - 2017-06-04
 
-## Other
+### Other
 
 - Version 4.4.1 *[commit by [@mezz](https://github.com/mezz) in [d7b3090](https://github.com/CleanroomMC/HadEnoughItems/commit/d7b30905827265ce01f1a731d57b9b07431bb20d)]*
 - Block items with too many subtypes from being added to the item list *[commit by [@mezz](https://github.com/mezz) in [96b66f6](https://github.com/CleanroomMC/HadEnoughItems/commit/96b66f6788f464fd77445a38166e6a1ad722d9ff)]*
@@ -1943,7 +1927,7 @@
 
 ## v4.4.0 - 2017-06-02
 
-## Other
+### Other
 
 - Refactor ingredient list search. *[commit by [@mezz](https://github.com/mezz) in [a8306ab](https://github.com/CleanroomMC/HadEnoughItems/commit/a8306ab894ded0665d7acb464cd1465aa4eb995c)]*
     *[Fixes issue #785]*
@@ -1963,7 +1947,7 @@
 - Add finer startup time logging *[commit by [@mezz](https://github.com/mezz) in [ace23d5](https://github.com/CleanroomMC/HadEnoughItems/commit/ace23d572f366b1a300154cec2a6a94030bb12a2)]*
 - Lower required Forge to stop reports from people with recommended forge *[commit by [@mezz](https://github.com/mezz) in [bf4161c](https://github.com/CleanroomMC/HadEnoughItems/commit/bf4161c847beabddd5d2d5fbf68d0046661ee513)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@GoryMoon](https://github.com/GoryMoon) made their first contribution!**
 
@@ -1971,7 +1955,7 @@
 
 ## v4.3.5 - 2017-05-10
 
-## Other
+### Other
 
 - Fix #855 add method removeIngredientsAtRuntime *[commit by [@mezz](https://github.com/mezz) in [5b4d0d3](https://github.com/CleanroomMC/HadEnoughItems/commit/5b4d0d32202cc7b2d88310be30d28d41049a6c81)]*
     *[Fixes issue #855]*
@@ -1982,7 +1966,7 @@
 
 ## v4.3.4 - 2017-05-03
 
-## Other
+### Other
 
 - Add method to create brewing recipes #834 *[commit by [@mezz](https://github.com/mezz) in [bc2877f](https://github.com/CleanroomMC/HadEnoughItems/commit/bc2877f65a80a5ee15b35dafc9eb01d1689315dd)]*
 - Fix #837 search text is always lowercase *[commit by [@mezz](https://github.com/mezz) in [13964bf](https://github.com/CleanroomMC/HadEnoughItems/commit/13964bf213917b72cc456c4d4c4492391f34bb60)]*
@@ -1995,7 +1979,7 @@
 
 ## v4.3.3 - 2017-04-19
 
-## Other
+### Other
 
 - [API] Add methods to create smelting and anvil recipes *[commit by [@Mohron](https://github.com/Mohron) in [acd6390](https://github.com/CleanroomMC/HadEnoughItems/commit/acd6390e91c196e96942bcfa5ef4f98996164a37)]*
 - Loosen the restriction on adding an empty collection of recipes to JEI *[commit by [@mezz](https://github.com/mezz) in [57261d0](https://github.com/CleanroomMC/HadEnoughItems/commit/57261d0c2c4333bf309557a0fac5e8fe57e4cac4)]*
@@ -2010,7 +1994,7 @@
 - Support Creative Inventory Action on vanilla servers Close #343 *[commit by [@way2muchnoise](https://github.com/way2muchnoise) in [c5bb5cd](https://github.com/CleanroomMC/HadEnoughItems/commit/c5bb5cd9afa09049330a6d27d6bb499e3c057c9a)]*
     *[Fixes issue #343]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Mohron](https://github.com/Mohron) made their first contribution!**
 - **[@NatsuArashi](https://github.com/NatsuArashi) made their first contribution!**
@@ -2019,11 +2003,10 @@
 
 ## v4.3.2 - 2017-04-12
 
-## Other
+### Other
 
 - Add search filter for resource ids, Implements #202 *[commit by [@way2muchnoise](https://github.com/way2muchnoise) in [0bf2114](https://github.com/CleanroomMC/HadEnoughItems/commit/0bf211457fdf27ff53cb0df8bfe1c6e57afd93df)]*
-- Use page up and page down to scroll pages Close #200 *[commit by [@way2muchnoise](https://github.com/way2muchnoise) in [3dd91ee](https://github.com/CleanroomMC/HadEnoughItems/commit/3dd91eeea3a07c3cc47b7c1be5de9ba98425976e)]*
-    *[Fixes issue #200 by @Goldenlion5648]*
+- Use page up and page down to scroll pages Close #200 *[commit by [@way2muchnoise](https://github.com/way2muchnoise) in [3dd91ee](https://github.com/CleanroomMC/HadEnoughItems/commit/3dd91eeea3a07c3cc47b7c1be5de9ba98425976e), issue by [@Goldenlion5648](https://github.com/Goldenlion5648)]*
 - Fix #797 Recipe transfer tooltip can be drawn under other elements *[commit by [@mezz](https://github.com/mezz) in [e5b303e](https://github.com/CleanroomMC/HadEnoughItems/commit/e5b303eade83aa16788df8041485a401ab888f13)]*
     *[Fixes issue #797]*
 - Fix #795 Crash on dedicated server at startup *[commit by [@mezz](https://github.com/mezz) in [db1c229](https://github.com/CleanroomMC/HadEnoughItems/commit/db1c229480015ec32f2b652e8706848a01a8bf0a)]*
@@ -2035,7 +2018,7 @@
 - #791 Catch and log LinkageErrors from plugin initialization *[commit by [@mezz](https://github.com/mezz) in [3799be1](https://github.com/CleanroomMC/HadEnoughItems/commit/3799be1d593bcacf4fbe61127ac5a86cdc7b88d0)]*
 - Color small button icons to match the ones on large buttons *[commit by [@mezz](https://github.com/mezz) in [f1b53f1](https://github.com/CleanroomMC/HadEnoughItems/commit/f1b53f107b527e31622938f76862d2b897b78ab8)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@way2muchnoise](https://github.com/way2muchnoise) made their first contribution!**
 
@@ -2043,7 +2026,7 @@
 
 ## v4.3.1 - 2017-04-04
 
-## Other
+### Other
 
 - Add method for setting an ingredient background drawable *[commit by [@mezz](https://github.com/mezz) in [40cea5e](https://github.com/CleanroomMC/HadEnoughItems/commit/40cea5e7652964f0cdb05be3a4669212d00a2581)]*
 
@@ -2051,7 +2034,7 @@
 
 ## v4.3.0 - 2017-04-03
 
-## Other
+### Other
 
 - Deprecate IRecipeHandler, fix methods for handling recipes by category *[commit by [@mezz](https://github.com/mezz) in [97b047d](https://github.com/CleanroomMC/HadEnoughItems/commit/97b047d7b61aa805c900ec5aa7ba464a0bbbcde5)]*
 - Fix gui key handling bug introduced in refactor *[commit by [@mezz](https://github.com/mezz) in [62c2034](https://github.com/CleanroomMC/HadEnoughItems/commit/62c2034f5c72c440b2d8ab28e1cea824d829fbdf)]*
@@ -2063,7 +2046,7 @@
 
 ## v4.2.11 - 2017-03-29
 
-## Other
+### Other
 
 - Add IItemListOverlay#hasKeyboardFocus method *[commit by [@mezz](https://github.com/mezz) in [4eac89c](https://github.com/CleanroomMC/HadEnoughItems/commit/4eac89c784502eaa54c5b14c07e81f3660b5cc60)]*
 - Fix #770 Anvil recipes show some invalid recipes *[commit by [@mezz](https://github.com/mezz) in [fa8c3d2](https://github.com/CleanroomMC/HadEnoughItems/commit/fa8c3d2c2dcbf7163c787781e68b34f49d22ce9d)]*
@@ -2075,7 +2058,7 @@
 
 ## v4.2.10 - 2017-03-13
 
-## Other
+### Other
 
 - Fix #764 Empty ItemStack Crash when looking up items *[commit by [@mezz](https://github.com/mezz) in [1b5ad14](https://github.com/CleanroomMC/HadEnoughItems/commit/1b5ad14863e967c31a8cb86d6747f999cdc9e9e0)]*
     *[Fixes issue #764]*
@@ -2087,7 +2070,7 @@
 
 ## v4.2.9 - 2017-03-13
 
-## Other
+### Other
 
 - Fix #766 Crash when looking at broken Anvil recipe *[commit by [@mezz](https://github.com/mezz) in [f3ffbbe](https://github.com/CleanroomMC/HadEnoughItems/commit/f3ffbbe4c3299ca4d2db0104c6161e4de4748374)]*
     *[Fixes issue #766]*
@@ -2101,7 +2084,7 @@
 
 ## v4.2.8 - 2017-03-07
 
-## Other
+### Other
 
 - Cleanup *[commit by [@mezz](https://github.com/mezz) in [962dc11](https://github.com/CleanroomMC/HadEnoughItems/commit/962dc11f7fe604c41e85a624e4e2ccb98573a78c)]*
 - Do not focus on recipe crafting category items, show them all *[commit by [@mezz](https://github.com/mezz) in [7e257f0](https://github.com/CleanroomMC/HadEnoughItems/commit/7e257f067696c333cc44f74ab09d9ce2ccb9d38f)]*
@@ -2115,7 +2098,7 @@
 
 ## v4.2.7 - 2017-02-19
 
-## Other
+### Other
 
 - Add method to create smelting recipes at runtime *[commit by [@mezz](https://github.com/mezz) in [6ea6b5b](https://github.com/CleanroomMC/HadEnoughItems/commit/6ea6b5ba444b40a93819c7d2e66a4816da1f9a44)]*
 - Cleanup formetting *[commit by [@mezz](https://github.com/mezz) in [357657d](https://github.com/CleanroomMC/HadEnoughItems/commit/357657d2a2a378d53eef1874f1ec9f0e94da73a9)]*
@@ -2128,7 +2111,7 @@
     *[Fixes issue #731]*
 - Fix TickTimer implementation *[commit by [@mezz](https://github.com/mezz) in [602db73](https://github.com/CleanroomMC/HadEnoughItems/commit/602db73ac0b3d1294f16183db88fe8c35ea2bc3a)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@gigaherz](https://github.com/gigaherz) made their first contribution!**
 
@@ -2136,7 +2119,7 @@
 
 ## v4.2.5 - 2017-02-12
 
-## Other
+### Other
 
 - Close #729 add IRecipeCategory#getTooltipStrings *[commit by [@mezz](https://github.com/mezz) in [0730218](https://github.com/CleanroomMC/HadEnoughItems/commit/073021824ccc19cb8571e6a7039cbedd841d8b19)]*
     *[Fixes issue #729]*
@@ -2152,7 +2135,7 @@
 
 ## v4.2.4 - 2017-01-20
 
-## Other
+### Other
 
 - Version 4.2.4 *[commit by [@mezz](https://github.com/mezz) in [97863c0](https://github.com/CleanroomMC/HadEnoughItems/commit/97863c01a4d97e0ba378f35f0a931231ff5c5e73)]*
 - Fix cursor held item and player inventory craft items desyncing when opening RecipesGui *[commit by [@pau101](https://github.com/pau101) in [f462261](https://github.com/CleanroomMC/HadEnoughItems/commit/f46226101cdcbc8163ca754393f47d1fa935ca29)]*
@@ -2166,7 +2149,7 @@
 
 ## v4.2.3 - 2017-01-12
 
-## Other
+### Other
 
 - Fix #697 Deprecate ICraftingRecipeWrapper *[commit by [@mezz](https://github.com/mezz) in [cb75bdf](https://github.com/CleanroomMC/HadEnoughItems/commit/cb75bdf49427bfd643d46d1aab3f680f32d2860b)]*
     *[Fixes issue #697]*
@@ -2187,7 +2170,7 @@
 
 ## v4.2.2 - 2017-01-01
 
-## Other
+### Other
 
 - Add IRecipeRegistry.removeRecipe to the API, disable reload() *[commit by [@mezz](https://github.com/mezz) in [98d8ebf](https://github.com/CleanroomMC/HadEnoughItems/commit/98d8ebf0432d3b46e71ed96a0b27484934ecdf45)]*
 
@@ -2195,7 +2178,7 @@
 
 ## v4.2.1 - 2017-01-01
 
-## Other
+### Other
 
 - Add IngredientBlacklist *[commit by SnakeFang in [9f3dd11](https://github.com/CleanroomMC/HadEnoughItems/commit/9f3dd11ec17055a3f18887ccd7a75f690df0152c)]*
 - Update fi_fi.lang *[commit by [@Juuxel](https://github.com/Juuxel) in [b3fc0fc](https://github.com/CleanroomMC/HadEnoughItems/commit/b3fc0fc62917f3bc541d3c4345159dfc7931ea83)]*
@@ -2204,7 +2187,7 @@
 
 ## v4.2.0 - 2016-12-27
 
-## Other
+### Other
 
 - "update" for 1.11.2 *[commit by [@mezz](https://github.com/mezz) in [72c7ea7](https://github.com/CleanroomMC/HadEnoughItems/commit/72c7ea7cf2e7f5243e1d7179aaa10fad038574bf)]*
 - Update uk_UA.lang *[commit by [@zubiden](https://github.com/zubiden) in [c9fcc36](https://github.com/CleanroomMC/HadEnoughItems/commit/c9fcc36ff0effec2b5239eebd2c9133da04df4bb)]*
@@ -2215,7 +2198,7 @@
 
 ## v4.1.1 - 2016-12-18
 
-## Other
+### Other
 
 - Fix 1.11 subtype interpreter for liquid-holding items *[commit by [@mezz](https://github.com/mezz) in [ce9176c](https://github.com/CleanroomMC/HadEnoughItems/commit/ce9176c81963f7266ea7991acdb07cff4b55b90a)]*
 - Fix searching by modId *[commit by [@mezz](https://github.com/mezz) in [1c63020](https://github.com/CleanroomMC/HadEnoughItems/commit/1c630204fa6d2d4401c3bda1a8f2bf6574b61d10)]*
@@ -2225,7 +2208,7 @@
 
 ## v4.1.0 - 2016-12-13
 
-## Other
+### Other
 
 - Fix edge case of fluid containers with subtypes being mashed together *[commit by [@HenryLoenwind](https://github.com/HenryLoenwind) in [bff847c](https://github.com/CleanroomMC/HadEnoughItems/commit/bff847c6922a8da9f83e0fbc590cf6ff4a8198a6)]*
 - Minor code cleanup and stricter API argument checking *[commit by [@mezz](https://github.com/mezz) in [9097e16](https://github.com/CleanroomMC/HadEnoughItems/commit/9097e16723308d79acf9fef5cdb54604231502a5)]*
@@ -2235,7 +2218,7 @@
 - Add better logging for broken crafting recipes *[commit by [@mezz](https://github.com/mezz) in [9d94799](https://github.com/CleanroomMC/HadEnoughItems/commit/9d94799e38281069bf4367fb9eb509ea55d33f8b)]*
 - Update build status README badge to point to 1.11 *[commit by [@mezz](https://github.com/mezz) in [48d886c](https://github.com/CleanroomMC/HadEnoughItems/commit/48d886c6a067bd2aeb3d4407f3daff4a1d92d6df)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@HenryLoenwind](https://github.com/HenryLoenwind) made their first contribution!**
 - **[@xbony2](https://github.com/xbony2) made their first contribution!**
@@ -2244,7 +2227,7 @@
 
 ## v4.0.5 - 2016-12-06
 
-## Other
+### Other
 
 - Version 4.0.5 first Beta for 1.11 on recommended Forge *[commit by [@mezz](https://github.com/mezz) in [c87c56e](https://github.com/CleanroomMC/HadEnoughItems/commit/c87c56ebd69e310cbfd6dc2053cf32523d8e7ae1)]*
 - Fix #634 Add a way for JEI to ignore key inputs *[commit by [@mezz](https://github.com/mezz) in [721f504](https://github.com/CleanroomMC/HadEnoughItems/commit/721f504a8559141006e156a259a73d4dcf9aafeb)]*
@@ -2259,7 +2242,7 @@
 > [!IMPORTANT]
 > This is a new major version (v4.x → v3.x).
 
-## Other
+### Other
 
 - Add API to override the displayed focus of a gui ingredient group *[commit by [@mezz](https://github.com/mezz) in [8659c34](https://github.com/CleanroomMC/HadEnoughItems/commit/8659c3413ad9cbd7617274b2ae69344c6affa8b0)]*
 
@@ -2270,15 +2253,18 @@
 > [!IMPORTANT]
 > This is a new major version (v3.x → v4.x).
 
-## Other
+### Other
 
 - Version 4.0.3 *[commit by [@mezz](https://github.com/mezz) in [e2c3009](https://github.com/CleanroomMC/HadEnoughItems/commit/e2c30097b8d817d75762a3b07d2671ec69168fe4)]*
+- Fix interfering with keys for disabled (read-only) text fields *[commit by [@mezz](https://github.com/mezz) in [860f919](https://github.com/CleanroomMC/HadEnoughItems/commit/860f9190d4c1eaceacea119dde3fd5f0f455df7f)]*
+- Make IModRegistry.addRecipes take a Collection *[commit by [@mezz](https://github.com/mezz) in [a02ff21](https://github.com/CleanroomMC/HadEnoughItems/commit/a02ff21498c5823769b66874851114035ebd12e5)]*
+- Make IModRegistry.addRecipes take a Collection *[commit by [@mezz](https://github.com/mezz) in [66b6345](https://github.com/CleanroomMC/HadEnoughItems/commit/66b6345fc35308e52d4c76b82933302106420903)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.13.5...v4.0.3
 
 ## v3.13.5 - 2016-11-26
 
-## Other
+### Other
 
 - Add ICustomCraftingRecipeWrapper *[commit by [@mezz](https://github.com/mezz) in [3352279](https://github.com/CleanroomMC/HadEnoughItems/commit/33522799b67d74119eb7df78e4940df1931fc492)]*
 
@@ -2289,17 +2275,14 @@
 > [!IMPORTANT]
 > This is a new major version (v4.x → v3.x).
 
-## Other
+### Other
 
 - Add IStackHelper.containsAnyStack and isEquivalent to the API *[commit by [@mezz](https://github.com/mezz) in [7a1368a](https://github.com/CleanroomMC/HadEnoughItems/commit/7a1368adc1360c73c4e4db79410add8ef8d0118e)]*
 - Lithuanian language added *[commit by [@zygimantus](https://github.com/zygimantus) in [3e0a50a](https://github.com/CleanroomMC/HadEnoughItems/commit/3e0a50ae4df7329b3b3bc43a9ea7ca08071ec994)]*
 - Update zh_TW.lang *[commit by [@HeartyYF](https://github.com/HeartyYF) in [76e3954](https://github.com/CleanroomMC/HadEnoughItems/commit/76e3954cb34b1699d0d0f3d2769007dd15b8d0a8)]*
 - Update zh_CN.lang *[commit by [@HeartyYF](https://github.com/HeartyYF) in [6019c6a](https://github.com/CleanroomMC/HadEnoughItems/commit/6019c6a4c9a9214cb71be18c9e0a2970e670ef67)]*
-- Fix interfering with keys for disabled (read-only) text fields *[commit by [@mezz](https://github.com/mezz) in [860f919](https://github.com/CleanroomMC/HadEnoughItems/commit/860f9190d4c1eaceacea119dde3fd5f0f455df7f)]*
-- Make IModRegistry.addRecipes take a Collection *[commit by [@mezz](https://github.com/mezz) in [a02ff21](https://github.com/CleanroomMC/HadEnoughItems/commit/a02ff21498c5823769b66874851114035ebd12e5)]*
-- Make IModRegistry.addRecipes take a Collection *[commit by [@mezz](https://github.com/mezz) in [66b6345](https://github.com/CleanroomMC/HadEnoughItems/commit/66b6345fc35308e52d4c76b82933302106420903)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@zygimantus](https://github.com/zygimantus) made their first contribution!**
 
@@ -2307,7 +2290,7 @@
 
 ## v4.0.2 - 2016-11-20
 
-## Other
+### Other
 
 - Use IdentityHashMap for HashMaps with unique keys *[commit by [@mezz](https://github.com/mezz) in [eac510b](https://github.com/CleanroomMC/HadEnoughItems/commit/eac510b45f3233bfa894ace26ac524bd6c0ce6d3)]*
 - Close #617 Add a way to add ItemStacks to JEI during runtime *[commit by [@mezz](https://github.com/mezz) in [d18a76f](https://github.com/CleanroomMC/HadEnoughItems/commit/d18a76f3683971b0fea06dea1fc91d56a96c0bd2)]*
@@ -2341,7 +2324,7 @@
 
 ## v4.0.1 - 2016-11-16
 
-## Other
+### Other
 
 - Add support for creating drawables with custom sized textures *[commit by [@mezz](https://github.com/mezz) in [b85fd73](https://github.com/CleanroomMC/HadEnoughItems/commit/b85fd73bf64c0ab4576a409c23057b17a82d1aab)]*
 
@@ -2352,7 +2335,7 @@
 > [!IMPORTANT]
 > This is a new major version (v3.x → v4.x).
 
-## Other
+### Other
 
 - Rename assets to use all lowercase *[commit by [@mezz](https://github.com/mezz) in [1949954](https://github.com/CleanroomMC/HadEnoughItems/commit/1949954d7a4094e684ae114e48f17791d86d59c2)]*
 - Fixes for "Use null focus instead of having focus mode NONE" *[commit by [@mezz](https://github.com/mezz) in [7d2aaec](https://github.com/CleanroomMC/HadEnoughItems/commit/7d2aaec3b310dfa83a62444e237afd8c89822dba)]*
@@ -2362,26 +2345,6 @@
 - Use IdentityHashMap for the uid cache used for startup *[commit by [@mezz](https://github.com/mezz) in [efe6648](https://github.com/CleanroomMC/HadEnoughItems/commit/efe66487d358ef707b8b86e8e1c9daabd1d50d0a)]*
 - Create uk_UA.lang *[commit by [@zubiden](https://github.com/zubiden) in [2aabc7b](https://github.com/CleanroomMC/HadEnoughItems/commit/2aabc7ba545897fdb88914a65f08ac4a926b80db)]*
 - Update Forge and MCP *[commit by [@mezz](https://github.com/mezz) in [56f80b6](https://github.com/CleanroomMC/HadEnoughItems/commit/56f80b6b81b1d4415b3e1be5d5df13e7e46a79bf)]*
-
-## First-time Contributors
-
-- **[@zubiden](https://github.com/zubiden) made their first contribution!**
-
-**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.13.3...v4.0.0
-
-## v3.13.3 - 2016-11-13
-
-## Other
-
-- Version 3.13.3 *[commit by [@mezz](https://github.com/mezz) in [f8f25f4](https://github.com/CleanroomMC/HadEnoughItems/commit/f8f25f4ac4c5599f2a240a39899b7a021ca8bc38)]*
-- Fix text field search history (up arrow) *[commit by [@mezz](https://github.com/mezz) in [f81fb83](https://github.com/CleanroomMC/HadEnoughItems/commit/f81fb8398086c34a5644bf0c71693816fc83727a)]*
-- Fix #601 One key press causes a double movement of the text cursor *[commit by [@mezz](https://github.com/mezz) in [7bf5573](https://github.com/CleanroomMC/HadEnoughItems/commit/7bf5573985848e8adee7852714cb6a08f3e515a9)]*
-    *[Fixes issue #601]*
-- Improve search config options *[commit by Alexey Krainev in [7968441](https://github.com/CleanroomMC/HadEnoughItems/commit/79684410506222b3328b62ae60f85c521b509215)]*
-- Set ingredient list to the first page when toggling edit mode *[commit by [@mezz](https://github.com/mezz) in [00a201b](https://github.com/CleanroomMC/HadEnoughItems/commit/00a201b47298c5255f0c5b9c0c9415d405c4671b)]*
-- Revert "Allow mods to refresh ingredients when their tooltips change" *[commit by [@mezz](https://github.com/mezz) in [fdd43c9](https://github.com/CleanroomMC/HadEnoughItems/commit/fdd43c99eed22e817b27f21c03d2eeb8d503d711)]*
-- Allow mods to refresh ingredients when their tooltips change *[commit by [@mezz](https://github.com/mezz) in [ba905df](https://github.com/CleanroomMC/HadEnoughItems/commit/ba905dfb97a2e1c05e369a35c213c2d68a914e11)]*
-- Update ISSUE_TEMPLATE.md *[commit by [@mezz](https://github.com/mezz) in [ef91491](https://github.com/CleanroomMC/HadEnoughItems/commit/ef914911bb29adf9f0ed92d1a5a1f572f1953f57)]*
 - Remove incorrect nullable annotation *[commit by [@mezz](https://github.com/mezz) in [0c22798](https://github.com/CleanroomMC/HadEnoughItems/commit/0c2279833b0ba303ac692c803480f3bf67dc11af)]*
 - Use null focus instead of having focus mode NONE *[commit by [@mezz](https://github.com/mezz) in [ddc30b0](https://github.com/CleanroomMC/HadEnoughItems/commit/ddc30b029b7de989e3b2f52b75f54f67fd80c2ab)]*
 - Remove deprecated or unused internals *[commit by [@mezz](https://github.com/mezz) in [5de84f6](https://github.com/CleanroomMC/HadEnoughItems/commit/5de84f64d861593d08a7d032e55ae650a9047956)]*
@@ -2398,6 +2361,26 @@
 - Make IIngredients outputs a List<List>> *[commit by [@mezz](https://github.com/mezz) in [2100e79](https://github.com/CleanroomMC/HadEnoughItems/commit/2100e79b1c0d199a4180ddf75fb95f7da4728354)]*
 - Allow chat messages up to 256 chars for vanilla /give command *[commit by [@mezz](https://github.com/mezz) in [5a4c3e7](https://github.com/CleanroomMC/HadEnoughItems/commit/5a4c3e747690b8293e0df81055195bbbd6ccf7d0)]*
 - Convert ModId to lowecase *[commit by [@mezz](https://github.com/mezz) in [9a2dba8](https://github.com/CleanroomMC/HadEnoughItems/commit/9a2dba818a7d0839c12ccc0b4d2efc37c02c701f)]*
+
+### First-time Contributors
+
+- **[@zubiden](https://github.com/zubiden) made their first contribution!**
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.13.3...v4.0.0
+
+## v3.13.3 - 2016-11-13
+
+### Other
+
+- Version 3.13.3 *[commit by [@mezz](https://github.com/mezz) in [f8f25f4](https://github.com/CleanroomMC/HadEnoughItems/commit/f8f25f4ac4c5599f2a240a39899b7a021ca8bc38)]*
+- Fix text field search history (up arrow) *[commit by [@mezz](https://github.com/mezz) in [f81fb83](https://github.com/CleanroomMC/HadEnoughItems/commit/f81fb8398086c34a5644bf0c71693816fc83727a)]*
+- Fix #601 One key press causes a double movement of the text cursor *[commit by [@mezz](https://github.com/mezz) in [7bf5573](https://github.com/CleanroomMC/HadEnoughItems/commit/7bf5573985848e8adee7852714cb6a08f3e515a9)]*
+    *[Fixes issue #601]*
+- Improve search config options *[commit by Alexey Krainev in [7968441](https://github.com/CleanroomMC/HadEnoughItems/commit/79684410506222b3328b62ae60f85c521b509215)]*
+- Set ingredient list to the first page when toggling edit mode *[commit by [@mezz](https://github.com/mezz) in [00a201b](https://github.com/CleanroomMC/HadEnoughItems/commit/00a201b47298c5255f0c5b9c0c9415d405c4671b)]*
+- Revert "Allow mods to refresh ingredients when their tooltips change" *[commit by [@mezz](https://github.com/mezz) in [fdd43c9](https://github.com/CleanroomMC/HadEnoughItems/commit/fdd43c99eed22e817b27f21c03d2eeb8d503d711)]*
+- Allow mods to refresh ingredients when their tooltips change *[commit by [@mezz](https://github.com/mezz) in [ba905df](https://github.com/CleanroomMC/HadEnoughItems/commit/ba905dfb97a2e1c05e369a35c213c2d68a914e11)]*
+- Update ISSUE_TEMPLATE.md *[commit by [@mezz](https://github.com/mezz) in [ef91491](https://github.com/CleanroomMC/HadEnoughItems/commit/ef914911bb29adf9f0ed92d1a5a1f572f1953f57)]*
 - Fix #598 Cheat keybind not updating GUI config *[commit by [@mezz](https://github.com/mezz) in [f6f354e](https://github.com/CleanroomMC/HadEnoughItems/commit/f6f354eb30ed6fd7e59f9f632acc583b802f9a69)]*
     *[Fixes issue #598]*
 - Speed up building the item filter on reload *[commit by [@mezz](https://github.com/mezz) in [fb4f3ca](https://github.com/CleanroomMC/HadEnoughItems/commit/fb4f3cac3f72d958704ef5e14fd481b857486a8c)]*
@@ -2431,12 +2414,11 @@
 
 ## v3.13.2 - 2016-11-04
 
-## Other
+### Other
 
 - Close #536 Expose "itemstack under mouse" internal API *[commit by [@mezz](https://github.com/mezz) in [25aa7ea](https://github.com/CleanroomMC/HadEnoughItems/commit/25aa7eae3bab38079c1dac337d467ad698917a40)]*
     *[Fixes issue #536]*
-- Close #105 and #439 Support Recipe Rendering via the API *[commit by [@mezz](https://github.com/mezz) in [0c64e94](https://github.com/CleanroomMC/HadEnoughItems/commit/0c64e94d9819ae354404804a4e0d5ec24099cddc)]*
-    *[Fixes issue #105 by @DHJComical]*
+- Close #105 and #439 Support Recipe Rendering via the API *[commit by [@mezz](https://github.com/mezz) in [0c64e94](https://github.com/CleanroomMC/HadEnoughItems/commit/0c64e94d9819ae354404804a4e0d5ec24099cddc), issue by [@DHJComical](https://github.com/DHJComical)]*
 - Revert "Log gradle timings per task (debugging build server times)" *[commit by [@mezz](https://github.com/mezz) in [a6229df](https://github.com/CleanroomMC/HadEnoughItems/commit/a6229df975086bbdf1c7a7f5d21f891d00ed242e)]*
 - Refactor for nonnull fields *[commit by [@mezz](https://github.com/mezz) in [732888d](https://github.com/CleanroomMC/HadEnoughItems/commit/732888d21e804487a7f8fd7718fe1b0f09e6689a)]*
 - Refactor itemListOverlay for better null handling *[commit by [@mezz](https://github.com/mezz) in [1b10a27](https://github.com/CleanroomMC/HadEnoughItems/commit/1b10a27ec851e7a00e5ac33903b0afedc4e99dde)]*
@@ -2447,7 +2429,7 @@
 - Fix #564 Missing textures *[commit by [@mezz](https://github.com/mezz) in [a103e92](https://github.com/CleanroomMC/HadEnoughItems/commit/a103e9240bab5d16eac995cbd8af716ce6673854)]*
     *[Fixes issue #564]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@fry-mojang](https://github.com/fry-mojang) made their first contribution!**
 
@@ -2455,7 +2437,7 @@
 
 ## v3.13.1 - 2016-11-03
 
-## Other
+### Other
 
 - Add recipe category tabs *[commit by [@mezz](https://github.com/mezz) in [7593f01](https://github.com/CleanroomMC/HadEnoughItems/commit/7593f016aa7d0bb83baa57a76abb55912ada3af6)]*
 - Deprecate the redundant drawAnimations methods *[commit by [@mezz](https://github.com/mezz) in [c4c03e0](https://github.com/CleanroomMC/HadEnoughItems/commit/c4c03e0f116fcc0d6d9d03745b61c3a77650c1ad)]*
@@ -2476,13 +2458,12 @@
 - Fix input handling of recipes opened directly from the API *[commit by [@mezz](https://github.com/mezz) in [b31385a](https://github.com/CleanroomMC/HadEnoughItems/commit/b31385a1444877ddfb2066427d1b6ecbd1807a34)]*
 - Fix reloading for CraftTweaker & Crafting Harmonics #537 #547 *[commit by [@mezz](https://github.com/mezz) in [ef2f5b9](https://github.com/CleanroomMC/HadEnoughItems/commit/ef2f5b96a724618df964adecde44b4e2a890b58e)]*
 - Brazillian portuguese translation *[commit by [@JCMais](https://github.com/JCMais) in [04db141](https://github.com/CleanroomMC/HadEnoughItems/commit/04db14110427894979cece943a2c914730a36c20)]*
-- Close #259 Support recipe tranfer to player 2x2 inventory *[commit by [@mezz](https://github.com/mezz) in [6eb539f](https://github.com/CleanroomMC/HadEnoughItems/commit/6eb539f9f00ea94df820491ca52ea5e157e275ab)]*
-    *[Fixes issue #259 by @MomentariyModder]*
+- Close #259 Support recipe tranfer to player 2x2 inventory *[commit by [@mezz](https://github.com/mezz) in [6eb539f](https://github.com/CleanroomMC/HadEnoughItems/commit/6eb539f9f00ea94df820491ca52ea5e157e275ab), issue by [@MomentariyModder](https://github.com/MomentariyModder)]*
 - Move JEI loading to FMLLoadCompleteEvent *[commit by [@mezz](https://github.com/mezz) in [e238a19](https://github.com/CleanroomMC/HadEnoughItems/commit/e238a1935aca99f1f217dc945d6727d188533d09)]*
 - Update README with link to Developer WIki *[commit by [@mezz](https://github.com/mezz) in [a41e7be](https://github.com/CleanroomMC/HadEnoughItems/commit/a41e7bea50ce10a2547f5706eaae7829c5b560b6)]*
 - Simplify README *[commit by [@mezz](https://github.com/mezz) in [1e01262](https://github.com/CleanroomMC/HadEnoughItems/commit/1e012620b5675366cb8ca75383f118261d2fee21)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@JCMais](https://github.com/JCMais) made their first contribution!**
 
@@ -2490,7 +2471,7 @@
 
 ## v3.13.0 - 2016-10-23
 
-## Other
+### Other
 
 - Version 3.13.0 *[commit by [@mezz](https://github.com/mezz) in [f94b7d4](https://github.com/CleanroomMC/HadEnoughItems/commit/f94b7d41c9984060d18ebf9b51b52c0ac58898da)]*
 - Load plugins during postInit *[commit by [@mezz](https://github.com/mezz) in [85b4c51](https://github.com/CleanroomMC/HadEnoughItems/commit/85b4c51ba6b5837642b40ff1bf804cf547404f94)]*
@@ -2506,7 +2487,7 @@
 
 ## v3.12.8 - 2016-10-15
 
-## Other
+### Other
 
 - Version 3.12.8 *[commit by [@mezz](https://github.com/mezz) in [1a0cefe](https://github.com/CleanroomMC/HadEnoughItems/commit/1a0cefe3e58eb608612f4de4241389fe223c5eb4)]*
 - Create he_IL.lang *[commit by [@Mipsters](https://github.com/Mipsters) in [024d2bb](https://github.com/CleanroomMC/HadEnoughItems/commit/024d2bb114b4838eb85828fccf51edcdc1a28b7a)]*
@@ -2518,7 +2499,7 @@
     *[Fixes issue #319]*
 - Added greek translation (el_GR.lang) *[commit by ELChris414 in [46a1f35](https://github.com/CleanroomMC/HadEnoughItems/commit/46a1f35130e2b95951fcb1cbb182b8bd743358de)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Mipsters](https://github.com/Mipsters) made their first contribution!**
 - **[@XiNiHa](https://github.com/XiNiHa) made their first contribution!**
@@ -2527,7 +2508,7 @@
 
 ## v3.12.7 - 2016-10-10
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [56d17c0](https://github.com/CleanroomMC/HadEnoughItems/commit/56d17c0aa62a353d58469027805e07706ad4c42b)]*
 - Catch and log tooltips that would crash *[commit by [@mezz](https://github.com/mezz) in [5dacc83](https://github.com/CleanroomMC/HadEnoughItems/commit/5dacc83b3d377c56b151b8d4cd4c2816b4fb8bbe)]*
@@ -2545,7 +2526,7 @@
 - Add back missing search config keys for cs_CZ localization *[commit by [@mezz](https://github.com/mezz) in [ae5beb4](https://github.com/CleanroomMC/HadEnoughItems/commit/ae5beb4e9e24aa2c90f47b326a7f4472eca03f0b)]*
 - Fix a missing nullable annotation *[commit by [@mezz](https://github.com/mezz) in [717734c](https://github.com/CleanroomMC/HadEnoughItems/commit/717734c3643b5bada2586ac4730c66d846107266)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@maciekmm](https://github.com/maciekmm) made their first contribution!**
 - **[@EZtouch](https://github.com/EZtouch) made their first contribution!**
@@ -2556,7 +2537,7 @@
 
 ## v3.12.6 - 2016-10-08
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [47afa1a](https://github.com/CleanroomMC/HadEnoughItems/commit/47afa1a9f57e85060c363db447eca023ed378717)]*
 - Reformat code and javadocs *[commit by [@mezz](https://github.com/mezz) in [0b3ecde](https://github.com/CleanroomMC/HadEnoughItems/commit/0b3ecde10db7b37a77ab2c4b3ea8af72c3e9de58)]*
@@ -2576,7 +2557,7 @@
 
 ## v3.12.5 - 2016-10-04
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [9eee457](https://github.com/CleanroomMC/HadEnoughItems/commit/9eee4571d8b5ca463f732dfd40b191401f60c478)]*
 - Fix #493 Prevent race condition where JEI gets loaded twice *[commit by [@mezz](https://github.com/mezz) in [cac8d77](https://github.com/CleanroomMC/HadEnoughItems/commit/cac8d77c824a4106603e6f94dd1a305c615f5bd0)]*
@@ -2588,7 +2569,7 @@
 
 ## v3.12.4 - 2016-10-03
 
-## Other
+### Other
 
 - Add "universal" recipe transfer helper for mods with auto-crafting *[commit by [@mezz](https://github.com/mezz) in [34abb1a](https://github.com/CleanroomMC/HadEnoughItems/commit/34abb1a05ac72b233066d4831ba6a0f19ef11c62)]*
 - Clean up missing nullable and deprecated annotations *[commit by [@mezz](https://github.com/mezz) in [97a7e25](https://github.com/CleanroomMC/HadEnoughItems/commit/97a7e257a4ecfe6c2ecf51d91bae74020b247624)]*
@@ -2598,7 +2579,7 @@
 
 ## v3.12.3 - 2016-10-02
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [ea4c088](https://github.com/CleanroomMC/HadEnoughItems/commit/ea4c088c51eae9450e102f2edd289f6a3d4b5ff9)]*
 - Fix the item subtypeRegistry *[commit by [@mezz](https://github.com/mezz) in [fa8b37e](https://github.com/CleanroomMC/HadEnoughItems/commit/fa8b37e82b0a68c08d20e35ccdbc7267a1494a2d)]*
@@ -2612,7 +2593,7 @@
 
 ## v3.12.2 - 2016-09-30
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [447fbf7](https://github.com/CleanroomMC/HadEnoughItems/commit/447fbf72861fe26db690eadfef3be936574574d5)]*
 - Stop intercepting clicks at the top of tall GUIs *[commit by [@mezz](https://github.com/mezz) in [1f753ff](https://github.com/CleanroomMC/HadEnoughItems/commit/1f753fff7d79fed6eeb64eb228a4a59c742e5a45)]*
@@ -2624,7 +2605,7 @@
 
 ## v3.12.1 - 2016-09-30
 
-## Other
+### Other
 
 - Fix #472 item blacklist loading. Small refactor to reduce global state. *[commit by [@mezz](https://github.com/mezz) in [d9de4a9](https://github.com/CleanroomMC/HadEnoughItems/commit/d9de4a993c881fc3257fd7ecd431a720546b2272)]*
     *[Fixes issue #472]*
@@ -2642,10 +2623,9 @@
 
 ## v3.12.0 - 2016-09-28
 
-## Other
+### Other
 
-- Close #203 Add IRecipeRegistryPlugin for full control of recipe lookups *[commit by [@mezz](https://github.com/mezz) in [4d06d87](https://github.com/CleanroomMC/HadEnoughItems/commit/4d06d87fd392a52d29419ff29e6cb3fd69a9f751)]*
-    *[Fixes issue #203 by @Rsslone]*
+- Close #203 Add IRecipeRegistryPlugin for full control of recipe lookups *[commit by [@mezz](https://github.com/mezz) in [4d06d87](https://github.com/CleanroomMC/HadEnoughItems/commit/4d06d87fd392a52d29419ff29e6cb3fd69a9f751), issue by [@Rsslone](https://github.com/Rsslone)]*
 - Delete translation keys for config options that were removed *[commit by [@mezz](https://github.com/mezz) in [fe43a59](https://github.com/CleanroomMC/HadEnoughItems/commit/fe43a59808959ce5a48adeb85aed9a1ac10f5346)]*
 - Fix item descriptions not showing all the item variations *[commit by [@mezz](https://github.com/mezz) in [863d2d6](https://github.com/CleanroomMC/HadEnoughItems/commit/863d2d62fc57d1a71a10e73cb4b64ba3b10d23dd)]*
 - Fix #463 Unable to transfer recipes that have a null ingredient *[commit by [@mezz](https://github.com/mezz) in [79579d1](https://github.com/CleanroomMC/HadEnoughItems/commit/79579d13bcdcdc5fe355f57987fafa031a2e62d0)]*
@@ -2659,7 +2639,7 @@
 
 ## v3.11.2 - 2016-09-27
 
-## Other
+### Other
 
 - Add type-safe methods to ICraftingGridHelper *[commit by [@mezz](https://github.com/mezz) in [fc87a51](https://github.com/CleanroomMC/HadEnoughItems/commit/fc87a51a04806e5c5aa38fb548f1ce92502cf75f)]*
 - Add a singular "setInput" method to IIngredients *[commit by [@mezz](https://github.com/mezz) in [469fd82](https://github.com/CleanroomMC/HadEnoughItems/commit/469fd8216b774f6fa60b4d58b511e5e94418cdae)]*
@@ -2668,8 +2648,7 @@
 - Fix some items disappearing when highlighted in the item list *[commit by [@mezz](https://github.com/mezz) in [42dde94](https://github.com/CleanroomMC/HadEnoughItems/commit/42dde94c25cc63ec18943247118a4df4c878fd6d)]*
 - Fix #445 Make cheat mode respect canceled give CommandEvents *[commit by [@mezz](https://github.com/mezz) in [edbbfc2](https://github.com/CleanroomMC/HadEnoughItems/commit/edbbfc2fe6b40ac75ef51949af497a16795736f7)]*
     *[Fixes issue #445]*
-- Fix #194 Allow null in item rotations *[commit by [@mezz](https://github.com/mezz) in [5768121](https://github.com/CleanroomMC/HadEnoughItems/commit/57681213c8486015bc59bf78a68b76f79a056b97)]*
-    *[Fixes issue #194 by @Goldenlion5648]*
+- Fix #194 Allow null in item rotations *[commit by [@mezz](https://github.com/mezz) in [5768121](https://github.com/CleanroomMC/HadEnoughItems/commit/57681213c8486015bc59bf78a68b76f79a056b97), issue by [@Goldenlion5648](https://github.com/Goldenlion5648)]*
 - Fix #454 Crash when viewing all recipes *[commit by [@mezz](https://github.com/mezz) in [c1d0e54](https://github.com/CleanroomMC/HadEnoughItems/commit/c1d0e5453509d114b8bde39d3d6e63c72d587632)]*
     *[Fixes issue #454]*
 
@@ -2677,7 +2656,7 @@
 
 ## v3.11.1 - 2016-09-26
 
-## Other
+### Other
 
 - Prevent returning null from IIngredients *[commit by [@mezz](https://github.com/mezz) in [3fe305f](https://github.com/CleanroomMC/HadEnoughItems/commit/3fe305fe122f32ff499349f3b903c29fd4e1f94a)]*
 
@@ -2685,7 +2664,7 @@
 
 ## v3.11.0 - 2016-09-25
 
-## Other
+### Other
 
 - Close #282 Allow non-item/fluid ingredients. BIG BIG BIG refactor *[commit by [@mezz](https://github.com/mezz) in [35ad02e](https://github.com/CleanroomMC/HadEnoughItems/commit/35ad02efa0a7407fe05c8c1ad3b433ad0acaa4b0)]*
     *[Fixes issue #282]*
@@ -2705,7 +2684,7 @@
 - Move background texture strings to Constants *[commit by [@mezz](https://github.com/mezz) in [a860ced](https://github.com/CleanroomMC/HadEnoughItems/commit/a860ced1638c199e54786396489fe4635166cb01)]*
 - Update ru_RU.lang *[commit by [@mezz](https://github.com/mezz) in [98c3f17](https://github.com/CleanroomMC/HadEnoughItems/commit/98c3f17a2c635fc6aff8d3b108c84b9a256a97b8)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@HeartyYF](https://github.com/HeartyYF) made their first contribution!**
 - **[@gr8pefish](https://github.com/gr8pefish) made their first contribution!**
@@ -2716,7 +2695,7 @@
 
 ## v3.10.0 - 2016-09-20
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [1df4410](https://github.com/CleanroomMC/HadEnoughItems/commit/1df44108f4e0472109681069ba0e3277d7ed3e34)]*
 - Add package annotations for default Nonnull, fix up inspection warnings *[commit by [@mezz](https://github.com/mezz) in [9bb4147](https://github.com/CleanroomMC/HadEnoughItems/commit/9bb41476be968ea211592094e58e17f447058c2f)]*
@@ -2726,7 +2705,7 @@
 
 ## v3.9.7 - 2016-09-19
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [5bdc9c9](https://github.com/CleanroomMC/HadEnoughItems/commit/5bdc9c97c1ac3470ed38446e064d1c957ffdbb1c)]*
 - #433 Stop the ItemList's base list from unloading under memory pressure *[commit by [@mezz](https://github.com/mezz) in [f5f267e](https://github.com/CleanroomMC/HadEnoughItems/commit/f5f267e0b7e30e77df3cc7028cf90c12d04c7dae)]*
@@ -2736,7 +2715,7 @@
 
 ## v3.9.6 - 2016-09-19
 
-## Other
+### Other
 
 - Add an API method to get the filtered item list from IItemListOverlay *[commit by [@mezz](https://github.com/mezz) in [a70eac9](https://github.com/CleanroomMC/HadEnoughItems/commit/a70eac9c91a6c7ab33c13abcba0b7c934e65756b)]*
 - Simplify github ISSUE_TEMPLATE *[commit by [@mezz](https://github.com/mezz) in [329ea4b](https://github.com/CleanroomMC/HadEnoughItems/commit/329ea4b8a929c2f107fc3a68ee5a4f916651ead2)]*
@@ -2748,7 +2727,7 @@
 
 ## v3.9.5 - 2016-09-16
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [fb588d9](https://github.com/CleanroomMC/HadEnoughItems/commit/fb588d94d52d94a0aa5755e6312e231f72bf35e9)]*
 - Fix #428 Recipe transfer not working *[commit by [@mezz](https://github.com/mezz) in [b19042a](https://github.com/CleanroomMC/HadEnoughItems/commit/b19042a5a645bb321a5074279dbc4cdd833f97ab)]*
@@ -2758,7 +2737,7 @@
 
 ## v3.9.4 - 2016-09-16
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [0a5829b](https://github.com/CleanroomMC/HadEnoughItems/commit/0a5829bc12d002f034a8d095e2e8711de807ae1f)]*
 - Split the BasicRecipeTransferHandler into client and server-side parts *[commit by [@mezz](https://github.com/mezz) in [701a720](https://github.com/CleanroomMC/HadEnoughItems/commit/701a720ac83dbfcacb72ab0ad7faa4acdf6cb103)]*
@@ -2775,7 +2754,7 @@
 
 ## v3.9.3 - 2016-09-11
 
-## Other
+### Other
 
 - Bump Version *[commit by [@mezz](https://github.com/mezz) in [0b48a04](https://github.com/CleanroomMC/HadEnoughItems/commit/0b48a047e6f9704d4a00a0500b9f3839ec51f015)]*
 - Display multiple Recipe Category Crafting Items at the top *[commit by [@mezz](https://github.com/mezz) in [6746010](https://github.com/CleanroomMC/HadEnoughItems/commit/674601075a6068cf3017689bf0ec61a4792d41a0)]*
@@ -2785,11 +2764,10 @@
 
 ## v3.9.2 - 2016-09-11
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [72003ff](https://github.com/CleanroomMC/HadEnoughItems/commit/72003ff1849236d0f7db829d45e6df4dac951f99)]*
-- Close #111 Add config option to center the search bar *[commit by [@mezz](https://github.com/mezz) in [e6f14f2](https://github.com/CleanroomMC/HadEnoughItems/commit/e6f14f2f42c95b393bacb1ef4e951af11adfcf32)]*
-    *[Fixes issue #111 by @IntegerLimit]*
+- Close #111 Add config option to center the search bar *[commit by [@mezz](https://github.com/mezz) in [e6f14f2](https://github.com/CleanroomMC/HadEnoughItems/commit/e6f14f2f42c95b393bacb1ef4e951af11adfcf32), issue by [@IntegerLimit](https://github.com/IntegerLimit)]*
 - Change "Config" tooltip to "JEI Config" *[commit by [@mezz](https://github.com/mezz) in [6e4e8ed](https://github.com/CleanroomMC/HadEnoughItems/commit/6e4e8ed6453d73751b7f0ace4f74f5d54c1bac11)]*
 - Log plugin load times in milliseconds instead of seconds *[commit by [@mezz](https://github.com/mezz) in [9f10e29](https://github.com/CleanroomMC/HadEnoughItems/commit/9f10e2939dfe58faeea3fc204bb2367aac7d88c4)]*
 - Remove a couple never-used config options *[commit by [@mezz](https://github.com/mezz) in [c2bac8c](https://github.com/CleanroomMC/HadEnoughItems/commit/c2bac8ca45783e13fd52745ad27edae2ffb61c6b)]*
@@ -2798,7 +2776,7 @@
 
 ## v3.9.1 - 2016-09-11
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [eec72f0](https://github.com/CleanroomMC/HadEnoughItems/commit/eec72f09429212959eb3785813ba08424ef1e547)]*
 - Add hotkey to toggle item cheating mode *[commit by [@mezz](https://github.com/mezz) in [ea8d951](https://github.com/CleanroomMC/HadEnoughItems/commit/ea8d9516024454b5763ad9c874edf5612802df04)]*
@@ -2810,7 +2788,7 @@
 - Create a proper SubtypeInterpreter for potion items *[commit by [@mezz](https://github.com/mezz) in [69c19f6](https://github.com/CleanroomMC/HadEnoughItems/commit/69c19f69ca0cd3d6a28ea803e71e3ce44fc8b083)]*
 - Create es_ES.lang *[commit by [@xlicer](https://github.com/xlicer) in [6139821](https://github.com/CleanroomMC/HadEnoughItems/commit/6139821e664b0ba44c4e1d6b6cf1cf0513501575)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Nedelosk](https://github.com/Nedelosk) made their first contribution!**
 - **[@droidicus](https://github.com/droidicus) made their first contribution!**
@@ -2821,7 +2799,7 @@
 
 ## v3.9.0 - 2016-08-15
 
-## Other
+### Other
 
 - Close #393 Support Java 6 *[commit by [@mezz](https://github.com/mezz) in [b917fad](https://github.com/CleanroomMC/HadEnoughItems/commit/b917fad46e2af4aeb2793d7ed99f1ee0c519a34c)]*
     *[Fixes issue #393]*
@@ -2831,7 +2809,7 @@
 
 ## v3.8.1 - 2016-08-13
 
-## Other
+### Other
 
 - Fix drawing order of the recipe transfer tooltip again *[commit by [@mezz](https://github.com/mezz) in [2add61f](https://github.com/CleanroomMC/HadEnoughItems/commit/2add61fc9c60ab4eeae7e0c323f35d9d9e49b16e)]*
 - Close #388 Provide ItemStack context in drawHoveringText calls *[commit by [@mezz](https://github.com/mezz) in [311c538](https://github.com/CleanroomMC/HadEnoughItems/commit/311c5386075c4c35b76021cbb3656b06c2ab47b1)]*
@@ -2842,7 +2820,7 @@
 
 ## v3.8.0 - 2016-08-11
 
-## Other
+### Other
 
 - Add generics for RecipeTransfer API *[commit by [@mezz](https://github.com/mezz) in [c77b514](https://github.com/CleanroomMC/HadEnoughItems/commit/c77b5144ec7798e5b32d7db4c648680e84000f46)]*
 - Fix #284 Improve recipe transfer error messages *[commit by [@mezz](https://github.com/mezz) in [7503b98](https://github.com/CleanroomMC/HadEnoughItems/commit/7503b981cfcd7ab3d06bfe32d1b8e7848b746cff)]*
@@ -2853,14 +2831,14 @@
 
 ## v3.7.12 - 2016-08-11
 
-## Other
+### Other
 
 - Update Forge *[commit by [@mezz](https://github.com/mezz) in [a504336](https://github.com/CleanroomMC/HadEnoughItems/commit/a504336b651f728ab97d8c46c2f2550f1af5fa38)]*
 - Fix documentation typo *[commit by [@mezz](https://github.com/mezz) in [ced7bee](https://github.com/CleanroomMC/HadEnoughItems/commit/ced7bee7835d28910c217506e7e0a93694c9faae)]*
 - Minor cleanup of previous commit *[commit by [@mezz](https://github.com/mezz) in [8aa5183](https://github.com/CleanroomMC/HadEnoughItems/commit/8aa5183808b74dfa3f965b93eb27e02d6009bb86)]*
 - Fix arbitrary item creation and server freeze vulnerability *[commit by [@pau101](https://github.com/pau101) in [32a0163](https://github.com/CleanroomMC/HadEnoughItems/commit/32a016370cfe5d53966be7b8133ef4c4fe469afe)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@pau101](https://github.com/pau101) made their first contribution!**
 
@@ -2868,7 +2846,7 @@
 
 ## v3.7.11 - 2016-08-07
 
-## Other
+### Other
 
 - Fix #375 Fix lookup of fluids in recipes when clicking them *[commit by [@mezz](https://github.com/mezz) in [5689608](https://github.com/CleanroomMC/HadEnoughItems/commit/568960886949d3e1ed65bcfd68699f0717a44980)]*
     *[Fixes issue #375]*
@@ -2878,7 +2856,7 @@
 
 ## v3.7.10 - 2016-08-05
 
-## Other
+### Other
 
 - Fix #374 Crash from broken error message on startup *[commit by [@mezz](https://github.com/mezz) in [a99b49c](https://github.com/CleanroomMC/HadEnoughItems/commit/a99b49c4576705cf7fa73225a0b5bb533abe5f61)]*
     *[Fixes issue #374]*
@@ -2887,7 +2865,7 @@
 
 ## v3.7.9 - 2016-08-02
 
-## Other
+### Other
 
 - Automatically differentiate fluid container items *[commit by [@mezz](https://github.com/mezz) in [9835032](https://github.com/CleanroomMC/HadEnoughItems/commit/983503201e1fa0e5c793f297aa4cb06b8e4897c1)]*
 - Fix #327 ISubtypeRegistry cannot be used for damageable items *[commit by [@mezz](https://github.com/mezz) in [f8e5dec](https://github.com/CleanroomMC/HadEnoughItems/commit/f8e5dec448d3cce3c7d002114914975b149f715f)]*
@@ -2898,7 +2876,7 @@
 
 ## v3.7.8 - 2016-07-18
 
-## Other
+### Other
 
 - Fix #362 NoClassDefFoundError realmsclient/gui/ChatFormatting *[commit by [@mezz](https://github.com/mezz) in [797301f](https://github.com/CleanroomMC/HadEnoughItems/commit/797301f52fc04d328165ed92bf1293ed6cac31e6)]*
     *[Fixes issue #362]*
@@ -2907,7 +2885,7 @@
 
 ## v3.7.7 - 2016-07-17
 
-## Other
+### Other
 
 - Add ItemList stack highlighting from API *[commit by [@Vexatos](https://github.com/Vexatos) in [7852d4b](https://github.com/CleanroomMC/HadEnoughItems/commit/7852d4bc747912b01cb1dfa7764489f899d14f6c)]*
 - Update ru_RU.lang *[commit by Alexey Krainev in [2d50e6a](https://github.com/CleanroomMC/HadEnoughItems/commit/2d50e6a08ba8ccab756b0e8bb0f2d1e4bcaaad63)]*
@@ -2916,7 +2894,7 @@
 
 ## v3.7.6 - 2016-07-14
 
-## Other
+### Other
 
 - Fix #358 Protect against crash from broken smelting recipes *[commit by [@mezz](https://github.com/mezz) in [91c2e0f](https://github.com/CleanroomMC/HadEnoughItems/commit/91c2e0f6917f2be4df69750249985bc574deca3e)]*
     *[Fixes issue #358]*
@@ -2928,13 +2906,13 @@
 
 ## v3.7.5 - 2016-07-07
 
-## Other
+### Other
 
 - Fix #347 API Filtering does not properly set the itemlist to page 1 *[commit by [@mezz](https://github.com/mezz) in [87a98f7](https://github.com/CleanroomMC/HadEnoughItems/commit/87a98f7510f5647c66799a72f8f75e35cea18dc5)]*
     *[Fixes issue #347]*
 - Fix subtypes for items with empty NBT tags *[commit by [@P3pp3rF1y](https://github.com/P3pp3rF1y) in [ded810d](https://github.com/CleanroomMC/HadEnoughItems/commit/ded810d8a424ed1e959c2999a8a0161372046f40)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@P3pp3rF1y](https://github.com/P3pp3rF1y) made their first contribution!**
 
@@ -2942,10 +2920,9 @@
 
 ## v3.7.4 - 2016-07-06
 
-## Other
+### Other
 
-- Fix #199 Correctly restore Keyboard.areRepeatEventsEnabled *[commit by [@mezz](https://github.com/mezz) in [cd1b6c8](https://github.com/CleanroomMC/HadEnoughItems/commit/cd1b6c8feb9a3f580324a5b498267431faaae70c)]*
-    *[Fixes issue #199 by @WaitingIdly]*
+- Fix #199 Correctly restore Keyboard.areRepeatEventsEnabled *[commit by [@mezz](https://github.com/mezz) in [cd1b6c8](https://github.com/CleanroomMC/HadEnoughItems/commit/cd1b6c8feb9a3f580324a5b498267431faaae70c), issue by [@WaitingIdly](https://github.com/WaitingIdly)]*
 - Fix #344 Add config to hide player skulls (on by default) to prevent lag *[commit by [@mezz](https://github.com/mezz) in [f542e86](https://github.com/CleanroomMC/HadEnoughItems/commit/f542e8639ce2ae7b69595393c0552b8223765990)]*
     *[Fixes issue #344]*
 - Fix #340 Allow creative-mode players to cheat in items *[commit by [@mezz](https://github.com/mezz) in [62c77cd](https://github.com/CleanroomMC/HadEnoughItems/commit/62c77cd82f0bb445d4bf47d41827835e70a11c46)]*
@@ -2958,7 +2935,7 @@
 
 ## v3.7.3 - 2016-06-30
 
-## Other
+### Other
 
 - Fix crash when using filter text and the ItemListOverlay is not open *[commit by [@mezz](https://github.com/mezz) in [5d08b63](https://github.com/CleanroomMC/HadEnoughItems/commit/5d08b63e91139fbaeeb4e1a26969297e9e6871cf)]*
 
@@ -2966,7 +2943,7 @@
 
 ## v3.7.2 - 2016-06-29
 
-## Other
+### Other
 
 - Update for Minecraft 1.10.2 *[commit by [@mezz](https://github.com/mezz) in [c88aa6c](https://github.com/CleanroomMC/HadEnoughItems/commit/c88aa6c5c078586fa23abaa83309d293cd72ea61)]*
 - Minor cleanup *[commit by [@mezz](https://github.com/mezz) in [7f4e95d](https://github.com/CleanroomMC/HadEnoughItems/commit/7f4e95d5b7620a0d304aa73243cd9b3f9737e247)]*
@@ -2976,7 +2953,7 @@
 
 ## v3.7.1 - 2016-06-27
 
-## Other
+### Other
 
 - Fix #328 Render fluids in tanks using alpha *[commit by [@mezz](https://github.com/mezz) in [c670ad1](https://github.com/CleanroomMC/HadEnoughItems/commit/c670ad1fe3f05916a65ab18523aee5034baa87c5)]*
     *[Fixes issue #328]*
@@ -2987,18 +2964,17 @@
 
 ## v3.7.0 - 2016-06-23
 
-## Other
+### Other
 
 - Update for Minecraft 1.10 *[commit by [@mezz](https://github.com/mezz) in [662ebe3](https://github.com/CleanroomMC/HadEnoughItems/commit/662ebe378b442d223673f5b2be836119a20c5eb5)]*
 - Fix API references to internal classes, add API jar *[commit by [@mezz](https://github.com/mezz) in [b63f5d9](https://github.com/CleanroomMC/HadEnoughItems/commit/b63f5d9c46ae1dcd2ba4497a1e4d6b1904541791)]*
-- Close #196 Add access to Focus in IRecipeLayout *[commit by [@mezz](https://github.com/mezz) in [82fe1dd](https://github.com/CleanroomMC/HadEnoughItems/commit/82fe1dda063c5d799bf65687943a2ef7e161307c)]*
-    *[Fixes issue #196 by @Rsslone]*
+- Close #196 Add access to Focus in IRecipeLayout *[commit by [@mezz](https://github.com/mezz) in [82fe1dd](https://github.com/CleanroomMC/HadEnoughItems/commit/82fe1dda063c5d799bf65687943a2ef7e161307c), issue by [@Rsslone](https://github.com/Rsslone)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.6.7...v3.7.0
 
 ## v3.6.7 - 2016-06-18
 
-## Other
+### Other
 
 - Fix #300 Add support for Chinese character input *[commit by [@mezz](https://github.com/mezz) in [7b7b0af](https://github.com/CleanroomMC/HadEnoughItems/commit/7b7b0afcbacd64a6a29d263ba72b5cb363a177de)]*
     *[Fixes issue #300]*
@@ -3007,7 +2983,7 @@
 
 ## v3.6.6 - 2016-06-18
 
-## Other
+### Other
 
 - Fix hotkeys not working after resizing screen with a recipe open *[commit by [@mezz](https://github.com/mezz) in [a4ff37b](https://github.com/CleanroomMC/HadEnoughItems/commit/a4ff37bf0285dc5e2da48ee6c6e2aecf81a101c7)]*
 - Fix "back" logic bug when moving between recipes of different sizes *[commit by [@mezz](https://github.com/mezz) in [118203a](https://github.com/CleanroomMC/HadEnoughItems/commit/118203acdd2fb002b5925b26d739630a8f402dbf)]*
@@ -3017,7 +2993,7 @@
 
 ## v3.6.5 - 2016-06-17
 
-## Other
+### Other
 
 - Fix cheating in items with capabilities *[commit by [@mezz](https://github.com/mezz) in [d1d8df2](https://github.com/CleanroomMC/HadEnoughItems/commit/d1d8df2661adcdc696a66af6496ef9f414e9c0fd)]*
 
@@ -3025,7 +3001,7 @@
 
 ## v3.6.4 - 2016-06-17
 
-## Other
+### Other
 
 - Fix differentiating items that use capabilities *[commit by [@mezz](https://github.com/mezz) in [0a1994c](https://github.com/CleanroomMC/HadEnoughItems/commit/0a1994cec70cbf511f3cf7238a5fb3be236198cc)]*
 - Update ISSUE_TEMPLATE.md *[commit by [@mezz](https://github.com/mezz) in [020dd1f](https://github.com/CleanroomMC/HadEnoughItems/commit/020dd1f8dc99ee74e5d6a81cc47a07b5ed93dbfa)]*
@@ -3034,7 +3010,7 @@
 
 ## v3.6.3 - 2016-06-10
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [12e56ff](https://github.com/CleanroomMC/HadEnoughItems/commit/12e56ffed60f3d1839cfbcfb10d7375e8903a4a7)]*
 - Update README example links *[commit by [@mezz](https://github.com/mezz) in [b3fce05](https://github.com/CleanroomMC/HadEnoughItems/commit/b3fce056000ce917ea17f1dcd25b2efa37c27eb8)]*
@@ -3045,7 +3021,7 @@
 
 ## v3.6.2 - 2016-06-09
 
-## Other
+### Other
 
 - Fix #298 BasicRecipeTransferHandler ignores slot stack size limit *[commit by [@mezz](https://github.com/mezz) in [61c64b3](https://github.com/CleanroomMC/HadEnoughItems/commit/61c64b305ae88946b895e11a0562fd30c42d4770)]*
     *[Fixes issue #298]*
@@ -3056,7 +3032,7 @@
 
 ## v3.6.1 - 2016-06-08
 
-## Other
+### Other
 
 - Make IRecipeCategory generic to remove the need to cast recipeWrappers *[commit by [@mezz](https://github.com/mezz) in [86a1315](https://github.com/CleanroomMC/HadEnoughItems/commit/86a1315df36d21b8b7ab8593e8a03328ca7a651d)]*
 - Remove 1.9 tag from Curse uploads *[commit by [@mezz](https://github.com/mezz) in [85ed6f1](https://github.com/CleanroomMC/HadEnoughItems/commit/85ed6f10301199ae1127f17856f6766709b94e55)]*
@@ -3066,15 +3042,14 @@
 
 ## v3.6.0 - 2016-06-08
 
-## Other
+### Other
 
 - Make sure helpers are cleared when reloaded *[commit by [@mezz](https://github.com/mezz) in [c7b045a](https://github.com/CleanroomMC/HadEnoughItems/commit/c7b045a30288ff372fbd17c9bead3227e067b14f)]*
 - Add INbtRegistry to use instead of INbtIgnoreList *[commit by [@mezz](https://github.com/mezz) in [d2f6610](https://github.com/CleanroomMC/HadEnoughItems/commit/d2f66104544c6902f0bfbc1f0c6c5d40d9a6e457)]*
 - Stop potions from being looked up as water containers *[commit by [@mezz](https://github.com/mezz) in [b4b341d](https://github.com/CleanroomMC/HadEnoughItems/commit/b4b341d2c996d0e4554b2d11a0e31ef45922975f)]*
 - Show item NBT in error messages *[commit by [@mezz](https://github.com/mezz) in [95a3997](https://github.com/CleanroomMC/HadEnoughItems/commit/95a3997252480f0718bcb2f22159319fc0ef9203)]*
 - Set item list to page 1 when searching *[commit by [@mezz](https://github.com/mezz) in [08b4868](https://github.com/CleanroomMC/HadEnoughItems/commit/08b486895d6f76695c0574ff1830f5e30cbf9c57)]*
-- Fix #191 Page number can go out of bounds when scrolling back *[commit by [@mezz](https://github.com/mezz) in [4767eb1](https://github.com/CleanroomMC/HadEnoughItems/commit/4767eb14069c06984e0b58129649c1d59e7018c2)]*
-    *[Fixes issue #191 by @Rsslone]*
+- Fix #191 Page number can go out of bounds when scrolling back *[commit by [@mezz](https://github.com/mezz) in [4767eb1](https://github.com/CleanroomMC/HadEnoughItems/commit/4767eb14069c06984e0b58129649c1d59e7018c2), issue by [@Rsslone](https://github.com/Rsslone)]*
 - Move debugItem to its own config setting separate from debugMode *[commit by [@mezz](https://github.com/mezz) in [90ddf61](https://github.com/CleanroomMC/HadEnoughItems/commit/90ddf61bdc50880c6d300d1e9e4942e4ef5cfd4a)]*
 - Fix #306 update required Forge version *[commit by [@mezz](https://github.com/mezz) in [39976e1](https://github.com/CleanroomMC/HadEnoughItems/commit/39976e1c9da8fca880cbdc29c77b3a65cac562e1)]*
     *[Fixes issue #306]*
@@ -3083,10 +3058,9 @@
 
 ## v3.5.0 - 2016-06-07
 
-## Other
+### Other
 
-- Close #209 Add support for recipe classes used for multiple categories *[commit by [@mezz](https://github.com/mezz) in [4cd04d1](https://github.com/CleanroomMC/HadEnoughItems/commit/4cd04d1cbc884d8cf4c225311e396499be630e4b)]*
-    *[Fixes issue #209 by @MauritzFunke]*
+- Close #209 Add support for recipe classes used for multiple categories *[commit by [@mezz](https://github.com/mezz) in [4cd04d1](https://github.com/CleanroomMC/HadEnoughItems/commit/4cd04d1cbc884d8cf4c225311e396499be630e4b), issue by [@MauritzFunke](https://github.com/MauritzFunke)]*
 - Use FluidUtil to detect fluid in an ItemStack *[commit by [@mezz](https://github.com/mezz) in [47a29a4](https://github.com/CleanroomMC/HadEnoughItems/commit/47a29a4321edbbbd12a47c1efcea289028ca227b)]*
 - Improve error messages and plugin logging *[commit by [@mezz](https://github.com/mezz) in [4996933](https://github.com/CleanroomMC/HadEnoughItems/commit/49969334031750c2a6b5069fd50839ddcb77d02b)]*
 - Update Forge *[commit by [@mezz](https://github.com/mezz) in [03aa795](https://github.com/CleanroomMC/HadEnoughItems/commit/03aa7954fc5b003ac1f37c0d6f0d58764cfc7af1)]*
@@ -3095,21 +3069,18 @@
 
 ## v3.4.4 - 2016-06-07
 
-## Other
+### Other
 
-- Close #270 Stop logging errors about empty lists in oreDict recipes *[commit by [@mezz](https://github.com/mezz) in [7f780de](https://github.com/CleanroomMC/HadEnoughItems/commit/7f780de00cbbe820bae585ecb1f69e6bddca3567)]*
-    *[Fixes issue #270 by @FlashyGuitar603]*
+- Close #270 Stop logging errors about empty lists in oreDict recipes *[commit by [@mezz](https://github.com/mezz) in [7f780de](https://github.com/CleanroomMC/HadEnoughItems/commit/7f780de00cbbe820bae585ecb1f69e6bddca3567), issue by [@FlashyGuitar603](https://github.com/FlashyGuitar603)]*
 - Log errors when someone adds a null CraftingRecipeItem in the API *[commit by [@mezz](https://github.com/mezz) in [6793749](https://github.com/CleanroomMC/HadEnoughItems/commit/67937490030bdb4e47646841d902374805dbe28a)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.4.3...v3.4.4
 
 ## v3.4.3 - 2016-06-02
 
-## Other
+### Other
 
-- Fix #177 Fix #277 Use custom give command when installed on the server *[commit by [@mezz](https://github.com/mezz) in [237d865](https://github.com/CleanroomMC/HadEnoughItems/commit/237d865245a67d2c50275c31f3db1fc8f3598842)]*
-    *[Fixes issue #177 by @Rsslone]*
-    *[Fixes issue #277]*
+- Fix #177 Fix #277 Use custom give command when installed on the server *[commit by [@mezz](https://github.com/mezz) in [237d865](https://github.com/CleanroomMC/HadEnoughItems/commit/237d865245a67d2c50275c31f3db1fc8f3598842), issue by [@Rsslone](https://github.com/Rsslone), [@TheFriedEgg618](https://github.com/TheFriedEgg618)]*
 - Tweak changelog formatting *[commit by [@mezz](https://github.com/mezz) in [93dbb81](https://github.com/CleanroomMC/HadEnoughItems/commit/93dbb81fc04acfe128d2d5b5d402bf984a196562)]*
 - Update Forge *[commit by [@mezz](https://github.com/mezz) in [fc8462c](https://github.com/CleanroomMC/HadEnoughItems/commit/fc8462c50fc33f4b21479338d04e0bb7645cbedf)]*
 - Fix a potential bug when using DebugItem *[commit by [@mezz](https://github.com/mezz) in [4fea04f](https://github.com/CleanroomMC/HadEnoughItems/commit/4fea04f4fb4b3053234d954c1b24329642ddfd4b)]*
@@ -3118,20 +3089,18 @@
 
 ## v3.4.2 - 2016-06-01
 
-## Other
+### Other
 
 - Show red "Cheat Mode" text on Config-Wrench tooltip when enabled *[commit by [@mezz](https://github.com/mezz) in [1eec8e4](https://github.com/CleanroomMC/HadEnoughItems/commit/1eec8e45043732dfaf5cb6b0ef8129820600c460)]*
-- Fix #274 only reload when necessary (not when toggling cheat mode) *[commit by [@mezz](https://github.com/mezz) in [577087b](https://github.com/CleanroomMC/HadEnoughItems/commit/577087bc93cce7b93142b47ad31e19d408d22810)]*
-    *[Fixes issue #274 by @ZZZank]*
+- Fix #274 only reload when necessary (not when toggling cheat mode) *[commit by [@mezz](https://github.com/mezz) in [577087b](https://github.com/CleanroomMC/HadEnoughItems/commit/577087bc93cce7b93142b47ad31e19d408d22810), issue by [@ZZZank](https://github.com/ZZZank)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.4.1...v3.4.2
 
 ## v3.4.1 - 2016-06-01
 
-## Other
+### Other
 
-- Fix #280 JEI disabling keyboard repeat ability in Command Block GUI *[commit by [@mezz](https://github.com/mezz) in [28da8ca](https://github.com/CleanroomMC/HadEnoughItems/commit/28da8ca2a475afeffa32cc66b007b77f1dfdb0fd)]*
-    *[Fixes issue #280]*
+- Fix #280 JEI disabling keyboard repeat ability in Command Block GUI *[commit by [@mezz](https://github.com/mezz) in [28da8ca](https://github.com/CleanroomMC/HadEnoughItems/commit/28da8ca2a475afeffa32cc66b007b77f1dfdb0fd), issue by [@TheFriedEgg618](https://github.com/TheFriedEgg618)]*
 - Close #299 allow registration of extra gui areas from multiple sources *[commit by [@mezz](https://github.com/mezz) in [1004bb6](https://github.com/CleanroomMC/HadEnoughItems/commit/1004bb64e9e466c3b96acb50ad9e7322b7ff7fc9)]*
     *[Fixes issue #299]*
 - Create changelog automatically from git commits *[commit by [@mezz](https://github.com/mezz) in [f2061f4](https://github.com/CleanroomMC/HadEnoughItems/commit/f2061f4eeaa8d41336053d6cf086cdae4937f11b)]*
@@ -3140,7 +3109,7 @@
 
 ## v3.4.0 - 2016-05-20
 
-## Other
+### Other
 
 - Update ForgeGradle *[commit by [@mezz](https://github.com/mezz) in [94312f8](https://github.com/CleanroomMC/HadEnoughItems/commit/94312f80a44ff1b0e7448725da45a5501f7fd9ca)]*
 - Update Forge version *[commit by [@mezz](https://github.com/mezz) in [a376f0c](https://github.com/CleanroomMC/HadEnoughItems/commit/a376f0c2b71bac35982d8a96741e5e9921a3e631)]*
@@ -3151,7 +3120,7 @@
 - Create nb_NO.lang *[commit by [@kimfy](https://github.com/kimfy) in [ac57d4b](https://github.com/CleanroomMC/HadEnoughItems/commit/ac57d4bccb2d9bc655700627eb0aba9d0f688f61)]*
 - French translation file for the mod *[commit by [@jorys-paulin](https://github.com/jorys-paulin) in [5c13416](https://github.com/CleanroomMC/HadEnoughItems/commit/5c134168cbd438b22c59ca58e340db3434e2baac)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@kimfy](https://github.com/kimfy) made their first contribution!**
 - **[@jorys-paulin](https://github.com/jorys-paulin) made their first contribution!**
@@ -3160,7 +3129,7 @@
 
 ## v3.3.3 - 2016-05-01
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [474cfe2](https://github.com/CleanroomMC/HadEnoughItems/commit/474cfe250aa0510646ffb296c846c01aadbb8557)]*
 - Allow recipes of height 60px (standard tank height) to fit two-per-page *[commit by [@mezz](https://github.com/mezz) in [eee16af](https://github.com/CleanroomMC/HadEnoughItems/commit/eee16af0ff2cfd233f9275e231cefc62b74ad06a)]*
@@ -3169,16 +3138,15 @@
 
 ## v3.3.2 - 2016-05-01
 
-## Other
+### Other
 
-- Fix #263 Show recipes that use a crafting category item first *[commit by [@mezz](https://github.com/mezz) in [713d9c5](https://github.com/CleanroomMC/HadEnoughItems/commit/713d9c58e7f56d1d22ec2601cce352457d2dc18f)]*
-    *[Fixes issue #263 by @MagmaSlime123]*
+- Fix #263 Show recipes that use a crafting category item first *[commit by [@mezz](https://github.com/mezz) in [713d9c5](https://github.com/CleanroomMC/HadEnoughItems/commit/713d9c58e7f56d1d22ec2601cce352457d2dc18f), issue by [@MagmaSlime123](https://github.com/MagmaSlime123)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.3.1...v3.3.2
 
 ## v3.3.1 - 2016-04-29
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [7996861](https://github.com/CleanroomMC/HadEnoughItems/commit/7996861b57bb77f2d4dbbfbffbd8bfda39ce8bef)]*
 - #204 Fix render when multiple items are registered for crafting category *[commit by [@mezz](https://github.com/mezz) in [1ecbad6](https://github.com/CleanroomMC/HadEnoughItems/commit/1ecbad6ee36ac5427503eaf62c553eea65c71734)]*
@@ -3188,15 +3156,14 @@
 
 ## v3.3.0 - 2016-04-29
 
-## Other
+### Other
 
 - Improve the look of the crafting item tab at the top of the recipes gui *[commit by [@mezz](https://github.com/mezz) in [b013843](https://github.com/CleanroomMC/HadEnoughItems/commit/b0138432af0fb01f1efb1ec9b2fc2888bfa0444d)]*
-- Close #204 Add recipe lookup for what an item can craft. *[commit by [@mezz](https://github.com/mezz) in [6ffdee5](https://github.com/CleanroomMC/HadEnoughItems/commit/6ffdee5ca6ef36211df122f66ef3245384d5f511)]*
-    *[Fixes issue #204 by @gberguy]*
+- Close #204 Add recipe lookup for what an item can craft. *[commit by [@mezz](https://github.com/mezz) in [6ffdee5](https://github.com/CleanroomMC/HadEnoughItems/commit/6ffdee5ca6ef36211df122f66ef3245384d5f511), issue by [@gberguy](https://github.com/gberguy)]*
 - Revert "Add API jar creation + maven uploading" *[commit by [@mezz](https://github.com/mezz) in [adec0fc](https://github.com/CleanroomMC/HadEnoughItems/commit/adec0fcafac02730ec21315a061a0efcec01afe1)]*
 - Add API jar creation + maven uploading *[commit by [@TehNut](https://github.com/TehNut) in [f5fd420](https://github.com/CleanroomMC/HadEnoughItems/commit/f5fd42094c4580fdf6bf9c1559f891a32283d958)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@TehNut](https://github.com/TehNut) made their first contribution!**
 
@@ -3204,7 +3171,7 @@
 
 ## v3.2.14 - 2016-04-21
 
-## Other
+### Other
 
 - Updated Gradle for local build *[commit by Patrick Gustaevel in [5469298](https://github.com/CleanroomMC/HadEnoughItems/commit/546929824d397baac39bc7bf400d0dc30c06dab7)]*
 - Update to latest forge and MCP Snapshot 20160421 *[commit by Patrick Gustaevel in [969a3c6](https://github.com/CleanroomMC/HadEnoughItems/commit/969a3c650c69977f619562c3243efcf115cf6e50)]*
@@ -3213,7 +3180,7 @@
 
 ## v3.2.13 - 2016-04-21
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [e384fe8](https://github.com/CleanroomMC/HadEnoughItems/commit/e384fe83547a8dc57b278c133a8fa5a420aa90a8)]*
 - Add better error checking and logging for invalid recipes *[commit by [@mezz](https://github.com/mezz) in [510927a](https://github.com/CleanroomMC/HadEnoughItems/commit/510927a3395b86251ff8ef24413c0f3eda3373f1)]*
@@ -3222,28 +3189,26 @@
 
 ## v3.2.12 - 2016-04-21
 
-## Other
+### Other
 
 - Fix Recipes Gui not always showing "Show All Recipes" tooltip properly *[commit by [@mezz](https://github.com/mezz) in [9c8eff6](https://github.com/CleanroomMC/HadEnoughItems/commit/9c8eff6195c005cba16ad84a9f73941c174efb02)]*
-- Close #255 API to open the Recipes Gui for items, fluids, and categories *[commit by [@mezz](https://github.com/mezz) in [1779fc2](https://github.com/CleanroomMC/HadEnoughItems/commit/1779fc2112964d92ae265e09769f4b47e72b7144)]*
-    *[Fixes issue #255 by @GitNell]*
+- Close #255 API to open the Recipes Gui for items, fluids, and categories *[commit by [@mezz](https://github.com/mezz) in [1779fc2](https://github.com/CleanroomMC/HadEnoughItems/commit/1779fc2112964d92ae265e09769f4b47e72b7144), issue by [@GitNell](https://github.com/GitNell)]*
 - Update ISSUE_TEMPLATE.md *[commit by [@mezz](https://github.com/mezz) in [02b0e30](https://github.com/CleanroomMC/HadEnoughItems/commit/02b0e30a9cb0156d19dadf8cda0f803cb2797f5b)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.2.11...v3.2.12
 
 ## v3.2.11 - 2016-04-17
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [28a0c73](https://github.com/CleanroomMC/HadEnoughItems/commit/28a0c73fe721c234526a93b24be63a81138b35ed)]*
-- Close #252 Add indicator icon for shapeless crafting recipes *[commit by [@mezz](https://github.com/mezz) in [0f73328](https://github.com/CleanroomMC/HadEnoughItems/commit/0f7332874073a8611db9dfd02567e6a67b7cef07)]*
-    *[Fixes issue #252 by @ZZZank]*
+- Close #252 Add indicator icon for shapeless crafting recipes *[commit by [@mezz](https://github.com/mezz) in [0f73328](https://github.com/CleanroomMC/HadEnoughItems/commit/0f7332874073a8611db9dfd02567e6a67b7cef07), issue by [@ZZZank](https://github.com/ZZZank)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.2.10...v3.2.11
 
 ## v3.2.10 - 2016-04-10
 
-## Other
+### Other
 
 - Stop gui from moving when effects are active and item list is open *[commit by [@mezz](https://github.com/mezz) in [8b8ca69](https://github.com/CleanroomMC/HadEnoughItems/commit/8b8ca69dd33af029159f4224c754ea3ce83b8160)]*
 - Use better stack info for logs *[commit by [@mezz](https://github.com/mezz) in [fbd6b0e](https://github.com/CleanroomMC/HadEnoughItems/commit/fbd6b0e898b1addfbcdad1c94ed93499521ecbd5)]*
@@ -3252,7 +3217,7 @@
 
 ## v3.2.9 - 2016-04-09
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [340be0a](https://github.com/CleanroomMC/HadEnoughItems/commit/340be0a7a9adc6b8f747186be2e8679c27a9f17b)]*
 - Add better error catching and logging *[commit by [@mezz](https://github.com/mezz) in [70897d9](https://github.com/CleanroomMC/HadEnoughItems/commit/70897d9e6e708b095e01d1cf6d4b3bd7b29ea3cf)]*
@@ -3261,37 +3226,34 @@
 
 ## v3.2.8 - 2016-04-06
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [64c490c](https://github.com/CleanroomMC/HadEnoughItems/commit/64c490cc631dd8959fba083b275cd022d6b6202b)]*
-- Fix #238 tooltips from getTooltipStrings are drawn below other assets *[commit by [@mezz](https://github.com/mezz) in [090aaf9](https://github.com/CleanroomMC/HadEnoughItems/commit/090aaf9e0016e0087c8a32857ea9c57ce9afaba4)]*
-    *[Fixes issue #238 by @FlashyGuitar603]*
+- Fix #238 tooltips from getTooltipStrings are drawn below other assets *[commit by [@mezz](https://github.com/mezz) in [090aaf9](https://github.com/CleanroomMC/HadEnoughItems/commit/090aaf9e0016e0087c8a32857ea9c57ce9afaba4), issue by [@FlashyGuitar603](https://github.com/FlashyGuitar603)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.2.7...v3.2.8
 
 ## v3.2.7 - 2016-04-06
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [ee9fb67](https://github.com/CleanroomMC/HadEnoughItems/commit/ee9fb6771050b8cb29d11c92432bc321e907fa45)]*
-- Fix #242 Unable to open JEI config from main menu *[commit by [@mezz](https://github.com/mezz) in [ec12595](https://github.com/CleanroomMC/HadEnoughItems/commit/ec12595512233a0a3beb36283fb321bd34307947)]*
-    *[Fixes issue #242 by @FlashyGuitar603]*
+- Fix #242 Unable to open JEI config from main menu *[commit by [@mezz](https://github.com/mezz) in [ec12595](https://github.com/CleanroomMC/HadEnoughItems/commit/ec12595512233a0a3beb36283fb321bd34307947), issue by [@FlashyGuitar603](https://github.com/FlashyGuitar603)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.2.6...v3.2.7
 
 ## v3.2.6 - 2016-04-06
 
-## Other
+### Other
 
-- Fix #240 Update to latest Forge *[commit by [@mezz](https://github.com/mezz) in [18aa309](https://github.com/CleanroomMC/HadEnoughItems/commit/18aa30904e575c0c25f36103c0607a4b16d237b2)]*
-    *[Fixes issue #240 by @MaGeBZz]*
+- Fix #240 Update to latest Forge *[commit by [@mezz](https://github.com/mezz) in [18aa309](https://github.com/CleanroomMC/HadEnoughItems/commit/18aa30904e575c0c25f36103c0607a4b16d237b2), issue by [@MaGeBZz](https://github.com/MaGeBZz)]*
 - Update required forge version *[commit by [@mezz](https://github.com/mezz) in [9e1bc07](https://github.com/CleanroomMC/HadEnoughItems/commit/9e1bc07e3fe4531625f3d32c30d6b41596047c26)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.2.5...v3.2.6
 
 ## v3.2.5 - 2016-04-03
 
-## Other
+### Other
 
 - Update for new Forge keybindings with modifiers *[commit by [@mezz](https://github.com/mezz) in [8993960](https://github.com/CleanroomMC/HadEnoughItems/commit/8993960fd02b2a5dd8ec400b163a50ee00ab9fff)]*
 
@@ -3299,7 +3261,7 @@
 
 ## v3.2.4 - 2016-04-03
 
-## Other
+### Other
 
 - Use RenderItem.renderModel for item list instead of copying the method *[commit by [@mezz](https://github.com/mezz) in [e08892e](https://github.com/CleanroomMC/HadEnoughItems/commit/e08892e89ffee7ec0ca213832c718c680691cdf2)]*
 
@@ -3307,16 +3269,15 @@
 
 ## v3.2.3 - 2016-04-02
 
-## Other
+### Other
 
-- Fix #231 Filter not updating when set from API *[commit by [@mezz](https://github.com/mezz) in [75afb22](https://github.com/CleanroomMC/HadEnoughItems/commit/75afb2284f8f2689e99c23fd73d0d10cb4cefd57)]*
-    *[Fixes issue #231 by @Rongmario]*
+- Fix #231 Filter not updating when set from API *[commit by [@mezz](https://github.com/mezz) in [75afb22](https://github.com/CleanroomMC/HadEnoughItems/commit/75afb2284f8f2689e99c23fd73d0d10cb4cefd57), issue by [@Rongmario](https://github.com/Rongmario)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.2.2...v3.2.3
 
 ## v3.2.2 - 2016-04-02
 
-## Other
+### Other
 
 - Update to use newer Registry methods *[commit by [@mezz](https://github.com/mezz) in [ff8af2c](https://github.com/CleanroomMC/HadEnoughItems/commit/ff8af2c7f1e62a2bb5fe2111d8fb192096554916)]*
 
@@ -3324,7 +3285,7 @@
 
 ## v3.2.1 - 2016-04-02
 
-## Other
+### Other
 
 - Force exit on exceptions during startup to stop Ticking entity exception. *[commit by [@mezz](https://github.com/mezz) in [d94de78](https://github.com/CleanroomMC/HadEnoughItems/commit/d94de782d834c39a7aaab18b13f4f4e4fd7807d3)]*
 
@@ -3332,7 +3293,7 @@
 
 ## v3.2.0 - 2016-04-02
 
-## Other
+### Other
 
 - Fix for Forge registry changes *[commit by [@mezz](https://github.com/mezz) in [9601f83](https://github.com/CleanroomMC/HadEnoughItems/commit/9601f83056c556c1c00fad05ecb10a8d984cc19c)]*
 
@@ -3340,43 +3301,48 @@
 
 ## v2.28.12 - 2016-03-28
 
-## Other
+### Other
 
-- Fix #227 "+" button is in the wrong place *[commit by [@mezz](https://github.com/mezz) in [5038f93](https://github.com/CleanroomMC/HadEnoughItems/commit/5038f93db3d0e5799f0578a37cfcf9a283459b52)]*
-    *[Fixes issue #227 by @default-dx]*
+- Fix #227 "+" button is in the wrong place *[commit by [@mezz](https://github.com/mezz) in [5038f93](https://github.com/CleanroomMC/HadEnoughItems/commit/5038f93db3d0e5799f0578a37cfcf9a283459b52), issue by [@default-dx](https://github.com/default-dx)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.28.11...v2.28.12
 
 ## v2.28.11 - 2016-03-28
 
-## Other
+> [!IMPORTANT]
+> This is a new major version (v3.x → v2.x).
+
+### Other
 
 - Improve loading performance. *[commit by [@mezz](https://github.com/mezz) in [babff87](https://github.com/CleanroomMC/HadEnoughItems/commit/babff872c8aec0759f8209cfdcefa706d10eed79)]*
 
-**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.28.10...v2.28.11
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.1.1...v2.28.11
+
+## v3.1.1 - 2016-03-28
+
+> [!IMPORTANT]
+> This is a new major version (v2.x → v3.x).
+
+### Other
+
+- Update for improved tooltip methods in Forge. *[commit by [@mezz](https://github.com/mezz) in [98dd45f](https://github.com/CleanroomMC/HadEnoughItems/commit/98dd45f9e92d27b43695c550f15c3d329d484c60)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.28.10...v3.1.1
 
 ## v2.28.10 - 2016-03-28
 
 > [!IMPORTANT]
 > This is a new major version (v3.x → v2.x).
 
-## Other
+### Other
 
 - Update for improved tooltip methods in Forge. *[commit by [@mezz](https://github.com/mezz) in [3bbb423](https://github.com/CleanroomMC/HadEnoughItems/commit/3bbb423743934aed1f5830b2cf664f5fe25fcfae)]*
 
-**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.1.1...v2.28.10
-
-## v3.1.1 - 2016-03-28
-
-## Other
-
-- Update for improved tooltip methods in Forge. *[commit by [@mezz](https://github.com/mezz) in [98dd45f](https://github.com/CleanroomMC/HadEnoughItems/commit/98dd45f9e92d27b43695c550f15c3d329d484c60)]*
-
-**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.1.0...v3.1.1
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.1.0...v2.28.10
 
 ## v3.1.0 - 2016-03-24
 
-## Other
+### Other
 
 - Update for Forge 12.16.0.1805 *[commit by [@mezz](https://github.com/mezz) in [e19734c](https://github.com/CleanroomMC/HadEnoughItems/commit/e19734c57f9c089fcd6265efeed5c929a4d02b04)]*
 
@@ -3384,10 +3350,9 @@
 
 ## v3.0.6 - 2016-03-23
 
-## Other
+### Other
 
-- Close #220 Make wrench icon red when in cheat mode *[commit by [@mezz](https://github.com/mezz) in [4167ad8](https://github.com/CleanroomMC/HadEnoughItems/commit/4167ad869b6b412ae3a97f18f8aee3b020c69a11)]*
-    *[Fixes issue #220 by @Krutoy242]*
+- Close #220 Make wrench icon red when in cheat mode *[commit by [@mezz](https://github.com/mezz) in [4167ad8](https://github.com/CleanroomMC/HadEnoughItems/commit/4167ad869b6b412ae3a97f18f8aee3b020c69a11), issue by [@Krutoy242](https://github.com/Krutoy242)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.0.5...v3.0.6
 
@@ -3396,7 +3361,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v3.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [a99c4fd](https://github.com/CleanroomMC/HadEnoughItems/commit/a99c4fd4cd14f0afa50426040e375f507fb4ab36)]*
 
@@ -3404,11 +3369,10 @@
 
 ## v2.28.9 - 2016-03-22
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [c14f261](https://github.com/CleanroomMC/HadEnoughItems/commit/c14f261afadf9605b8163aade1a6a2bffbb06409)]*
-- Close #219 Improve Broken Recipe Reporting *[commit by [@mezz](https://github.com/mezz) in [b4561a2](https://github.com/CleanroomMC/HadEnoughItems/commit/b4561a249e04052197dc52a6659ddf9bf9e4fa24)]*
-    *[Fixes issue #219 by @Krutoy242]*
+- Close #219 Improve Broken Recipe Reporting *[commit by [@mezz](https://github.com/mezz) in [b4561a2](https://github.com/CleanroomMC/HadEnoughItems/commit/b4561a249e04052197dc52a6659ddf9bf9e4fa24), issue by [@Krutoy242](https://github.com/Krutoy242)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.28.8...v2.28.9
 
@@ -3417,32 +3381,30 @@
 > [!IMPORTANT]
 > This is a new major version (v3.x → v2.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [42cb0f6](https://github.com/CleanroomMC/HadEnoughItems/commit/42cb0f6bcaf52674c459525064adad958f4d55f2)]*
-- Fix #217 catch errors from unregistered itemStacks on start *[commit by [@mezz](https://github.com/mezz) in [b4e75f3](https://github.com/CleanroomMC/HadEnoughItems/commit/b4e75f38fd3961ca4182464a199cfe5207f4328c)]*
-    *[Fixes issue #217 by @Romz24]*
+- Fix #217 catch errors from unregistered itemStacks on start *[commit by [@mezz](https://github.com/mezz) in [b4e75f3](https://github.com/CleanroomMC/HadEnoughItems/commit/b4e75f38fd3961ca4182464a199cfe5207f4328c), issue by [@Romz24](https://github.com/Romz24)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.0.4...v2.28.8
 
 ## v3.0.4 - 2016-03-21
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [e44845e](https://github.com/CleanroomMC/HadEnoughItems/commit/e44845e2878e00c11ec054e8c57127120500c5b7)]*
-- Fix #217 catch errors from unregistered itemStacks on start *[commit by [@mezz](https://github.com/mezz) in [70b4739](https://github.com/CleanroomMC/HadEnoughItems/commit/70b4739ce4119a961ceb3eaabe0b4357c2f6e666)]*
-    *[Fixes issue #217 by @Romz24]*
+- Fix #217 catch errors from unregistered itemStacks on start *[commit by [@mezz](https://github.com/mezz) in [70b4739](https://github.com/CleanroomMC/HadEnoughItems/commit/70b4739ce4119a961ceb3eaabe0b4357c2f6e666), issue by [@Romz24](https://github.com/Romz24)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v3.0.3...v3.0.4
 
 ## v3.0.3 - 2016-03-19
 
-## Other
+### Other
 
 - Check item model overrides for crashes before adding to item list *[commit by [@mezz](https://github.com/mezz) in [9c8b55d](https://github.com/CleanroomMC/HadEnoughItems/commit/9c8b55d7d58fddb0064f175072ae7580076774eb)]*
 - Fixed more ItemOverrides *[commit by [@Elec332](https://github.com/Elec332) in [64dd92e](https://github.com/CleanroomMC/HadEnoughItems/commit/64dd92effa42168ed2cf70fd9b4882e0e8395615)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Elec332](https://github.com/Elec332) made their first contribution!**
 
@@ -3450,7 +3412,7 @@
 
 ## v3.0.2 - 2016-03-19
 
-## Other
+### Other
 
 - Fix item rendering for items with item state overrides. *[commit by [@mezz](https://github.com/mezz) in [1b9c019](https://github.com/CleanroomMC/HadEnoughItems/commit/1b9c01996909ae8cdf555fd673deae4a755a909e)]*
 
@@ -3461,10 +3423,9 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v3.x).
 
-## Other
+### Other
 
-- Fix #51 Make compass and clocks useless in item list and recipes *[commit by [@mezz](https://github.com/mezz) in [d9d695a](https://github.com/CleanroomMC/HadEnoughItems/commit/d9d695a5901304f4e96a70604099e0554ad3fadd)]*
-    *[Fixes issue #51 by @MagmaSlime123]*
+- Fix #51 Make compass and clocks useless in item list and recipes *[commit by [@mezz](https://github.com/mezz) in [d9d695a](https://github.com/CleanroomMC/HadEnoughItems/commit/d9d695a5901304f4e96a70604099e0554ad3fadd), issue by [@MagmaSlime123](https://github.com/MagmaSlime123)]*
 - Cleanup *[commit by [@mezz](https://github.com/mezz) in [bbf9e5f](https://github.com/CleanroomMC/HadEnoughItems/commit/bbf9e5f6294239ddab386ab83c17eeb93a7c0ef3)]*
 - Set hasSubtypes on vanilla items that are missing it *[commit by [@mezz](https://github.com/mezz) in [676a358](https://github.com/CleanroomMC/HadEnoughItems/commit/676a3586daf84a2f49d52ed59c827204872bb141)]*
 - Revert "Try to detect subtypes on items that do not set hasSubtypes (potions)" *[commit by [@mezz](https://github.com/mezz) in [22ccd50](https://github.com/CleanroomMC/HadEnoughItems/commit/22ccd50d7374386642c89b02ebe5ce553cd3da65)]*
@@ -3476,7 +3437,7 @@
 - Remove deprecated API methods *[commit by [@mezz](https://github.com/mezz) in [43d201a](https://github.com/CleanroomMC/HadEnoughItems/commit/43d201a238a52bd5a775fb0c4f350b367aa26e0f)]*
 - Update for 1.9 *[commit by [@mezz](https://github.com/mezz) in [b1d2dd2](https://github.com/CleanroomMC/HadEnoughItems/commit/b1d2dd29b73f4e3e474a823649d2b82cb8e00019)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@modmuss50](https://github.com/modmuss50) made their first contribution!**
 
@@ -3484,7 +3445,7 @@
 
 ## v2.28.7 - 2016-03-05
 
-## Other
+### Other
 
 - Do not open JEI on guiContainers that have no inventory *[commit by [@mezz](https://github.com/mezz) in [e4481f5](https://github.com/CleanroomMC/HadEnoughItems/commit/e4481f551b508ceb41e9d1c559ee377161409ae9)]*
 
@@ -3492,7 +3453,7 @@
 
 ## v2.28.6 - 2016-02-27
 
-## Other
+### Other
 
 - Make recipe errors easier to debug *[commit by [@mezz](https://github.com/mezz) in [6aacda5](https://github.com/CleanroomMC/HadEnoughItems/commit/6aacda5782de9a4e4f2a150fcac11d744377b44d)]*
 
@@ -3500,7 +3461,7 @@
 
 ## v2.28.5 - 2016-02-25
 
-## Other
+### Other
 
 - Fix startup crash when getting sub-items from broken item. *[commit by [@mezz](https://github.com/mezz) in [d334750](https://github.com/CleanroomMC/HadEnoughItems/commit/d33475072bc9785c2f6378c195c3061766debb70)]*
 - Fix startup crash when getting items from broken creative tabs. *[commit by [@mezz](https://github.com/mezz) in [61e054c](https://github.com/CleanroomMC/HadEnoughItems/commit/61e054c4999fc489e389db1405cd5c595278f7e7)]*
@@ -3511,18 +3472,16 @@
 
 ## v2.28.4 - 2016-02-24
 
-## Other
+### Other
 
-- Fix #190 Creative tab search does not work correctly for all tabs *[commit by [@mezz](https://github.com/mezz) in [8f77ef0](https://github.com/CleanroomMC/HadEnoughItems/commit/8f77ef037ee06de1f3cdedd84d40956ce8c53b0c)]*
-    *[Fixes issue #190 by @WaitingIdly]*
-- Fix #189 Allow drawing tooltips when there is no currentScreen set *[commit by [@mezz](https://github.com/mezz) in [6c619cb](https://github.com/CleanroomMC/HadEnoughItems/commit/6c619cb8cb023b4827831cbe7f985635455a1035)]*
-    *[Fixes issue #189 by @WaitingIdly]*
+- Fix #190 Creative tab search does not work correctly for all tabs *[commit by [@mezz](https://github.com/mezz) in [8f77ef0](https://github.com/CleanroomMC/HadEnoughItems/commit/8f77ef037ee06de1f3cdedd84d40956ce8c53b0c), issue by [@WaitingIdly](https://github.com/WaitingIdly)]*
+- Fix #189 Allow drawing tooltips when there is no currentScreen set *[commit by [@mezz](https://github.com/mezz) in [6c619cb](https://github.com/CleanroomMC/HadEnoughItems/commit/6c619cb8cb023b4827831cbe7f985635455a1035), issue by [@WaitingIdly](https://github.com/WaitingIdly)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.28.3...v2.28.4
 
 ## v2.28.3 - 2016-02-24
 
-## Other
+### Other
 
 - Improve startup times when there are many broken items *[commit by [@mezz](https://github.com/mezz) in [9c64fcf](https://github.com/CleanroomMC/HadEnoughItems/commit/9c64fcf6bf4e56f160eb132e733b57c873767b33)]*
 
@@ -3530,42 +3489,36 @@
 
 ## v2.28.2 - 2016-02-22
 
-## Other
+### Other
 
-- Fix #185 crash logs with 'java.lang.NullPointerException: Ticking entity' *[commit by [@mezz](https://github.com/mezz) in [52d1aa1](https://github.com/CleanroomMC/HadEnoughItems/commit/52d1aa1dd6fd8201a0d8a69193de2108470016ea)]*
-    *[Fixes issue #185 by @WaitingIdly]*
-- Fix #184 Fix crash when mods have null items in their creative tabs *[commit by [@mezz](https://github.com/mezz) in [ad79351](https://github.com/CleanroomMC/HadEnoughItems/commit/ad7935183d57984e02e2780b75121035dbf779b1)]*
-    *[Fixes issue #184 by @WaitingIdly]*
+- Fix #185 crash logs with 'java.lang.NullPointerException: Ticking entity' *[commit by [@mezz](https://github.com/mezz) in [52d1aa1](https://github.com/CleanroomMC/HadEnoughItems/commit/52d1aa1dd6fd8201a0d8a69193de2108470016ea), issue by [@WaitingIdly](https://github.com/WaitingIdly)]*
+- Fix #184 Fix crash when mods have null items in their creative tabs *[commit by [@mezz](https://github.com/mezz) in [ad79351](https://github.com/CleanroomMC/HadEnoughItems/commit/ad7935183d57984e02e2780b75121035dbf779b1), issue by [@WaitingIdly](https://github.com/WaitingIdly)]*
 - Add github issue template *[commit by [@mezz](https://github.com/mezz) in [d6a9301](https://github.com/CleanroomMC/HadEnoughItems/commit/d6a9301d8661f676f53e001c99cf1338dd1583ba)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.28.1...v2.28.2
 
 ## v2.28.1 - 2016-02-20
 
-## Other
+### Other
 
-- Fix #181 Setup RecipesGui in initGui instead of setWorldAndResolution *[commit by [@mezz](https://github.com/mezz) in [9b2e68b](https://github.com/CleanroomMC/HadEnoughItems/commit/9b2e68bc9d891257676ff1d91710cd4cb437acc8)]*
-    *[Fixes issue #181 by @tttsaurus]*
+- Fix #181 Setup RecipesGui in initGui instead of setWorldAndResolution *[commit by [@mezz](https://github.com/mezz) in [9b2e68b](https://github.com/CleanroomMC/HadEnoughItems/commit/9b2e68bc9d891257676ff1d91710cd4cb437acc8), issue by [@tttsaurus](https://github.com/tttsaurus)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.28.0...v2.28.1
 
 ## v2.28.0 - 2016-02-20
 
-## Other
+### Other
 
-- Fix #173 Allow recipe types to be specified by interfaces *[commit by [@mezz](https://github.com/mezz) in [28866e5](https://github.com/CleanroomMC/HadEnoughItems/commit/28866e58c1a042b60a95e1da2b407729aa72bf7a)]*
-    *[Fixes issue #173 by @skaviouz]*
+- Fix #173 Allow recipe types to be specified by interfaces *[commit by [@mezz](https://github.com/mezz) in [28866e5](https://github.com/CleanroomMC/HadEnoughItems/commit/28866e58c1a042b60a95e1da2b407729aa72bf7a), issue by [@skaviouz](https://github.com/skaviouz)]*
 - #179 Make search option names more clear *[commit by [@mezz](https://github.com/mezz) in [b90925a](https://github.com/CleanroomMC/HadEnoughItems/commit/b90925a23dc0ea6fc29889519d27fd6dc123fa00)]*
-- Close #169 Save search filter text between restarts per-world *[commit by [@mezz](https://github.com/mezz) in [f08c5b1](https://github.com/CleanroomMC/HadEnoughItems/commit/f08c5b18209c2ca0460eba2c6317f79accaa9501)]*
-    *[Fixes issue #169 by @NuanKi]*
-- Close #164 Show JEI description pages last *[commit by [@mezz](https://github.com/mezz) in [d5d3f5e](https://github.com/CleanroomMC/HadEnoughItems/commit/d5d3f5eb73bf72009642c96d4e3a4f23a848797c)]*
-    *[Fixes issue #164 by @ProTriforcer]*
+- Close #169 Save search filter text between restarts per-world *[commit by [@mezz](https://github.com/mezz) in [f08c5b1](https://github.com/CleanroomMC/HadEnoughItems/commit/f08c5b18209c2ca0460eba2c6317f79accaa9501), issue by [@NuanKi](https://github.com/NuanKi)]*
+- Close #164 Show JEI description pages last *[commit by [@mezz](https://github.com/mezz) in [d5d3f5e](https://github.com/CleanroomMC/HadEnoughItems/commit/d5d3f5eb73bf72009642c96d4e3a4f23a848797c), issue by [@ProTriforcer](https://github.com/ProTriforcer)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.27.2...v2.28.0
 
 ## v2.27.2 - 2016-02-19
 
-## Other
+### Other
 
 - Fix support for custom item tooltip fonts in the item list *[commit by [@mezz](https://github.com/mezz) in [2af3326](https://github.com/CleanroomMC/HadEnoughItems/commit/2af3326e982f6228d30da24090d23107787d4c82)]*
 
@@ -3573,7 +3526,7 @@
 
 ## v2.27.1 - 2016-02-19
 
-## Other
+### Other
 
 - Fix server error when filling crafting area *[commit by [@mezz](https://github.com/mezz) in [239b292](https://github.com/CleanroomMC/HadEnoughItems/commit/239b2925e8ddef249cb05f30efa274a0733f5f0d)]*
 
@@ -3581,7 +3534,7 @@
 
 ## v2.27.0 - 2016-02-18
 
-## Other
+### Other
 
 - Clean up API, simplify IModPlugin to have fewer methods *[commit by [@mezz](https://github.com/mezz) in [91b6a8e](https://github.com/CleanroomMC/HadEnoughItems/commit/91b6a8edbe3fd5b517d0c305b5e4ae96c5e39c6f)]*
 
@@ -3589,23 +3542,19 @@
 
 ## v2.26.2 - 2016-02-18
 
-## Other
+### Other
 
-- Fix #170 IItemListOverlay.setFilterText does not update text field *[commit by [@mezz](https://github.com/mezz) in [c82ffa5](https://github.com/CleanroomMC/HadEnoughItems/commit/c82ffa56dd0dd4c7625eee95a06b80b98d5ed1ae)]*
-    *[Fixes issue #170 by @Monniasza]*
-- Fix #174 Held ItemStacks are rendered behind the hover highlight *[commit by [@mezz](https://github.com/mezz) in [31b7689](https://github.com/CleanroomMC/HadEnoughItems/commit/31b76898e3a431351a61d2e1cb2de980d59fa4e6)]*
-    *[Fixes issue #174 by @Shiver211]*
-- Fix #172 Smelting EXP text extends past the right edge of the recipe *[commit by [@mezz](https://github.com/mezz) in [12ed561](https://github.com/CleanroomMC/HadEnoughItems/commit/12ed561d558b2f22856528f313aaa8082c1654a8)]*
-    *[Fixes issue #172 by @FlashyGuitar603]*
+- Fix #170 IItemListOverlay.setFilterText does not update text field *[commit by [@mezz](https://github.com/mezz) in [c82ffa5](https://github.com/CleanroomMC/HadEnoughItems/commit/c82ffa56dd0dd4c7625eee95a06b80b98d5ed1ae), issue by [@Monniasza](https://github.com/Monniasza)]*
+- Fix #174 Held ItemStacks are rendered behind the hover highlight *[commit by [@mezz](https://github.com/mezz) in [31b7689](https://github.com/CleanroomMC/HadEnoughItems/commit/31b76898e3a431351a61d2e1cb2de980d59fa4e6), issue by [@Shiver211](https://github.com/Shiver211)]*
+- Fix #172 Smelting EXP text extends past the right edge of the recipe *[commit by [@mezz](https://github.com/mezz) in [12ed561](https://github.com/CleanroomMC/HadEnoughItems/commit/12ed561d558b2f22856528f313aaa8082c1654a8), issue by [@FlashyGuitar603](https://github.com/FlashyGuitar603)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.26.1...v2.26.2
 
 ## v2.26.1 - 2016-02-18
 
-## Other
+### Other
 
-- Fix #171 Item List does not resize when recipe view is open *[commit by [@mezz](https://github.com/mezz) in [5f5df4a](https://github.com/CleanroomMC/HadEnoughItems/commit/5f5df4a2781c60998deb1b7909cd088e4a91b6f6)]*
-    *[Fixes issue #171 by @kacperoo29]*
+- Fix #171 Item List does not resize when recipe view is open *[commit by [@mezz](https://github.com/mezz) in [5f5df4a](https://github.com/CleanroomMC/HadEnoughItems/commit/5f5df4a2781c60998deb1b7909cd088e4a91b6f6), issue by [@kacperoo29](https://github.com/kacperoo29)]*
 - Update Blood Magic URL in README *[commit by [@mezz](https://github.com/mezz) in [2d32f7a](https://github.com/CleanroomMC/HadEnoughItems/commit/2d32f7a1bcd780dc4fa2ddd0c433b14bb5923831)]*
 - Update changelog *[commit by [@mezz](https://github.com/mezz) in [7ea7cae](https://github.com/CleanroomMC/HadEnoughItems/commit/7ea7cae2b8ca88d01fd9744439f664976ddf0b66)]*
 
@@ -3613,7 +3562,7 @@
 
 ## v2.26.0 - 2016-02-15
 
-## Other
+### Other
 
 - Add feature to search items by color (config option) *[commit by [@mezz](https://github.com/mezz) in [e9e818e](https://github.com/CleanroomMC/HadEnoughItems/commit/e9e818e7896f0edf46ef162d6fa9f64d3d28afa3)]*
 - Use html in changelog *[commit by [@mezz](https://github.com/mezz) in [42af21e](https://github.com/CleanroomMC/HadEnoughItems/commit/42af21e41ba6a071ececb0d7d50bab86e8fba237)]*
@@ -3622,7 +3571,7 @@
 
 ## v2.25.12 - 2016-02-14
 
-## Other
+### Other
 
 - Update changelog *[commit by [@mezz](https://github.com/mezz) in [8c3b74a](https://github.com/CleanroomMC/HadEnoughItems/commit/8c3b74ab895f47116e8647c6391ecf3d957ed9e2)]*
 - Get items from creative tabs for better compatibility with custom tabs *[commit by [@mezz](https://github.com/mezz) in [9c408aa](https://github.com/CleanroomMC/HadEnoughItems/commit/9c408aa0314347d7a42ba8732affa3ac1a3069f7)]*
@@ -3632,26 +3581,24 @@
 
 ## v2.25.11 - 2016-02-11
 
-## Other
+### Other
 
-- Fix #165 [+] button does not work on items with NBT that is ignored *[commit by [@mezz](https://github.com/mezz) in [0de3ad0](https://github.com/CleanroomMC/HadEnoughItems/commit/0de3ad076aeeb22a175ad6613e45fdcf9ccee2ce)]*
-    *[Fixes issue #165 by @Monniasza]*
+- Fix #165 [+] button does not work on items with NBT that is ignored *[commit by [@mezz](https://github.com/mezz) in [0de3ad0](https://github.com/CleanroomMC/HadEnoughItems/commit/0de3ad076aeeb22a175ad6613e45fdcf9ccee2ce), issue by [@Monniasza](https://github.com/Monniasza)]*
 - Add more ignored vanilla NBT tags *[commit by [@mezz](https://github.com/mezz) in [9426e38](https://github.com/CleanroomMC/HadEnoughItems/commit/9426e383a9f81d5999b729d68885aa8fab77bc73)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.25.10...v2.25.11
 
 ## v2.25.10 - 2016-02-10
 
-## Other
+### Other
 
-- Close #161 Add $ Ore Dictionary and % Creative Tab Name search *[commit by [@mezz](https://github.com/mezz) in [abc83ac](https://github.com/CleanroomMC/HadEnoughItems/commit/abc83ac73192d601eb181b8d412afa87ca29aa9f)]*
-    *[Fixes issue #161 by @IntegerLimit]*
+- Close #161 Add $ Ore Dictionary and % Creative Tab Name search *[commit by [@mezz](https://github.com/mezz) in [abc83ac](https://github.com/CleanroomMC/HadEnoughItems/commit/abc83ac73192d601eb181b8d412afa87ca29aa9f), issue by [@IntegerLimit](https://github.com/IntegerLimit)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.25.9...v2.25.10
 
 ## v2.25.9 - 2016-02-10
 
-## Other
+### Other
 
 - Remove old recipe transfer api since it was accidentally broken anyway *[commit by [@mezz](https://github.com/mezz) in [24a0fdb](https://github.com/CleanroomMC/HadEnoughItems/commit/24a0fdb9fd907166f7ea62287ed99eb91504c9d1)]*
 
@@ -3659,7 +3606,7 @@
 
 ## v2.25.8 - 2016-02-09
 
-## Other
+### Other
 
 - Allow multiple recipe click areas on a GuiContainer *[commit by [@mezz](https://github.com/mezz) in [86a8541](https://github.com/CleanroomMC/HadEnoughItems/commit/86a854163feaaf283bcd5ac586876fc6e428539b)]*
 - Update README *[commit by [@mezz](https://github.com/mezz) in [bd1be4d](https://github.com/CleanroomMC/HadEnoughItems/commit/bd1be4d60ba0a10d0f96ebe608f82b6d73c02c15)]*
@@ -3668,7 +3615,7 @@
 
 ## v2.25.7 - 2016-02-07
 
-## Other
+### Other
 
 - Fix some item subtypes are missing from the item list *[commit by [@mezz](https://github.com/mezz) in [ea6212c](https://github.com/CleanroomMC/HadEnoughItems/commit/ea6212cbb31d5bfc1d99154ef5121f3c5b2dfd92)]*
 
@@ -3676,17 +3623,16 @@
 
 ## v2.25.6 - 2016-02-05
 
-## Other
+### Other
 
-- Fix #156 visual glitches when cheating items with the recipe view open *[commit by [@mezz](https://github.com/mezz) in [936e526](https://github.com/CleanroomMC/HadEnoughItems/commit/936e52675f010a343b3df4753edea2bf4d80f610)]*
-    *[Fixes issue #156 by @EdwinYoungSteve]*
+- Fix #156 visual glitches when cheating items with the recipe view open *[commit by [@mezz](https://github.com/mezz) in [936e526](https://github.com/CleanroomMC/HadEnoughItems/commit/936e52675f010a343b3df4753edea2bf4d80f610), issue by [@EdwinYoungSteve](https://github.com/EdwinYoungSteve)]*
 - Only allow cheating items from the item list, not recipes view *[commit by [@mezz](https://github.com/mezz) in [2c7b2c1](https://github.com/CleanroomMC/HadEnoughItems/commit/2c7b2c1b0600adb1c1b39f3d6f634c94ff1f656f)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.25.4...v2.25.6
 
 ## v2.25.4 - 2016-02-05
 
-## Other
+### Other
 
 - Fix "back" function for recipe navigation *[commit by [@mezz](https://github.com/mezz) in [458c338](https://github.com/CleanroomMC/HadEnoughItems/commit/458c338afe202cbab7c1f54f012c7e3eda73c063)]*
 
@@ -3694,7 +3640,7 @@
 
 ## v2.25.3 - 2016-02-04
 
-## Other
+### Other
 
 - Simplify In-Game Config, save some options in per-world configs *[commit by [@mezz](https://github.com/mezz) in [8b31836](https://github.com/CleanroomMC/HadEnoughItems/commit/8b318360cacf21db602855fb2933c07aa030eff2)]*
 
@@ -3702,11 +3648,9 @@
 
 ## v2.25.2 - 2016-02-03
 
-## Other
+### Other
 
-- Close #100, Close #120 Allow blacklisting an entire mod's items *[commit by [@mezz](https://github.com/mezz) in [998b9a2](https://github.com/CleanroomMC/HadEnoughItems/commit/998b9a24117ba572d49db90a730c1e9c8ca7bce8)]*
-    *[Fixes issue #100 by @brokestar233]*
-    *[Fixes issue #120 by @cpq456y]*
+- Close #100, Close #120 Allow blacklisting an entire mod's items *[commit by [@mezz](https://github.com/mezz) in [998b9a2](https://github.com/CleanroomMC/HadEnoughItems/commit/998b9a24117ba572d49db90a730c1e9c8ca7bce8), issue by [@brokestar233](https://github.com/brokestar233), [@cpq456y](https://github.com/cpq456y)]*
 - #100 save item blacklist to separate file (JEI-itemBlacklist.cfg) *[commit by [@mezz](https://github.com/mezz) in [540cbcd](https://github.com/CleanroomMC/HadEnoughItems/commit/540cbcdfd05c27b7bb745cc28516167fa8ef46a7)]*
 - Remove nbtKeyIgnoreList from config (not used or necessary) *[commit by [@mezz](https://github.com/mezz) in [9361640](https://github.com/CleanroomMC/HadEnoughItems/commit/9361640b57026dd6fb2a17d16dac6b40fbc08479)]*
 
@@ -3714,27 +3658,24 @@
 
 ## v2.24.6 - 2016-02-03
 
-## Other
+### Other
 
-- Close #150 sort item list by Mod Name *[commit by [@mezz](https://github.com/mezz) in [ac4ae8a](https://github.com/CleanroomMC/HadEnoughItems/commit/ac4ae8acf3126aa590409eba9fddc076e7de5c8c)]*
-    *[Fixes issue #150 by @daveytan1117]*
+- Close #150 sort item list by Mod Name *[commit by [@mezz](https://github.com/mezz) in [ac4ae8a](https://github.com/CleanroomMC/HadEnoughItems/commit/ac4ae8acf3126aa590409eba9fddc076e7de5c8c), issue by [@daveytan1117](https://github.com/daveytan1117)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.24.5...v2.24.6
 
 ## v2.24.5 - 2016-02-03
 
-## Other
+### Other
 
-- Close #153 Show accepted oreDict on tooltip for rotating items in recipe *[commit by [@mezz](https://github.com/mezz) in [b9348d0](https://github.com/CleanroomMC/HadEnoughItems/commit/b9348d0da2b062c9c8fcb7b7000ca427f8dcc68c)]*
-    *[Fixes issue #153 by @IntegerLimit]*
-- Fix #149 Show description recipes when using U as well as R *[commit by [@mezz](https://github.com/mezz) in [ac41120](https://github.com/CleanroomMC/HadEnoughItems/commit/ac41120e3d85ed3259ab45db07b075ee70613853)]*
-    *[Fixes issue #149 by @Exaxxion]*
+- Close #153 Show accepted oreDict on tooltip for rotating items in recipe *[commit by [@mezz](https://github.com/mezz) in [b9348d0](https://github.com/CleanroomMC/HadEnoughItems/commit/b9348d0da2b062c9c8fcb7b7000ca427f8dcc68c), issue by [@IntegerLimit](https://github.com/IntegerLimit)]*
+- Fix #149 Show description recipes when using U as well as R *[commit by [@mezz](https://github.com/mezz) in [ac41120](https://github.com/CleanroomMC/HadEnoughItems/commit/ac41120e3d85ed3259ab45db07b075ee70613853), issue by [@Exaxxion](https://github.com/Exaxxion)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.24.3...v2.24.5
 
 ## v2.24.3 - 2016-02-01
 
-## Other
+### Other
 
 - Load after minecraft.thePlayer has been set *[commit by [@mezz](https://github.com/mezz) in [159bd71](https://github.com/CleanroomMC/HadEnoughItems/commit/159bd71af22390e7e9c8c1bb42cc1254df731331)]*
 - Fix item list paging while searching *[commit by [@mezz](https://github.com/mezz) in [fa8acc7](https://github.com/CleanroomMC/HadEnoughItems/commit/fa8acc7fd81b78b256ff779b20e5fde1381f5e55)]*
@@ -3744,7 +3685,7 @@
 
 ## v2.24.2 - 2016-01-31
 
-## Other
+### Other
 
 - Fix cheat mode "delete items" does not respect gui tab areas *[commit by [@mezz](https://github.com/mezz) in [ae8ee96](https://github.com/CleanroomMC/HadEnoughItems/commit/ae8ee9682b6dba2dfa3934cb26837aa9fd931a62)]*
 
@@ -3752,54 +3693,48 @@
 
 ## v2.24.1 - 2016-01-31
 
-## Other
+### Other
 
-- Fix #148 Divide By Zero when Panel is hidden *[commit by [@mezz](https://github.com/mezz) in [eb1af4a](https://github.com/CleanroomMC/HadEnoughItems/commit/eb1af4a4401d56edcc067364aa736b5904218380)]*
-    *[Fixes issue #148 by @Exaxxion]*
+- Fix #148 Divide By Zero when Panel is hidden *[commit by [@mezz](https://github.com/mezz) in [eb1af4a](https://github.com/CleanroomMC/HadEnoughItems/commit/eb1af4a4401d56edcc067364aa736b5904218380), issue by [@Exaxxion](https://github.com/Exaxxion)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.24.0...v2.24.1
 
 ## v2.24.0 - 2016-01-29
 
-## Other
+### Other
 
-- Close #119 API to define areas that guis might intersect with item list *[commit by [@mezz](https://github.com/mezz) in [a9eb9f9](https://github.com/CleanroomMC/HadEnoughItems/commit/a9eb9f970d301fcc8716c2e4b7643bf28258cf29)]*
-    *[Fixes issue #119 by @bruberu]*
+- Close #119 API to define areas that guis might intersect with item list *[commit by [@mezz](https://github.com/mezz) in [a9eb9f9](https://github.com/CleanroomMC/HadEnoughItems/commit/a9eb9f970d301fcc8716c2e4b7643bf28258cf29), issue by [@bruberu](https://github.com/bruberu)]*
 - Better error checking for subItems and subBlocks *[commit by [@mezz](https://github.com/mezz) in [7d0fafb](https://github.com/CleanroomMC/HadEnoughItems/commit/7d0fafb706d6c47e736deb254af707ff89c1a462)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.23.0...v2.24.0
 
 ## v2.23.0 - 2016-01-28
 
-## Other
+### Other
 
-- Close #88 Close #142 API for search bar and getting hovered item stack *[commit by [@mezz](https://github.com/mezz) in [7799087](https://github.com/CleanroomMC/HadEnoughItems/commit/77990871ab3525a689a52056c7ea989114de1e31)]*
-    *[Fixes issue #88 by @ReiDaTecnologia]*
-    *[Fixes issue #142 by @Circulate233]*
+- Close #88 Close #142 API for search bar and getting hovered item stack *[commit by [@mezz](https://github.com/mezz) in [7799087](https://github.com/CleanroomMC/HadEnoughItems/commit/77990871ab3525a689a52056c7ea989114de1e31), issue by [@ReiDaTecnologia](https://github.com/ReiDaTecnologia), [@Circulate233](https://github.com/Circulate233)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.22.5...v2.23.0
 
 ## v2.22.5 - 2016-01-28
 
-## Other
+### Other
 
-- Fix #145 TC Aspects show through on Recipes gui *[commit by [@mezz](https://github.com/mezz) in [ad8d488](https://github.com/CleanroomMC/HadEnoughItems/commit/ad8d4886c64d0d9943b74d3459c5b3b246f1b521)]*
-    *[Fixes issue #145 by @bruberu]*
+- Fix #145 TC Aspects show through on Recipes gui *[commit by [@mezz](https://github.com/mezz) in [ad8d488](https://github.com/CleanroomMC/HadEnoughItems/commit/ad8d4886c64d0d9943b74d3459c5b3b246f1b521), issue by [@bruberu](https://github.com/bruberu)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.22.4...v2.22.5
 
 ## v2.22.4 - 2016-01-25
 
-## Other
+### Other
 
-- Fix #141 long loading time when gathering tooltips that require a player *[commit by [@mezz](https://github.com/mezz) in [3f1e644](https://github.com/CleanroomMC/HadEnoughItems/commit/3f1e644e337f3881e6428ddf71fbf6f2548d9bdb)]*
-    *[Fixes issue #141 by @Apis035]*
+- Fix #141 long loading time when gathering tooltips that require a player *[commit by [@mezz](https://github.com/mezz) in [3f1e644](https://github.com/CleanroomMC/HadEnoughItems/commit/3f1e644e337f3881e6428ddf71fbf6f2548d9bdb), issue by [@Apis035](https://github.com/Apis035)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.22.3...v2.22.4
 
 ## v2.22.3 - 2016-01-23
 
-## Other
+### Other
 
 - Add tooltip search *[commit by [@mezz](https://github.com/mezz) in [2407217](https://github.com/CleanroomMC/HadEnoughItems/commit/24072178b66ecadf4fd75f55c6ee3c4fddf1c31e)]*
 
@@ -3807,7 +3742,7 @@
 
 ## v2.22.2 - 2016-01-23
 
-## Other
+### Other
 
 - Unify item list button sizes, add click sound *[commit by [@mezz](https://github.com/mezz) in [b94d324](https://github.com/CleanroomMC/HadEnoughItems/commit/b94d324f43d4396eba4509edcadfc69caed54e81)]*
 
@@ -3815,16 +3750,15 @@
 
 ## v2.22.1 - 2016-01-23
 
-## Other
+### Other
 
-- Fix #139 hide the debug setting, give it a better description *[commit by [@mezz](https://github.com/mezz) in [5e44f03](https://github.com/CleanroomMC/HadEnoughItems/commit/5e44f03932d1e98085327b4bd423f08afe31fd46)]*
-    *[Fixes issue #139 by @ghost]*
+- Fix #139 hide the debug setting, give it a better description *[commit by [@mezz](https://github.com/mezz) in [5e44f03](https://github.com/CleanroomMC/HadEnoughItems/commit/5e44f03932d1e98085327b4bd423f08afe31fd46), issue by [@ghost](https://github.com/ghost)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.22.0...v2.22.1
 
 ## v2.22.0 - 2016-01-23
 
-## Other
+### Other
 
 - Ignore NBT on items that have no subtypes *[commit by [@mezz](https://github.com/mezz) in [3eb4df2](https://github.com/CleanroomMC/HadEnoughItems/commit/3eb4df2abe2952ef8bead87d2df3991aed596259)]*
 
@@ -3832,66 +3766,57 @@
 
 ## v2.21.2 - 2016-01-23
 
-## Other
+### Other
 
-- Close #134 Show vanilla categories first *[commit by [@mezz](https://github.com/mezz) in [10476dc](https://github.com/CleanroomMC/HadEnoughItems/commit/10476dcf4457d7751bbddf222ff06043a1273840)]*
-    *[Fixes issue #134 by @MagmaSlime123]*
-- Close #136 Add Shift+R to lookup uses *[commit by [@mezz](https://github.com/mezz) in [de0738c](https://github.com/CleanroomMC/HadEnoughItems/commit/de0738c1a6067281b40f2b29a050d37ca2cdc9a6)]*
-    *[Fixes issue #136 by @Circulate233]*
+- Close #134 Show vanilla categories first *[commit by [@mezz](https://github.com/mezz) in [10476dc](https://github.com/CleanroomMC/HadEnoughItems/commit/10476dcf4457d7751bbddf222ff06043a1273840), issue by [@MagmaSlime123](https://github.com/MagmaSlime123)]*
+- Close #136 Add Shift+R to lookup uses *[commit by [@mezz](https://github.com/mezz) in [de0738c](https://github.com/CleanroomMC/HadEnoughItems/commit/de0738c1a6067281b40f2b29a050d37ca2cdc9a6), issue by [@Circulate233](https://github.com/Circulate233)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.21.1...v2.21.2
 
 ## v2.21.1 - 2016-01-22
 
-## Other
+### Other
 
-- Fix #133 Unable to edit search query when there are no results *[commit by [@mezz](https://github.com/mezz) in [227237f](https://github.com/CleanroomMC/HadEnoughItems/commit/227237f7c97a4940b3bdf1a89697a56957de988d)]*
-    *[Fixes issue #133 by @damian2603]*
+- Fix #133 Unable to edit search query when there are no results *[commit by [@mezz](https://github.com/mezz) in [227237f](https://github.com/CleanroomMC/HadEnoughItems/commit/227237f7c97a4940b3bdf1a89697a56957de988d), issue by [@damian2603](https://github.com/damian2603)]*
 - Updated fi_FI.lang *[commit by [@Juuxel](https://github.com/Juuxel) in [8248f79](https://github.com/CleanroomMC/HadEnoughItems/commit/8248f79c223f465a953cc89a3c99b8134fc1f273)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.21.0...v2.21.1
 
 ## v2.21.0 - 2016-01-20
 
-## Other
+### Other
 
-- Close #81 add clickable gui areas to jump to a machine's recipes *[commit by [@mezz](https://github.com/mezz) in [a0645c4](https://github.com/CleanroomMC/HadEnoughItems/commit/a0645c41159189bcbcd671b1e0d240248486a66c)]*
-    *[Fixes issue #81 by @rlnt]*
-- Close #126 Configurable Keybind for previous recipe pages *[commit by [@mezz](https://github.com/mezz) in [1e0db8b](https://github.com/CleanroomMC/HadEnoughItems/commit/1e0db8b5e1556a8da643407228f1461623eae99a)]*
-    *[Fixes issue #126 by @crunkazcanbe]*
+- Close #81 add clickable gui areas to jump to a machine's recipes *[commit by [@mezz](https://github.com/mezz) in [a0645c4](https://github.com/CleanroomMC/HadEnoughItems/commit/a0645c41159189bcbcd671b1e0d240248486a66c), issue by [@rlnt](https://github.com/rlnt)]*
+- Close #126 Configurable Keybind for previous recipe pages *[commit by [@mezz](https://github.com/mezz) in [1e0db8b](https://github.com/CleanroomMC/HadEnoughItems/commit/1e0db8b5e1556a8da643407228f1461623eae99a), issue by [@crunkazcanbe](https://github.com/crunkazcanbe)]*
 - Unfocus the search bar when enter is pressed *[commit by [@mezz](https://github.com/mezz) in [0063ebb](https://github.com/CleanroomMC/HadEnoughItems/commit/0063ebba6c8f2ed59b020b7439f08b4bb0c58715)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.20.0...v2.21.0
 
 ## v2.20.0 - 2016-01-20
 
-## Other
+### Other
 
-- Close #65 Shift-click the [+] to move many sets of items *[commit by [@mezz](https://github.com/mezz) in [c44f5cc](https://github.com/CleanroomMC/HadEnoughItems/commit/c44f5ccc8ed68538d307107def606929b8abcc83)]*
-    *[Fixes issue #65 by @Krutoy242]*
+- Close #65 Shift-click the [+] to move many sets of items *[commit by [@mezz](https://github.com/mezz) in [c44f5cc](https://github.com/CleanroomMC/HadEnoughItems/commit/c44f5ccc8ed68538d307107def606929b8abcc83), issue by [@Krutoy242](https://github.com/Krutoy242)]*
 - Fix furnace recipe transfer handler putting items in wrong slots *[commit by [@mezz](https://github.com/mezz) in [2f5764c](https://github.com/CleanroomMC/HadEnoughItems/commit/2f5764c72fb1695d817ffe906d4aaaf1570ecff3)]*
 - Fix gray text on recipes changing to black when a tooltip is on screen *[commit by [@mezz](https://github.com/mezz) in [6392836](https://github.com/CleanroomMC/HadEnoughItems/commit/63928362abdfc1d519da8f6c9ab4d97551c33dde)]*
-- Fix #99 Item transfer handler misreporting missing items *[commit by [@mezz](https://github.com/mezz) in [d855317](https://github.com/CleanroomMC/HadEnoughItems/commit/d8553178665f7e4f1b6f4a6ebd32bc2f17479ce0)]*
-    *[Fixes issue #99 by @tttsaurus]*
+- Fix #99 Item transfer handler misreporting missing items *[commit by [@mezz](https://github.com/mezz) in [d855317](https://github.com/CleanroomMC/HadEnoughItems/commit/d8553178665f7e4f1b6f4a6ebd32bc2f17479ce0), issue by [@tttsaurus](https://github.com/tttsaurus)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.19.1...v2.20.0
 
 ## v2.19.1 - 2016-01-19
 
-## Other
+### Other
 
-- Fix #130 Crash from lambda obfuscation issue in ItemModels *[commit by [@mezz](https://github.com/mezz) in [497794c](https://github.com/CleanroomMC/HadEnoughItems/commit/497794c7347a3c083a39252403c142225798ed43)]*
-    *[Fixes issue #130 by @bruberu]*
+- Fix #130 Crash from lambda obfuscation issue in ItemModels *[commit by [@mezz](https://github.com/mezz) in [497794c](https://github.com/CleanroomMC/HadEnoughItems/commit/497794c7347a3c083a39252403c142225798ed43), issue by [@bruberu](https://github.com/bruberu)]*
 - Add curseforge integration for jenkins *[commit by [@mezz](https://github.com/mezz) in [b2b7646](https://github.com/CleanroomMC/HadEnoughItems/commit/b2b7646e1a1ee11ca2f9bfa1e168bef38481ebf3)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.19.0...v2.19.1
 
 ## v2.19.0 - 2016-01-16
 
-## Other
+### Other
 
-- Fix #109 stop log spam and crashes from modded item models crashing *[commit by [@mezz](https://github.com/mezz) in [f65a034](https://github.com/CleanroomMC/HadEnoughItems/commit/f65a0343be630415199743a661698189ef393654)]*
-    *[Fixes issue #109 by @Exaxxion]*
+- Fix #109 stop log spam and crashes from modded item models crashing *[commit by [@mezz](https://github.com/mezz) in [f65a034](https://github.com/CleanroomMC/HadEnoughItems/commit/f65a0343be630415199743a661698189ef393654), issue by [@Exaxxion](https://github.com/Exaxxion)]*
 - Add API support for adding clickable buttons in recipe wrappers *[commit by [@mezz](https://github.com/mezz) in [928d7f1](https://github.com/CleanroomMC/HadEnoughItems/commit/928d7f1b9124407e8d7e4ed6d5c0b64b491e4b08)]*
 - Fix size of highlight on hovered ingredients *[commit by [@mezz](https://github.com/mezz) in [b4dc8ad](https://github.com/CleanroomMC/HadEnoughItems/commit/b4dc8ad04df305aae4ae266a8a7da3fcae039ede)]*
 - Fix nullability of IStackHelper.toItemStackList *[commit by [@mezz](https://github.com/mezz) in [58891da](https://github.com/CleanroomMC/HadEnoughItems/commit/58891dad4b91e79a7f5c9a4a74fdd786bb83fc29)]*
@@ -3902,7 +3827,7 @@
 
 ## v2.18.1 - 2016-01-15
 
-## Other
+### Other
 
 - Fix a crash on small screens with large GUIs *[commit by [@mezz](https://github.com/mezz) in [a99655d](https://github.com/CleanroomMC/HadEnoughItems/commit/a99655de93426da6232bbc743ae713871c884d41)]*
 
@@ -3910,7 +3835,7 @@
 
 ## v2.18.0 - 2016-01-15
 
-## Other
+### Other
 
 - Add IStackHelper to API *[commit by [@mezz](https://github.com/mezz) in [09ca045](https://github.com/CleanroomMC/HadEnoughItems/commit/09ca0458f7c26cd65e31709dd211ee97030bc286)]*
 - Prevent localized caches from becoming out of date *[commit by [@tterrag1098](https://github.com/tterrag1098) in [8c830f1](https://github.com/CleanroomMC/HadEnoughItems/commit/8c830f1de0a54014b69cd3853cf1d2663d3c5d2f)]*
@@ -3919,25 +3844,23 @@
 
 ## v2.17.4 - 2016-01-14
 
-## Other
+### Other
 
-- Fix #107 Items with wrong damage value in item list *[commit by [@mezz](https://github.com/mezz) in [f9f81fb](https://github.com/CleanroomMC/HadEnoughItems/commit/f9f81fb1904e06b03113cfde3814b5a1aa4a700c)]*
-    *[Fixes issue #107 by @DHJComical]*
+- Fix #107 Items with wrong damage value in item list *[commit by [@mezz](https://github.com/mezz) in [f9f81fb](https://github.com/CleanroomMC/HadEnoughItems/commit/f9f81fb1904e06b03113cfde3814b5a1aa4a700c), issue by [@DHJComical](https://github.com/DHJComical)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.17.3...v2.17.4
 
 ## v2.17.3 - 2016-01-14
 
-## Other
+### Other
 
-- Fix #115 Crash when holding shift and viewing recipe *[commit by [@mezz](https://github.com/mezz) in [39dd144](https://github.com/CleanroomMC/HadEnoughItems/commit/39dd144617124eca863959957a7d0038a6b3538c)]*
-    *[Fixes issue #115 by @bruberu]*
+- Fix #115 Crash when holding shift and viewing recipe *[commit by [@mezz](https://github.com/mezz) in [39dd144](https://github.com/CleanroomMC/HadEnoughItems/commit/39dd144617124eca863959957a7d0038a6b3538c), issue by [@bruberu](https://github.com/bruberu)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.17.2...v2.17.3
 
 ## v2.17.2 - 2016-01-14
 
-## Other
+### Other
 
 - Fix F2 is blocked when search field is focused *[commit by [@mezz](https://github.com/mezz) in [0abf7c2](https://github.com/CleanroomMC/HadEnoughItems/commit/0abf7c2f2509567d4ff8367954c6b0051fd0a6e0)]*
 
@@ -3945,47 +3868,42 @@
 
 ## v2.17.1 - 2016-01-14
 
-## Other
+### Other
 
 - Fix creating itemstacks in the item list with wildcard metadata *[commit by [@mezz](https://github.com/mezz) in [79eed89](https://github.com/CleanroomMC/HadEnoughItems/commit/79eed89a5c3806bdb638627b685417d48965cd10)]*
 - Reduce log size from getUniqueIdentifierForStack exceptions *[commit by [@mezz](https://github.com/mezz) in [056b11e](https://github.com/CleanroomMC/HadEnoughItems/commit/056b11e9ccddcb407858e4943349251dc1edea77)]*
 - Fix OpenGL issue with rendering item list next to modded GUIs *[commit by [@mezz](https://github.com/mezz) in [ad9304d](https://github.com/CleanroomMC/HadEnoughItems/commit/ad9304d043cd0a808a8cbe48cf47bf20724e4bf0)]*
-- Fix #69 Fix recipe lookup of items with meta or damage and no subItems *[commit by [@mezz](https://github.com/mezz) in [570c53f](https://github.com/CleanroomMC/HadEnoughItems/commit/570c53fdf90ea7811b3e911f982f0598f8285589)]*
-    *[Fixes issue #69 by @Darkaken]*
+- Fix #69 Fix recipe lookup of items with meta or damage and no subItems *[commit by [@mezz](https://github.com/mezz) in [570c53f](https://github.com/CleanroomMC/HadEnoughItems/commit/570c53fdf90ea7811b3e911f982f0598f8285589), issue by [@Darkaken](https://github.com/Darkaken)]*
 - Use shift to stop item rotation. *[commit by [@mezz](https://github.com/mezz) in [6cc423d](https://github.com/CleanroomMC/HadEnoughItems/commit/6cc423d2afdf8767142f106a9a804961f4cb5dd3)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.17.0...v2.17.1
 
 ## v2.17.0 - 2016-01-14
 
-## Other
+### Other
 
-- Close #112 Remember if item list overlay has been disabled, add config *[commit by [@mezz](https://github.com/mezz) in [00ef1d8](https://github.com/CleanroomMC/HadEnoughItems/commit/00ef1d8eb18eed605774a3bb18765bd96871dfae)]*
-    *[Fixes issue #112 by @IntegerLimit]*
+- Close #112 Remember if item list overlay has been disabled, add config *[commit by [@mezz](https://github.com/mezz) in [00ef1d8](https://github.com/CleanroomMC/HadEnoughItems/commit/00ef1d8eb18eed605774a3bb18765bd96871dfae), issue by [@IntegerLimit](https://github.com/IntegerLimit)]*
 - Update de_DE.lang *[commit by copyyy in [4334ef7](https://github.com/CleanroomMC/HadEnoughItems/commit/4334ef730ca57779d7e7c2c2bcda6c05f7cb7dc7)]*
-- Fix #86 Drawing Order Issues with Tooltips (requires latest forge) *[commit by [@mezz](https://github.com/mezz) in [c2ed0d2](https://github.com/CleanroomMC/HadEnoughItems/commit/c2ed0d22c18abf02eeab969e267bd26887cce03b)]*
-    *[Fixes issue #86 by @tttsaurus]*
+- Fix #86 Drawing Order Issues with Tooltips (requires latest forge) *[commit by [@mezz](https://github.com/mezz) in [c2ed0d2](https://github.com/CleanroomMC/HadEnoughItems/commit/c2ed0d22c18abf02eeab969e267bd26887cce03b), issue by [@tttsaurus](https://github.com/tttsaurus)]*
 - Improve item cheating config description *[commit by [@mezz](https://github.com/mezz) in [5a02270](https://github.com/CleanroomMC/HadEnoughItems/commit/5a02270a10c6b6a39c0292695dc9c11c82d5de83)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.16.2...v2.17.0
 
 ## v2.16.2 - 2016-01-12
 
-## Other
+### Other
 
-- Fix #106 Many Sub-Items not showing in Item List *[commit by [@mezz](https://github.com/mezz) in [e8cc21d](https://github.com/CleanroomMC/HadEnoughItems/commit/e8cc21d3b816d72ef2f95487153d463d0d5750ae)]*
-    *[Fixes issue #106 by @JustNikoth]*
+- Fix #106 Many Sub-Items not showing in Item List *[commit by [@mezz](https://github.com/mezz) in [e8cc21d](https://github.com/CleanroomMC/HadEnoughItems/commit/e8cc21d3b816d72ef2f95487153d463d0d5750ae), issue by [@JustNikoth](https://github.com/JustNikoth)]*
 - Clean up suppressed unchecked warnings from 1.8 *[commit by [@mezz](https://github.com/mezz) in [375c717](https://github.com/CleanroomMC/HadEnoughItems/commit/375c717c167515102fb1ddc8c87c9afedacefb5d)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.16.1...v2.16.2
 
 ## v2.16.1 - 2016-01-12
 
-## Other
+### Other
 
 - Preserve stack size when expanding item subtypes *[commit by [@mezz](https://github.com/mezz) in [db05925](https://github.com/CleanroomMC/HadEnoughItems/commit/db059250c2b5e841d9e750a59bc7604af880d555)]*
-- Fix #101 Damage bars are missing from items in the item list *[commit by [@mezz](https://github.com/mezz) in [af11ce7](https://github.com/CleanroomMC/HadEnoughItems/commit/af11ce7832713e537d7d004cb6e16eb92b183084)]*
-    *[Fixes issue #101 by @mahghuuuls]*
+- Fix #101 Damage bars are missing from items in the item list *[commit by [@mezz](https://github.com/mezz) in [af11ce7](https://github.com/CleanroomMC/HadEnoughItems/commit/af11ce7832713e537d7d004cb6e16eb92b183084), issue by [@mahghuuuls](https://github.com/mahghuuuls)]*
 - Avoid reloading when game stops *[commit by [@mezz](https://github.com/mezz) in [fc6c7be](https://github.com/CleanroomMC/HadEnoughItems/commit/fc6c7beab1c9b0d71a758c5121d34d5da81cc307)]*
 - Add more API warnings for NbtIgnoreList *[commit by [@mezz](https://github.com/mezz) in [d7985c1](https://github.com/CleanroomMC/HadEnoughItems/commit/d7985c19afb1f4415b6fbae083b8c97fa25ab7e6)]*
 - Cleanup and reduce log spam *[commit by [@mezz](https://github.com/mezz) in [60fea0a](https://github.com/CleanroomMC/HadEnoughItems/commit/60fea0a72ac5a7c2c7483159ef32ee92327476dd)]*
@@ -3994,7 +3912,7 @@
 
 ## v2.16.0 - 2016-01-11
 
-## Other
+### Other
 
 - Add a way to ignore specific NBT on specific items *[commit by [@mezz](https://github.com/mezz) in [03770c4](https://github.com/CleanroomMC/HadEnoughItems/commit/03770c43d0792a634a92b98d5e85e086b968ecc8)]*
 
@@ -4002,31 +3920,29 @@
 
 ## v2.15.3 - 2016-01-11
 
-## Other
+### Other
 
-- Fix #95 Item hover overlay is being rendered behind the items. *[commit by [@mezz](https://github.com/mezz) in [ff1b865](https://github.com/CleanroomMC/HadEnoughItems/commit/ff1b865c77026182f8f8dea2c72d2ec683db05fd)]*
-    *[Fixes issue #95 by @tttsaurus]*
-- Fix #83 Recipe & Use appearing when using vanilla's Creative Search Menu *[commit by [@mezz](https://github.com/mezz) in [444074d](https://github.com/CleanroomMC/HadEnoughItems/commit/444074da09aa0af494cf7227f5e5e0676ce76266)]*
-    *[Fixes issue #83 by @callumjo]*
+- Fix #95 Item hover overlay is being rendered behind the items. *[commit by [@mezz](https://github.com/mezz) in [ff1b865](https://github.com/CleanroomMC/HadEnoughItems/commit/ff1b865c77026182f8f8dea2c72d2ec683db05fd), issue by [@tttsaurus](https://github.com/tttsaurus)]*
+- Fix #83 Recipe & Use appearing when using vanilla's Creative Search Menu *[commit by [@mezz](https://github.com/mezz) in [444074d](https://github.com/CleanroomMC/HadEnoughItems/commit/444074da09aa0af494cf7227f5e5e0676ce76266), issue by [@callumjo](https://github.com/callumjo)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.15.1...v2.15.3
 
 ## v2.15.1 - 2016-01-09
 
-## Other
+### Other
 
-- Fix #98 crash when looking up recipe for empty fluid containers *[commit by [@mezz](https://github.com/mezz) in [fc72791](https://github.com/CleanroomMC/HadEnoughItems/commit/fc727911777707189ce2d09df52c774144fef817)]*
-    *[Fixes issue #98 by @akirapriva]*
+- Fix #98 crash when looking up recipe for empty fluid containers *[commit by [@mezz](https://github.com/mezz) in [fc72791](https://github.com/CleanroomMC/HadEnoughItems/commit/fc727911777707189ce2d09df52c774144fef817), issue by [@akirapriva](https://github.com/akirapriva)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.15.0...v2.15.1
 
 ## v2.15.0 - 2016-01-09
 
-## Other
+### Other
 
 - Fix rendering recipes that have textures with alpha *[commit by [@mezz](https://github.com/mezz) in [318e4dc](https://github.com/CleanroomMC/HadEnoughItems/commit/318e4dc17b0c27a0fc3f93dac41d77a2217e9087)]*
 - Fix broken version number *[commit by [@mezz](https://github.com/mezz) in [063b691](https://github.com/CleanroomMC/HadEnoughItems/commit/063b691523f2fd3cb4df39fc8d9dfea7b6c038ce)]*
 - Add tooltip callback for item and fluid recipe ingredients *[commit by [@mezz](https://github.com/mezz) in [ee849c1](https://github.com/CleanroomMC/HadEnoughItems/commit/ee849c10c7d5a6d753a4201a92bcba6895a97083)]*
+- Fix missing import *[commit by [@mezz](https://github.com/mezz) in [f0a0547](https://github.com/CleanroomMC/HadEnoughItems/commit/f0a0547695bb558cb4a4a51b5730a7594d94acda)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.14.0...v2.15.0
 
@@ -4035,19 +3951,16 @@
 > [!IMPORTANT]
 > This is a new major version (v1.x → v2.x).
 
-## Other
+### Other
 
 - Change Millibucket notation *[commit by [@wlhlm](https://github.com/wlhlm) in [cea07b4](https://github.com/CleanroomMC/HadEnoughItems/commit/cea07b4c68b17620d3820e6c0130ef33f8539fab)]*
 - Update German translation *[commit by [@wlhlm](https://github.com/wlhlm) in [c32c565](https://github.com/CleanroomMC/HadEnoughItems/commit/c32c5651217583256619fbf3e0bdc3c2cd7e4996)]*
 - Update ru_RU.lang *[commit by Anton in [e446ab5](https://github.com/CleanroomMC/HadEnoughItems/commit/e446ab50ec6f7ec38db09307b65ae29099685cf5)]*
 - Update Finnish translation *[commit by [@Juuxel](https://github.com/Juuxel) in [02d4ecb](https://github.com/CleanroomMC/HadEnoughItems/commit/02d4ecb8e448305abb01ffb56edf611c9beb1616)]*
-- Fix #85 Item list does not adapt to Potion effects when gui is open *[commit by [@mezz](https://github.com/mezz) in [d72d8b0](https://github.com/CleanroomMC/HadEnoughItems/commit/d72d8b01154b23ff86aa850fe3e8e2b9314c7d2c)]*
-    *[Fixes issue #85 by @Goldenlion5648]*
+- Fix #85 Item list does not adapt to Potion effects when gui is open *[commit by [@mezz](https://github.com/mezz) in [d72d8b0](https://github.com/CleanroomMC/HadEnoughItems/commit/d72d8b01154b23ff86aa850fe3e8e2b9314c7d2c), issue by [@Goldenlion5648](https://github.com/Goldenlion5648)]*
 - Fix missing import *[commit by [@mezz](https://github.com/mezz) in [ca173ee](https://github.com/CleanroomMC/HadEnoughItems/commit/ca173ee85b6381e9c7bcba348dc6b985bc22fd9a)]*
-- Fix missing import *[commit by [@mezz](https://github.com/mezz) in [f0a0547](https://github.com/CleanroomMC/HadEnoughItems/commit/f0a0547695bb558cb4a4a51b5730a7594d94acda)]*
 - Add method to reload JEI in the API *[commit by [@mezz](https://github.com/mezz) in [9dbac3f](https://github.com/CleanroomMC/HadEnoughItems/commit/9dbac3fefd2b20b26621ec0029c7056f602a467b)]*
-- Close #84 Add recipe tooltip method *[commit by [@mezz](https://github.com/mezz) in [60010da](https://github.com/CleanroomMC/HadEnoughItems/commit/60010dabfa1fd86e6bced4ba62475ed5236ac3f1)]*
-    *[Fixes issue #84 by @FlashyGuitar603]*
+- Close #84 Add recipe tooltip method *[commit by [@mezz](https://github.com/mezz) in [60010da](https://github.com/CleanroomMC/HadEnoughItems/commit/60010dabfa1fd86e6bced4ba62475ed5236ac3f1), issue by [@FlashyGuitar603](https://github.com/FlashyGuitar603)]*
 - Cleanup, remove deprecated API methods, match 1.8 and 1.8.9 versions #s *[commit by [@mezz](https://github.com/mezz) in [f949630](https://github.com/CleanroomMC/HadEnoughItems/commit/f949630c22e460dceadf5a67d34f8caae3e824fd)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.13.7...v2.14.0
@@ -4057,7 +3970,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [722311b](https://github.com/CleanroomMC/HadEnoughItems/commit/722311baa433fb0a9a600a747d4a4c5083b401e4)]*
 - Add better diagnostic message for broken recipes *[commit by [@mezz](https://github.com/mezz) in [9bbd8f4](https://github.com/CleanroomMC/HadEnoughItems/commit/9bbd8f4a4c835fca7c11c5e230e45dccbb0a7ff4)]*
@@ -4066,7 +3979,7 @@
 
 ## v2.13.7 - 2016-01-04
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [c5bdaeb](https://github.com/CleanroomMC/HadEnoughItems/commit/c5bdaebd36037599013179f3f9a388ff13db8420)]*
 - Add better diagnostic message for broken recipes *[commit by [@mezz](https://github.com/mezz) in [3a064a7](https://github.com/CleanroomMC/HadEnoughItems/commit/3a064a75097aec76879a9057e5a1b3e6344f3a87)]*
@@ -4079,37 +3992,57 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Fix item tooltips rendering under tanks *[commit by [@mezz](https://github.com/mezz) in [0c9cf02](https://github.com/CleanroomMC/HadEnoughItems/commit/0c9cf02d71a6f40ae8b22c568d7ca9a60774628d)]*
 - Add checks to help debug item errors *[commit by [@mezz](https://github.com/mezz) in [77cceb0](https://github.com/CleanroomMC/HadEnoughItems/commit/77cceb0b327d5019b89546d0f2cdbd169bc6723c)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.13.5...v1.13.6
 
+## v2.13.5 - 2016-01-02
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Fix cheat item command on server with very large NBT *[commit by [@mezz](https://github.com/mezz) in [73f929e](https://github.com/CleanroomMC/HadEnoughItems/commit/73f929e37efd67a62ea30e45f59b18e38d8dc25f)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.13.5...v2.13.5
+
 ## v1.13.5 - 2016-01-02
 
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Fix cheat item command on server with very large NBT *[commit by [@mezz](https://github.com/mezz) in [66e7dbb](https://github.com/CleanroomMC/HadEnoughItems/commit/66e7dbbaede82406faf01be68e5ac808dcf7e5ff)]*
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [e893498](https://github.com/CleanroomMC/HadEnoughItems/commit/e893498aeb549c837c2a71f7d925623cfa156e9e)]*
 - Fix a crash when opening GUI *[commit by [@mezz](https://github.com/mezz) in [bccabd9](https://github.com/CleanroomMC/HadEnoughItems/commit/bccabd9b0a78687c405adedbe41ad4ec8a25b68f)]*
-- Fix cheat item command on server with very large NBT *[commit by [@mezz](https://github.com/mezz) in [73f929e](https://github.com/CleanroomMC/HadEnoughItems/commit/73f929e37efd67a62ea30e45f59b18e38d8dc25f)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.13.4...v1.13.5
+
+## v2.13.4 - 2016-01-02
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Allow wildcard hiding of different-nbt items in edit mode *[commit by [@mezz](https://github.com/mezz) in [3cad74a](https://github.com/CleanroomMC/HadEnoughItems/commit/3cad74aa2704cd78d9ffd90d1c82768e2f0900ed)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.13.4...v2.13.4
 
 ## v1.13.4 - 2016-01-01
 
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Fix item list items overlapping search bar *[commit by [@mezz](https://github.com/mezz) in [463be23](https://github.com/CleanroomMC/HadEnoughItems/commit/463be23e1d781ce0d16f0f6f0486596fd80f40c3)]*
 - Allow wildcard hiding of different-nbt items in edit mode *[commit by [@mezz](https://github.com/mezz) in [0d5be82](https://github.com/CleanroomMC/HadEnoughItems/commit/0d5be829196031eb0fdfa064316dcdc6bb47441b)]*
-- Allow wildcard hiding of different-nbt items in edit mode *[commit by [@mezz](https://github.com/mezz) in [3cad74a](https://github.com/CleanroomMC/HadEnoughItems/commit/3cad74aa2704cd78d9ffd90d1c82768e2f0900ed)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.13.3...v1.13.4
 
@@ -4118,11 +4051,10 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Improve debugging and error messages *[commit by [@mezz](https://github.com/mezz) in [e3d0345](https://github.com/CleanroomMC/HadEnoughItems/commit/e3d0345a6c329494fdda0352aa09ffab3efbe7d6)]*
-- Close #79 Detect fluid from fluid block stacks *[commit by [@mezz](https://github.com/mezz) in [32dc9b9](https://github.com/CleanroomMC/HadEnoughItems/commit/32dc9b937242e9dcf57368fb359e0e7021818799)]*
-    *[Fixes issue #79 by @al-wei]*
+- Close #79 Detect fluid from fluid block stacks *[commit by [@mezz](https://github.com/mezz) in [32dc9b9](https://github.com/CleanroomMC/HadEnoughItems/commit/32dc9b937242e9dcf57368fb359e0e7021818799), issue by [@al-wei](https://github.com/al-wei)]*
 - #79 Fix up openGL blending *[commit by [@mezz](https://github.com/mezz) in [1682025](https://github.com/CleanroomMC/HadEnoughItems/commit/168202572e18cfad1824fb2960a02425261d9323)]*
 - #79 1 allow displaying fluids without capacity in the tooltip *[commit by [@mezz](https://github.com/mezz) in [0c47de7](https://github.com/CleanroomMC/HadEnoughItems/commit/0c47de784cc3288947dc90784b42eed76b0e17d2)]*
 - #79 2, 3, 5, fix tank overlays having the wrong color *[commit by [@mezz](https://github.com/mezz) in [b8dda26](https://github.com/CleanroomMC/HadEnoughItems/commit/b8dda26104ea0f3530d3fa296e904b1633569554)]*
@@ -4136,7 +4068,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Render tank overlays even if there is no fluid *[commit by [@mezz](https://github.com/mezz) in [2f43d72](https://github.com/CleanroomMC/HadEnoughItems/commit/2f43d72616d51cf7e2bd97ce113ed74cc2a5a577)]*
 - Fix non-square hovering highlights *[commit by [@mezz](https://github.com/mezz) in [c964459](https://github.com/CleanroomMC/HadEnoughItems/commit/c96445902c0c3d993015d3e4b7574e2fa6a47cb2)]*
@@ -4148,24 +4080,33 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Prevent crash when rendering fluids with no sprite *[commit by [@mezz](https://github.com/mezz) in [fd7033a](https://github.com/CleanroomMC/HadEnoughItems/commit/fd7033ad88d38d7adb1a2d821d89aaa13cbb69c9)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.13.0...v1.13.1
+
+## v2.13.0 - 2015-12-30
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Update for Minecraft 1.8.9 *[commit by [@mezz](https://github.com/mezz) in [b509f6c](https://github.com/CleanroomMC/HadEnoughItems/commit/b509f6cd291a979698c9e6913e0028308541c595)]*
+- Do not reload JEI when disconnecting from world/server *[commit by [@mezz](https://github.com/mezz) in [2254350](https://github.com/CleanroomMC/HadEnoughItems/commit/2254350947ff3bddbb0f7e506a0e7d703d34c938)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.13.0...v2.13.0
 
 ## v1.13.0 - 2015-12-30
 
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [5a4e808](https://github.com/CleanroomMC/HadEnoughItems/commit/5a4e808407cd1479e698a4dfd51bf3b99a9af1ca)]*
-- Update for Minecraft 1.8.9 *[commit by [@mezz](https://github.com/mezz) in [b509f6c](https://github.com/CleanroomMC/HadEnoughItems/commit/b509f6cd291a979698c9e6913e0028308541c595)]*
-- Do not reload JEI when disconnecting from world/server *[commit by [@mezz](https://github.com/mezz) in [2254350](https://github.com/CleanroomMC/HadEnoughItems/commit/2254350947ff3bddbb0f7e506a0e7d703d34c938)]*
-- Close #74 Disable Item List if the open GUI is too large *[commit by [@mezz](https://github.com/mezz) in [abce816](https://github.com/CleanroomMC/HadEnoughItems/commit/abce816eb41173ed279b002c5984b4eb5a6fd23d)]*
-    *[Fixes issue #74 by @Krutoy242]*
+- Close #74 Disable Item List if the open GUI is too large *[commit by [@mezz](https://github.com/mezz) in [abce816](https://github.com/CleanroomMC/HadEnoughItems/commit/abce816eb41173ed279b002c5984b4eb5a6fd23d), issue by [@Krutoy242](https://github.com/Krutoy242)]*
 - Add conveneince function for adding description to a single ItemStack *[commit by [@mezz](https://github.com/mezz) in [ec9c244](https://github.com/CleanroomMC/HadEnoughItems/commit/ec9c24492622a2b6ac89336d0c711c7b45e0daeb)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.12.0...v1.13.0
@@ -4175,17 +4116,14 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [1b409e4](https://github.com/CleanroomMC/HadEnoughItems/commit/1b409e4a4a432129c7e308f515cb28815a189a65)]*
-- Close #55 delete items from cheat mode (requires server) *[commit by [@mezz](https://github.com/mezz) in [532680a](https://github.com/CleanroomMC/HadEnoughItems/commit/532680a11281e4479ae72a75fdd54eaf3edf9340)]*
-    *[Fixes issue #55 by @Mysticpasta1]*
+- Close #55 delete items from cheat mode (requires server) *[commit by [@mezz](https://github.com/mezz) in [532680a](https://github.com/CleanroomMC/HadEnoughItems/commit/532680a11281e4479ae72a75fdd54eaf3edf9340), issue by [@Mysticpasta1](https://github.com/Mysticpasta1)]*
 - Improve search performance on crazy-huge packs *[commit by [@mezz](https://github.com/mezz) in [3a9b51a](https://github.com/CleanroomMC/HadEnoughItems/commit/3a9b51ade1cb2b4bb78a394e39875b54371874c8)]*
-- Close #61 Config option: Search for mod name without @ in front. *[commit by [@mezz](https://github.com/mezz) in [f484f09](https://github.com/CleanroomMC/HadEnoughItems/commit/f484f093fbb424791db6e26faf99cf6d8a51527b)]*
-    *[Fixes issue #61 by @ArnauGames]*
+- Close #61 Config option: Search for mod name without @ in front. *[commit by [@mezz](https://github.com/mezz) in [f484f09](https://github.com/CleanroomMC/HadEnoughItems/commit/f484f093fbb424791db6e26faf99cf6d8a51527b), issue by [@ArnauGames](https://github.com/ArnauGames)]*
 - Allow multiple searches by using | character *[commit by [@mezz](https://github.com/mezz) in [ce65804](https://github.com/CleanroomMC/HadEnoughItems/commit/ce658044198c11d361989c07d102ed9847417dc4)]*
-- Fix #53 Recipe Gui Title goes black when Thaumcraft Arcane Bore is shown *[commit by [@mezz](https://github.com/mezz) in [2f543ad](https://github.com/CleanroomMC/HadEnoughItems/commit/2f543ad21bc4743c27380511fc7bdba9f5ff1f23)]*
-    *[Fixes issue #53 by @xJon]*
+- Fix #53 Recipe Gui Title goes black when Thaumcraft Arcane Bore is shown *[commit by [@mezz](https://github.com/mezz) in [2f543ad](https://github.com/CleanroomMC/HadEnoughItems/commit/2f543ad21bc4743c27380511fc7bdba9f5ff1f23), issue by [@xJon](https://github.com/xJon)]*
 - Update README *[commit by [@mezz](https://github.com/mezz) in [0212412](https://github.com/CleanroomMC/HadEnoughItems/commit/0212412576d1b68515f9c60b4f16ee8a2c9386b1)]*
 - Update German translation *[commit by [@wlhlm](https://github.com/wlhlm) in [e67f62f](https://github.com/CleanroomMC/HadEnoughItems/commit/e67f62fca3ce25cc66c18eba863d89a06b65de16)]*
 
@@ -4196,7 +4134,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Fix rendering for some ISmartItemModels *[commit by [@mezz](https://github.com/mezz) in [7b3e854](https://github.com/CleanroomMC/HadEnoughItems/commit/7b3e85432724561ffce8c4bb5acac8752e3514e1)]*
 - Handle /give for items with very long dataTags *[commit by [@mezz](https://github.com/mezz) in [432f1eb](https://github.com/CleanroomMC/HadEnoughItems/commit/432f1eb4ba5cc1cbd78a39ba038987d478ea65fd)]*
@@ -4208,20 +4146,30 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Fix rendering of ISmartItemModel items *[commit by [@mezz](https://github.com/mezz) in [579107c](https://github.com/CleanroomMC/HadEnoughItems/commit/579107c352d3d02bb8cf8c8a336844c1c0669cdb)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.11.1...v1.11.2
 
+## v2.11.1 - 2015-12-20
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Merge v1.11.0 *[commit by [@mezz](https://github.com/mezz) in [89e075c](https://github.com/CleanroomMC/HadEnoughItems/commit/89e075c7605abb31bdf1b4499d040ff27c2c407c)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.11.1...v2.11.1
+
 ## v1.11.1 - 2015-12-20
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [04253d7](https://github.com/CleanroomMC/HadEnoughItems/commit/04253d7d48fadd8acd7f31f8771ec40812a6eb15)]*
 - Find more sub-items *[commit by [@mezz](https://github.com/mezz) in [1488e10](https://github.com/CleanroomMC/HadEnoughItems/commit/1488e104776fe4b593c7c09e278778e274a937f2)]*
 - Cleanup *[commit by [@mezz](https://github.com/mezz) in [fb42edc](https://github.com/CleanroomMC/HadEnoughItems/commit/fb42edca44f85fda2291da6e19648d502c7ba436)]*
-- Merge v1.11.0 *[commit by [@mezz](https://github.com/mezz) in [89e075c](https://github.com/CleanroomMC/HadEnoughItems/commit/89e075c7605abb31bdf1b4499d040ff27c2c407c)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.11.0...v1.11.1
 
@@ -4230,7 +4178,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Bug Fix
+### Bug Fix
 
 - Fix build *[commit by [@mezz](https://github.com/mezz) in [f8db48c](https://github.com/CleanroomMC/HadEnoughItems/commit/f8db48ca2b4d061ce4a5c6b416451d3126f64e03)]*
 
@@ -4238,10 +4186,9 @@
 
 ## v2.11.0 - 2015-12-20
 
-## Other
+### Other
 
-- Close #70 Allow custom container logic when "+" button is pressed *[commit by [@mezz](https://github.com/mezz) in [35f5aa3](https://github.com/CleanroomMC/HadEnoughItems/commit/35f5aa3d33ca6644134f3f4c15428650f6da1951)]*
-    *[Fixes issue #70 by @yum13241]*
+- Close #70 Allow custom container logic when "+" button is pressed *[commit by [@mezz](https://github.com/mezz) in [35f5aa3](https://github.com/CleanroomMC/HadEnoughItems/commit/35f5aa3d33ca6644134f3f4c15428650f6da1951), issue by [@yum13241](https://github.com/yum13241)]*
 - Fix recipe transfer *[commit by [@mezz](https://github.com/mezz) in [d50d8b4](https://github.com/CleanroomMC/HadEnoughItems/commit/d50d8b4256f4d93838a50bf81692ebc4f43f5539)]*
 - Cleanup *[commit by [@mezz](https://github.com/mezz) in [33cf86b](https://github.com/CleanroomMC/HadEnoughItems/commit/33cf86bbbd9b933d67bfc022a6168c12d2ab61ab)]*
 
@@ -4252,7 +4199,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Cleanup *[commit by [@mezz](https://github.com/mezz) in [9c4453a](https://github.com/CleanroomMC/HadEnoughItems/commit/9c4453a97ce99a809422713c6dc1b9729290e3ca)]*
 - Fix edit-mode rendering *[commit by [@mezz](https://github.com/mezz) in [9ce0e45](https://github.com/CleanroomMC/HadEnoughItems/commit/9ce0e45eb9e2f1329ff27acca3775b2d03dfb289)]*
@@ -4268,10 +4215,11 @@
 > [!IMPORTANT]
 > This is a new major version (v1.x → v2.x).
 
-## Other
+### Other
 
 - Fix command sender name *[commit by [@mezz](https://github.com/mezz) in [e2b5b8f](https://github.com/CleanroomMC/HadEnoughItems/commit/e2b5b8fc1119864db1382cc0cb10c4e88c0fd4f6)]*
 - Add some fluid tanks in debug mode *[commit by [@mezz](https://github.com/mezz) in [44b549f](https://github.com/CleanroomMC/HadEnoughItems/commit/44b549f0ac1ef813222f9a0e63b0b30873a78fd2)]*
+- Update Forge *[commit by [@mezz](https://github.com/mezz) in [7c46ecb](https://github.com/CleanroomMC/HadEnoughItems/commit/7c46ecbbd21c0052250952e2a8ec1202bda7bde8)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.9.0...v2.9.0
 
@@ -4280,19 +4228,16 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version for first Release *[commit by [@mezz](https://github.com/mezz) in [a7359b6](https://github.com/CleanroomMC/HadEnoughItems/commit/a7359b6da3a40a4e920bda91a57a2554974f78b9)]*
-- Close #62 Add "description pages" for items *[commit by [@mezz](https://github.com/mezz) in [e692c4b](https://github.com/CleanroomMC/HadEnoughItems/commit/e692c4bf554ed7f90a5f15f3bbd536a74f6b3260)]*
-    *[Fixes issue #62 by @Atricos]*
+- Close #62 Add "description pages" for items *[commit by [@mezz](https://github.com/mezz) in [e692c4b](https://github.com/CleanroomMC/HadEnoughItems/commit/e692c4bf554ed7f90a5f15f3bbd536a74f6b3260), issue by [@Atricos](https://github.com/Atricos)]*
 - Remove unused tooltipModName translation keys *[commit by [@mezz](https://github.com/mezz) in [9c0ab6c](https://github.com/CleanroomMC/HadEnoughItems/commit/9c0ab6c700e27ed72e17cbcadf89ad1a5c85f943)]*
 - Cleanup *[commit by [@mezz](https://github.com/mezz) in [8b5ef46](https://github.com/CleanroomMC/HadEnoughItems/commit/8b5ef468433c22483aad471f12e74fed831b1f56)]*
-- Close #57 Add fluid rendering and fluid searching *[commit by [@mezz](https://github.com/mezz) in [84ce494](https://github.com/CleanroomMC/HadEnoughItems/commit/84ce494d23cbaa2d8862895006e4f4991a12c01a)]*
-    *[Fixes issue #57 by @embeddedt]*
+- Close #57 Add fluid rendering and fluid searching *[commit by [@mezz](https://github.com/mezz) in [84ce494](https://github.com/CleanroomMC/HadEnoughItems/commit/84ce494d23cbaa2d8862895006e4f4991a12c01a), issue by [@embeddedt](https://github.com/embeddedt)]*
 - Extend German translation *[commit by [@wlhlm](https://github.com/wlhlm) in [9433725](https://github.com/CleanroomMC/HadEnoughItems/commit/9433725dcdd209dc2e399474c14e447db63fcfff)]*
-- Update Forge *[commit by [@mezz](https://github.com/mezz) in [7c46ecb](https://github.com/CleanroomMC/HadEnoughItems/commit/7c46ecbbd21c0052250952e2a8ec1202bda7bde8)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@wlhlm](https://github.com/wlhlm) made their first contribution!**
 
@@ -4303,7 +4248,7 @@
 > [!IMPORTANT]
 > This is a new major version (v1.x → v2.x).
 
-## Other
+### Other
 
 - Fix rendering for 1.8.8 *[commit by [@mezz](https://github.com/mezz) in [53c551b](https://github.com/CleanroomMC/HadEnoughItems/commit/53c551b3b292395a4433b077c21f791d39e01157)]*
 
@@ -4314,13 +4259,11 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [a7ec626](https://github.com/CleanroomMC/HadEnoughItems/commit/a7ec626027e3aea6db80e315dd08d39fde03dc61)]*
-- Fix #66 NPE on world reload *[commit by [@mezz](https://github.com/mezz) in [4e0024e](https://github.com/CleanroomMC/HadEnoughItems/commit/4e0024eb1f60e207c939535378ca5202a1710e4a)]*
-    *[Fixes issue #66 by @ChromaPIE]*
-- Close #64 keep search history (use up and down keys) *[commit by [@mezz](https://github.com/mezz) in [4921de8](https://github.com/CleanroomMC/HadEnoughItems/commit/4921de82898fcd0ec9c5bc5cd8da4410338b8b0a)]*
-    *[Fixes issue #64 by @OnlySole-IN]*
+- Fix #66 NPE on world reload *[commit by [@mezz](https://github.com/mezz) in [4e0024e](https://github.com/CleanroomMC/HadEnoughItems/commit/4e0024eb1f60e207c939535378ca5202a1710e4a), issue by [@ChromaPIE](https://github.com/ChromaPIE)]*
+- Close #64 keep search history (use up and down keys) *[commit by [@mezz](https://github.com/mezz) in [4921de8](https://github.com/CleanroomMC/HadEnoughItems/commit/4921de82898fcd0ec9c5bc5cd8da4410338b8b0a), issue by [@OnlySole-IN](https://github.com/OnlySole-IN)]*
 - Experiment with faster item list rendering *[commit by [@mezz](https://github.com/mezz) in [e40c461](https://github.com/CleanroomMC/HadEnoughItems/commit/e40c461556702a55d20e0a709c998677efdc4d6d)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.8.2...v1.8.3
@@ -4330,7 +4273,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [adc7961](https://github.com/CleanroomMC/HadEnoughItems/commit/adc79615028573309f8118ccdd6dc95d0ded6fbb)]*
 - Close recipe GUI when config changes *[commit by [@mezz](https://github.com/mezz) in [9b9ab84](https://github.com/CleanroomMC/HadEnoughItems/commit/9b9ab84cc3fd2d8a4ddc5d7b101f3415102c45a7)]*
@@ -4343,7 +4286,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [6fa582a](https://github.com/CleanroomMC/HadEnoughItems/commit/6fa582af1825881ab96d51969ea81160064ffeba)]*
 - Make compatible with Java 7 *[commit by [@mezz](https://github.com/mezz) in [e80b360](https://github.com/CleanroomMC/HadEnoughItems/commit/e80b360983ab42fa567dad6af816dc9f78f47cea)]*
@@ -4355,15 +4298,14 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Fix JEI blocking backspace in creative tab *[commit by [@mezz](https://github.com/mezz) in [d0056e3](https://github.com/CleanroomMC/HadEnoughItems/commit/d0056e3d7caaef7dfffe52200545f71e6f7c3dac)]*
 - Make "hide missing item models" a config option instead of always on *[commit by [@mezz](https://github.com/mezz) in [47c06c4](https://github.com/CleanroomMC/HadEnoughItems/commit/47c06c4d2d17ddfa37002469eec7a5af2a901424)]*
 - Add enchanted books *[commit by [@mezz](https://github.com/mezz) in [81b4a15](https://github.com/CleanroomMC/HadEnoughItems/commit/81b4a15544542abf0e95f3ed0fef0f10c31901d1)]*
 - Reload stuff when the config changes *[commit by [@mezz](https://github.com/mezz) in [9617178](https://github.com/CleanroomMC/HadEnoughItems/commit/961717898982e5ff9d6a8dd688efc1d5487229db)]*
 - Improve FPS in the item list *[commit by [@mezz](https://github.com/mezz) in [45a66fd](https://github.com/CleanroomMC/HadEnoughItems/commit/45a66fd76071b724d91071e8f34107beca06ffbd)]*
-- Close #59 Add recipe animations *[commit by [@mezz](https://github.com/mezz) in [3b8dfdc](https://github.com/CleanroomMC/HadEnoughItems/commit/3b8dfdc9a6c7a26bd02ab666e0f65410c13419db)]*
-    *[Fixes issue #59 by @xJon]*
+- Close #59 Add recipe animations *[commit by [@mezz](https://github.com/mezz) in [3b8dfdc](https://github.com/CleanroomMC/HadEnoughItems/commit/3b8dfdc9a6c7a26bd02ab666e0f65410c13419db), issue by [@xJon](https://github.com/xJon)]*
 - Fix fuel recipe transfer helper *[commit by [@mezz](https://github.com/mezz) in [129d1d2](https://github.com/CleanroomMC/HadEnoughItems/commit/129d1d2a955a0bb5cd859687bc09434a2a55a6d6)]*
 - Make code more similar between 1.8 and 1.8.8 versions *[commit by [@mezz](https://github.com/mezz) in [9cff918](https://github.com/CleanroomMC/HadEnoughItems/commit/9cff918e52f828b4120e4284787534468bbb77e4)]*
 
@@ -4374,7 +4316,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [b320979](https://github.com/CleanroomMC/HadEnoughItems/commit/b32097937960d1b7bba227a00870ff975ce55c4d)]*
 - Remove mod name tooltip. *[commit by [@mezz](https://github.com/mezz) in [a1b1baf](https://github.com/CleanroomMC/HadEnoughItems/commit/a1b1bafbd0b9642cab6d6d7592f6e7fba306372d)]*
@@ -4389,7 +4331,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [fa4c1cc](https://github.com/CleanroomMC/HadEnoughItems/commit/fa4c1cc0e919c1b0b837f7a38f4b07d5e0bc2009)]*
 - Highlight missing items when hovering over the recipe transfer button *[commit by [@mezz](https://github.com/mezz) in [dc3def9](https://github.com/CleanroomMC/HadEnoughItems/commit/dc3def97ef6b784f482ef1a3fc6506d67391c3be)]*
@@ -4399,12 +4341,23 @@
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.6.0...v1.7.0
 
+## v2.6.0 - 2015-12-10
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Add config button to GUI, improve config, improve localization fallback *[commit by [@mezz](https://github.com/mezz) in [d51ac02](https://github.com/CleanroomMC/HadEnoughItems/commit/d51ac02db9433b7cb7c929a9f93fc6a3bf74a275)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.6.0...v2.6.0
+
 ## v1.6.0 - 2015-12-10
 
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Only allow wildcard blacklising for items with subitems (no point to) *[commit by [@mezz](https://github.com/mezz) in [7120c55](https://github.com/CleanroomMC/HadEnoughItems/commit/7120c5508f0f020e2fdeb58fbf569948d3d6d42d)]*
 - Localize the new tooltips, limit tooltip line width *[commit by [@mezz](https://github.com/mezz) in [9de7b22](https://github.com/CleanroomMC/HadEnoughItems/commit/9de7b2276a5166258593ffe22c8a6b936ce95bca)]*
@@ -4415,27 +4368,36 @@
 - Add config button to GUI, improve config, improve localization fallback *[commit by [@mezz](https://github.com/mezz) in [3bded01](https://github.com/CleanroomMC/HadEnoughItems/commit/3bded014e1e4c25ea3d8ee7af8b956b194396940)]*
 - Update zh_CN.lang *[commit by [@3TUSK](https://github.com/3TUSK) in [6531633](https://github.com/CleanroomMC/HadEnoughItems/commit/65316338e808e431f3a12b0dce027e2a9467f3cf)]*
 - Remove misc forge MDK txt files *[commit by [@mezz](https://github.com/mezz) in [269c73f](https://github.com/CleanroomMC/HadEnoughItems/commit/269c73f34f849b97c721773d53a97724a902ba3c)]*
-- Add config button to GUI, improve config, improve localization fallback *[commit by [@mezz](https://github.com/mezz) in [d51ac02](https://github.com/CleanroomMC/HadEnoughItems/commit/d51ac02db9433b7cb7c929a9f93fc6a3bf74a275)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@3TUSK](https://github.com/3TUSK) made their first contribution!**
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.5.0...v1.6.0
+
+## v2.5.0 - 2015-12-09
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Update forge *[commit by [@mezz](https://github.com/mezz) in [0b0e13d](https://github.com/CleanroomMC/HadEnoughItems/commit/0b0e13d891576b4a0d73b48fb57fcf0f0cefe01f)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.5.0...v2.5.0
 
 ## v1.5.0 - 2015-12-09
 
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [b0474ec](https://github.com/CleanroomMC/HadEnoughItems/commit/b0474ec0427c5a6afee8ccc8e89c38d9cdb84ff0)]*
 - Save recipe viewing history, go back with backspace *[commit by [@mezz](https://github.com/mezz) in [7e4eabf](https://github.com/CleanroomMC/HadEnoughItems/commit/7e4eabf8c220c294942bbbda8da5cf4a9f850842)]*
 - Make "all recipes" click area smaller *[commit by [@mezz](https://github.com/mezz) in [7ddebe7](https://github.com/CleanroomMC/HadEnoughItems/commit/7ddebe753e3005c25719607a5253fc4b00cbe586)]*
 - Center the item stack list in the available space next to the gui *[commit by [@mezz](https://github.com/mezz) in [e7dec50](https://github.com/CleanroomMC/HadEnoughItems/commit/e7dec50621da79d4b93ee47487513159276cf55a)]*
 - Fix bottom row of items is hidden when item page is slightly past full *[commit by [@mezz](https://github.com/mezz) in [7250547](https://github.com/CleanroomMC/HadEnoughItems/commit/7250547e056dc4ed7ed12f5288b0c32bbfb2d10d)]*
-- Update forge *[commit by [@mezz](https://github.com/mezz) in [0b0e13d](https://github.com/CleanroomMC/HadEnoughItems/commit/0b0e13d891576b4a0d73b48fb57fcf0f0cefe01f)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.4.0...v1.5.0
 
@@ -4444,7 +4406,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [bc9c1bd](https://github.com/CleanroomMC/HadEnoughItems/commit/bc9c1bd6be66f9d563b5b4f78820fe4642017341)]*
 - Set focused item from a rotation based on request type (input/output) *[commit by [@mezz](https://github.com/mezz) in [631cb26](https://github.com/CleanroomMC/HadEnoughItems/commit/631cb262ce80450720e6f509833a89a8f0796dca)]*
@@ -4456,7 +4418,7 @@
 - Add support for Version Checker ( 1.8 or 1.8.8 ) *[commit by [@AlgorithmX2](https://github.com/AlgorithmX2) in [08881c8](https://github.com/CleanroomMC/HadEnoughItems/commit/08881c85527eea72602f4f5e8ccf972e67210bae)]*
 - Fix a bug in handling oreDict recipes *[commit by [@mezz](https://github.com/mezz) in [dd25cd0](https://github.com/CleanroomMC/HadEnoughItems/commit/dd25cd06659fc392a439fd9c7d673b04ea3707d9)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@AlgorithmX2](https://github.com/AlgorithmX2) made their first contribution!**
 
@@ -4467,7 +4429,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [a6d8100](https://github.com/CleanroomMC/HadEnoughItems/commit/a6d81000ce3f9fec9680a126c9f76da7d5ff31af)]*
 - Fix NPE when resetting item filter cache *[commit by [@mezz](https://github.com/mezz) in [6737da7](https://github.com/CleanroomMC/HadEnoughItems/commit/6737da7e67d328a88e128dfaa0968282db895bf8)]*
@@ -4475,8 +4437,7 @@
 - Reset item filter cache when the item blacklist changes *[commit by [@mezz](https://github.com/mezz) in [164e7c8](https://github.com/CleanroomMC/HadEnoughItems/commit/164e7c8ce04c876b5da6220d055d0614614d0f7e)]*
 - Add NBT ignore-list to the API *[commit by [@mezz](https://github.com/mezz) in [6628424](https://github.com/CleanroomMC/HadEnoughItems/commit/662842498f453341dc768770a73c67f69b9a75e9)]*
 - Add a way to ignore classes of unhandled recipes *[commit by [@mezz](https://github.com/mezz) in [900b144](https://github.com/CleanroomMC/HadEnoughItems/commit/900b144273c2b917c157ebd858e4abed7720ce9a)]*
-- Fix #52 tooltip errors on bukkit/spigot *[commit by [@mezz](https://github.com/mezz) in [09a50ba](https://github.com/CleanroomMC/HadEnoughItems/commit/09a50ba46733b02c96697594c9b79cf6bfc48c51)]*
-    *[Fixes issue #52 by @RuiXuqi]*
+- Fix #52 tooltip errors on bukkit/spigot *[commit by [@mezz](https://github.com/mezz) in [09a50ba](https://github.com/CleanroomMC/HadEnoughItems/commit/09a50ba46733b02c96697594c9b79cf6bfc48c51), issue by [@RuiXuqi](https://github.com/RuiXuqi)]*
 - Add getItemListForModId(String modId) to IItemRegistry *[commit by [@mezz](https://github.com/mezz) in [5d80896](https://github.com/CleanroomMC/HadEnoughItems/commit/5d8089691da1be70e9e3535eb7c79d40fec5b7c8)]*
 - Fire RecipesGuiInitEvent instead of firing a duplicate GuiInitEvent *[commit by [@mezz](https://github.com/mezz) in [069c623](https://github.com/CleanroomMC/HadEnoughItems/commit/069c623b809d829c41d4729e472bb2ae7e323b7b)]*
 - Allow removing items from the blacklist *[commit by [@mezz](https://github.com/mezz) in [5c794c1](https://github.com/CleanroomMC/HadEnoughItems/commit/5c794c1801cf996b7d8ebc434de56219e6f163d4)]*
@@ -4487,8 +4448,7 @@
 - Make server-side API useless instead of crashing *[commit by [@mezz](https://github.com/mezz) in [9a25340](https://github.com/CleanroomMC/HadEnoughItems/commit/9a2534030a941735055d76bfc6daa6297f71f58b)]*
 - Allow adding new recipes while the game is running *[commit by [@mezz](https://github.com/mezz) in [f0c123e](https://github.com/CleanroomMC/HadEnoughItems/commit/f0c123ec3db520b94d0f1efaa498c02d91260799)]*
 - Update license date *[commit by [@mezz](https://github.com/mezz) in [570c31c](https://github.com/CleanroomMC/HadEnoughItems/commit/570c31c13dd4ff6deafc46f3b2af0e6ccbc05486)]*
-- Fix #50 Remove permissions check and rely on /give behavior *[commit by [@mezz](https://github.com/mezz) in [9afbfd4](https://github.com/CleanroomMC/HadEnoughItems/commit/9afbfd4d62d74f5937d40b31f1d2d336e41159b0)]*
-    *[Fixes issue #50 by @Shazuli]*
+- Fix #50 Remove permissions check and rely on /give behavior *[commit by [@mezz](https://github.com/mezz) in [9afbfd4](https://github.com/CleanroomMC/HadEnoughItems/commit/9afbfd4d62d74f5937d40b31f1d2d336e41159b0), issue by [@Shazuli](https://github.com/Shazuli)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.3.0...v1.3.1
 
@@ -4497,7 +4457,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - #49 Defend against NPE on Spigot/Bukkit servers *[commit by [@mezz](https://github.com/mezz) in [2dbed52](https://github.com/CleanroomMC/HadEnoughItems/commit/2dbed523a6c209019ab113ef521beca537a6e094)]*
 - Fix multiple mod names in tooltip after relogging *[commit by [@mezz](https://github.com/mezz) in [8327abc](https://github.com/CleanroomMC/HadEnoughItems/commit/8327abcf86ba66ea42cffc734f75037cf2d601bc)]*
@@ -4511,18 +4471,28 @@
 - Fix mod version *[commit by [@mezz](https://github.com/mezz) in [fece2d2](https://github.com/CleanroomMC/HadEnoughItems/commit/fece2d2b1be3ac08ffe4400e81c018f2a4c78a86)]*
 - Spread out the potion layout more *[commit by [@mezz](https://github.com/mezz) in [fbb21d2](https://github.com/CleanroomMC/HadEnoughItems/commit/fbb21d2d6f221c8602814fbfd528d111e352b1d8)]*
 - Remove warning about not handling VanillaBrewingRecipe *[commit by [@mezz](https://github.com/mezz) in [8fd2b0d](https://github.com/CleanroomMC/HadEnoughItems/commit/8fd2b0d33295f105fe22af86c03379d16d884a40)]*
-- Fix #48 Clicks are not blocked from underlying GUI *[commit by [@mezz](https://github.com/mezz) in [0379169](https://github.com/CleanroomMC/HadEnoughItems/commit/037916902cafe6863154b6916e2844670d91b262)]*
-    *[Fixes issue #48 by @SRabbelier]*
+- Fix #48 Clicks are not blocked from underlying GUI *[commit by [@mezz](https://github.com/mezz) in [0379169](https://github.com/CleanroomMC/HadEnoughItems/commit/037916902cafe6863154b6916e2844670d91b262), issue by [@SRabbelier](https://github.com/SRabbelier)]*
 - Use getCanonicalName instead of magic string *[commit by [@mezz](https://github.com/mezz) in [b7c2c9b](https://github.com/CleanroomMC/HadEnoughItems/commit/b7c2c9b321b6a42b12e64f529ce98f55df840f3e)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.2.0...v1.3.0
+
+## v2.2.0 - 2015-12-04
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Only close item overlay when the GUI is actually closed *[commit by [@tterrag1098](https://github.com/tterrag1098) in [ec1fd2a](https://github.com/CleanroomMC/HadEnoughItems/commit/ec1fd2a249a0a427980b39718f069d8dcc2f8e8e)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.2.0...v2.2.0
 
 ## v1.2.0 - 2015-12-04
 
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [bc84de8](https://github.com/CleanroomMC/HadEnoughItems/commit/bc84de8a0d422b2ca8c88840d81ee8a9d8488290)]*
 - Fix crash in 1.8 when cheating items *[commit by [@mezz](https://github.com/mezz) in [36ba587](https://github.com/CleanroomMC/HadEnoughItems/commit/36ba587e3a8f244fb1a38de4882ab927162a2fc9)]*
@@ -4531,17 +4501,13 @@
 - Update ru_RU.lang *[commit by Anton in [c1eb166](https://github.com/CleanroomMC/HadEnoughItems/commit/c1eb166dad1ec7d3a1ca092862c8adca2d06a93f)]*
 - Move fuel "burn time" string down, to vertically center it more *[commit by [@mezz](https://github.com/mezz) in [e290999](https://github.com/CleanroomMC/HadEnoughItems/commit/e290999da916951eef72824c41402fa40ecc8862)]*
 - Ctrl-F focuses search bar *[commit by [@mezz](https://github.com/mezz) in [0a9f2cf](https://github.com/CleanroomMC/HadEnoughItems/commit/0a9f2cf452ae286c949988ebc1a623aa38c76cd4)]*
-- Fix #46 Require Control to be pressed to toggle item list overlay *[commit by [@mezz](https://github.com/mezz) in [653152b](https://github.com/CleanroomMC/HadEnoughItems/commit/653152b6dacfa962b34986aca56f6eb732ed6644)]*
-    *[Fixes issue #46 by @Xetaxheb]*
+- Fix #46 Require Control to be pressed to toggle item list overlay *[commit by [@mezz](https://github.com/mezz) in [653152b](https://github.com/CleanroomMC/HadEnoughItems/commit/653152b6dacfa962b34986aca56f6eb732ed6644), issue by [@Xetaxheb](https://github.com/Xetaxheb)]*
 - Only close item overlay when the GUI is actually closed *[commit by [@tterrag1098](https://github.com/tterrag1098) in [1b63ad2](https://github.com/CleanroomMC/HadEnoughItems/commit/1b63ad23305d33818284bebe1e92d8f7c7e26529)]*
 - Fix config defaults becoming too big when using blacklist *[commit by [@mezz](https://github.com/mezz) in [2c0b507](https://github.com/CleanroomMC/HadEnoughItems/commit/2c0b507373b1775a02ac382d84e9fd2aab088c9e)]*
-- Only close item overlay when the GUI is actually closed *[commit by [@tterrag1098](https://github.com/tterrag1098) in [ec1fd2a](https://github.com/CleanroomMC/HadEnoughItems/commit/ec1fd2a249a0a427980b39718f069d8dcc2f8e8e)]*
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [7bd8f24](https://github.com/CleanroomMC/HadEnoughItems/commit/7bd8f24147821c7474cf13e32e8d9b691a4eebda)]*
-- Close #2 Easily hide items/blocks from JEI (Edit Mode, API, and config) *[commit by [@mezz](https://github.com/mezz) in [9bc99d8](https://github.com/CleanroomMC/HadEnoughItems/commit/9bc99d8efd8d2b551023edd30554746064598ea3)]*
-    *[Fixes issue #2 by @Krutoy242]*
+- Close #2 Easily hide items/blocks from JEI (Edit Mode, API, and config) *[commit by [@mezz](https://github.com/mezz) in [9bc99d8](https://github.com/CleanroomMC/HadEnoughItems/commit/9bc99d8efd8d2b551023edd30554746064598ea3), issue by [@Krutoy242](https://github.com/Krutoy242)]*
 - Improve config name  for "Add Mod Name to Tooltip" option *[commit by [@mezz](https://github.com/mezz) in [3518fc6](https://github.com/CleanroomMC/HadEnoughItems/commit/3518fc60d15aed7cc31f0c6e3bf9b55ebce44dec)]*
-- Close #44 click recipe category title to view all recipes *[commit by [@mezz](https://github.com/mezz) in [9b5b6f8](https://github.com/CleanroomMC/HadEnoughItems/commit/9b5b6f89864ce72577953926c7f2f8c3e69af1fb)]*
-    *[Fixes issue #44 by @Lonelyxiya]*
+- Close #44 click recipe category title to view all recipes *[commit by [@mezz](https://github.com/mezz) in [9b5b6f8](https://github.com/CleanroomMC/HadEnoughItems/commit/9b5b6f89864ce72577953926c7f2f8c3e69af1fb), issue by [@Lonelyxiya](https://github.com/Lonelyxiya)]*
 - Split furnace recipes into fuel and smelting *[commit by [@mezz](https://github.com/mezz) in [7d7d361](https://github.com/CleanroomMC/HadEnoughItems/commit/7d7d361e83e664973b0cca29cf043bce3ebd3683)]*
 - Improve the look of fuel recipes, add padding ability to backgrounds *[commit by [@mezz](https://github.com/mezz) in [5ab20d3](https://github.com/CleanroomMC/HadEnoughItems/commit/5ab20d3e3305851fefcb50605c92c7a9f5579c7d)]*
 
@@ -4552,7 +4518,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [009e2f7](https://github.com/CleanroomMC/HadEnoughItems/commit/009e2f76c63d966612200b43c4f507e3151400d9)]*
 - Fix missing items in item list *[commit by [@mezz](https://github.com/mezz) in [fa24a67](https://github.com/CleanroomMC/HadEnoughItems/commit/fa24a670d3926e3d82e32f1433daedbe0b25ca00)]*
@@ -4561,36 +4527,55 @@
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.1.1...v1.1.2
 
+## v2.1.1 - 2015-12-02
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Add a configurable NBT key blacklist *[commit by [@mezz](https://github.com/mezz) in [6490ca8](https://github.com/CleanroomMC/HadEnoughItems/commit/6490ca8adcbfca738d3d62b657e8e8700ffc7edd)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.1.1...v2.1.1
+
 ## v1.1.1 - 2015-12-02
 
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [e65b23c](https://github.com/CleanroomMC/HadEnoughItems/commit/e65b23c07f73c3a8fb132e2f496d12aabec21c7e)]*
 - Add a configurable NBT key blacklist *[commit by [@mezz](https://github.com/mezz) in [86943ce](https://github.com/CleanroomMC/HadEnoughItems/commit/86943ce1754a01b98ebae2164e3588e6e0ee550b)]*
-- Add a configurable NBT key blacklist *[commit by [@mezz](https://github.com/mezz) in [6490ca8](https://github.com/CleanroomMC/HadEnoughItems/commit/6490ca8adcbfca738d3d62b657e8e8700ffc7edd)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.1.0...v1.1.1
+
+## v2.1.0 - 2015-12-02
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Update to latest Forge *[commit by [@mezz](https://github.com/mezz) in [0c4592f](https://github.com/CleanroomMC/HadEnoughItems/commit/0c4592fed0856badfcbcd02e6f52117d6b6ae734)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.1.0...v2.1.0
 
 ## v1.1.0 - 2015-12-02
 
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [93e4a96](https://github.com/CleanroomMC/HadEnoughItems/commit/93e4a9604e691f62358c09df18d14a5f1af73c24)]*
 - Fix client crash *[commit by [@mezz](https://github.com/mezz) in [28e075a](https://github.com/CleanroomMC/HadEnoughItems/commit/28e075a00db8652cc3932c0e89c5afbe58a696ec)]*
-- Fix #4 Fix #43 Add support for recipe transfer-to-crafting-area feature *[commit by [@mezz](https://github.com/mezz) in [a16a862](https://github.com/CleanroomMC/HadEnoughItems/commit/a16a862eb183a98a5b8149a31de5e081750df6b4)]*
-    *[Fixes issue #4 by @Krutoy242]*
+- Fix #4 Fix #43 Add support for recipe transfer-to-crafting-area feature *[commit by [@mezz](https://github.com/mezz) in [a16a862](https://github.com/CleanroomMC/HadEnoughItems/commit/a16a862eb183a98a5b8149a31de5e081750df6b4), issue by [@Krutoy242](https://github.com/Krutoy242)]*
     *[Fixes issue #43]*
 - Tidy ItemStackElement *[commit by [@mezz](https://github.com/mezz) in [6b10b77](https://github.com/CleanroomMC/HadEnoughItems/commit/6b10b77f4521f9ee08bdfe2db0b0b94737ad128b)]*
 - Improve doc *[commit by [@mezz](https://github.com/mezz) in [bea7426](https://github.com/CleanroomMC/HadEnoughItems/commit/bea74269d7c82bb72c640bbacd92e085471748cc)]*
 - Modularize widgets, rename things with "ingredient" as a concept *[commit by [@mezz](https://github.com/mezz) in [5665785](https://github.com/CleanroomMC/HadEnoughItems/commit/566578559939cb0400dcc961b4c5d38c74a27049)]*
 - Make mod name tooltip italic *[commit by [@mezz](https://github.com/mezz) in [84e6295](https://github.com/CleanroomMC/HadEnoughItems/commit/84e6295f27c44e1aacc0f76bd8c5144a5789477e)]*
-- Update to latest Forge *[commit by [@mezz](https://github.com/mezz) in [0c4592f](https://github.com/CleanroomMC/HadEnoughItems/commit/0c4592fed0856badfcbcd02e6f52117d6b6ae734)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.0.5...v1.1.0
 
@@ -4599,16 +4584,15 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Bug Fix
+### Bug Fix
 
 - Fix method name *[commit by [@mezz](https://github.com/mezz) in [07b3ec4](https://github.com/CleanroomMC/HadEnoughItems/commit/07b3ec4fb9f81a54a14f2c126808623401cec604)]*
 
-## Other
+### Other
 
 - Update README.md *[commit by [@mezz](https://github.com/mezz) in [384b3ae](https://github.com/CleanroomMC/HadEnoughItems/commit/384b3ae944004929a7da95383456f7d7084064b0)]*
 - Reformat gradle *[commit by [@mezz](https://github.com/mezz) in [783e5cf](https://github.com/CleanroomMC/HadEnoughItems/commit/783e5cf229fd0bfedab29efb3ffd2af6111b909a)]*
-- Fix #41 Crash when an item in an itemStack is null *[commit by [@mezz](https://github.com/mezz) in [f1e4916](https://github.com/CleanroomMC/HadEnoughItems/commit/f1e491647b814cdee619a82ea1ded4e12451252f)]*
-    *[Fixes issue #41 by @IAmNotGEM]*
+- Fix #41 Crash when an item in an itemStack is null *[commit by [@mezz](https://github.com/mezz) in [f1e4916](https://github.com/CleanroomMC/HadEnoughItems/commit/f1e491647b814cdee619a82ea1ded4e12451252f), issue by [@IAmNotGEM](https://github.com/IAmNotGEM)]*
 - Add more fluid handling infrastructure *[commit by [@mezz](https://github.com/mezz) in [ac5cc06](https://github.com/CleanroomMC/HadEnoughItems/commit/ac5cc06188cb7a4d4c079daa319d635d0386e0e7)]*
 - Fix startup issue when there are no selected recipe categories *[commit by [@mezz](https://github.com/mezz) in [73c473d](https://github.com/CleanroomMC/HadEnoughItems/commit/73c473d499c392c664c64570c1a88ce5cfdb42a4)]*
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [dacce93](https://github.com/CleanroomMC/HadEnoughItems/commit/dacce93faf039a6a3a2aed2c5b3900dcd83ee5f3)]*
@@ -4618,9 +4602,20 @@
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v2.0.4...v1.0.5
 
+## v2.0.4 - 2015-11-25
+
+> [!IMPORTANT]
+> This is a new major version (v1.x → v2.x).
+
+### Other
+
+- Add maven upload support, source & javadocs jars for developers *[commit by [@progwml6](https://github.com/progwml6) in [4282aa7](https://github.com/CleanroomMC/HadEnoughItems/commit/4282aa7ffd20328f55b5f798d1c550776a40b523)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.0.4...v2.0.4
+
 ## v1.0.4 - 2015-11-25
 
-## Other
+### Other
 
 - Minor cleanup *[commit by [@mezz](https://github.com/mezz) in [4dc0993](https://github.com/CleanroomMC/HadEnoughItems/commit/4dc0993071b7078a02de97071f8de7cd12e54b73)]*
 - Fix scrolling direction *[commit by [@mezz](https://github.com/mezz) in [3d7a0b2](https://github.com/CleanroomMC/HadEnoughItems/commit/3d7a0b2ea22427b98ff94f3c7f4f5177d58a78ad)]*
@@ -4635,29 +4630,22 @@
 
 ## v1.0.3 - 2015-11-25
 
-## Bug Fix
+### Bug Fix
 
 - Fix cheat mode behavior when inventory is full *[commit by [@mezz](https://github.com/mezz) in [002b730](https://github.com/CleanroomMC/HadEnoughItems/commit/002b730d734d77a192f9e48b3c6304715b629f00)]*
 
-## Other
+### Other
 
 - Add mod names to item tooltips (with config option to disable) *[commit by [@mezz](https://github.com/mezz) in [d563339](https://github.com/CleanroomMC/HadEnoughItems/commit/d56333928ebfe1bc66a21564324e2abe5ee22661)]*
 - Add maven upload support, source & javadocs jars for developers *[commit by [@progwml6](https://github.com/progwml6) in [7c2ef24](https://github.com/CleanroomMC/HadEnoughItems/commit/7c2ef24c250dbbd063097c74f85b70ad68eb2147)]*
-- Add maven upload support, source & javadocs jars for developers *[commit by [@progwml6](https://github.com/progwml6) in [4282aa7](https://github.com/CleanroomMC/HadEnoughItems/commit/4282aa7ffd20328f55b5f798d1c550776a40b523)]*
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [132afe9](https://github.com/CleanroomMC/HadEnoughItems/commit/132afe966f301525f550775e64ff3d99f98a6523)]*
 - Close #37 Search by mod name/id *[commit by [@mezz](https://github.com/mezz) in [e1c5be1](https://github.com/CleanroomMC/HadEnoughItems/commit/e1c5be1c05440854afad8bb148559a45918a5cb6)]*
     *[Fixes issue #37]*
 - Prevent displaying recipes that are invalid *[commit by [@mezz](https://github.com/mezz) in [bd27689](https://github.com/CleanroomMC/HadEnoughItems/commit/bd27689d16107e5400312c6028cdb921eb95426a)]*
 - Update project settings *[commit by [@mezz](https://github.com/mezz) in [fd7721b](https://github.com/CleanroomMC/HadEnoughItems/commit/fd7721b3dbc460e1154853bf9d9cac2fcaeaf1cc)]*
 - Fix item list missing items that initialize their rendering late *[commit by [@mezz](https://github.com/mezz) in [86dee4e](https://github.com/CleanroomMC/HadEnoughItems/commit/86dee4eafcf02a068c106162df3b1ca09b8db9dd)]*
-- Fix #38 add scroll wheel support for recipes and item list *[commit by [@mezz](https://github.com/mezz) in [324da8b](https://github.com/CleanroomMC/HadEnoughItems/commit/324da8b94a9398df1f70b1897ecae6c98dec217d)]*
-    *[Fixes issue #38 by @embeddedt]*
-- Fix #39 search bar should unfocus after clicking an item *[commit by [@mezz](https://github.com/mezz) in [bc1231d](https://github.com/CleanroomMC/HadEnoughItems/commit/bc1231d4c6d8a48926bd3526f8e667e6823f8057)]*
-    *[Fixes issue #39 by @Romz24]*
-
-## First-time Contributors
-
-- **[@progwml6](https://github.com/progwml6) made their first contribution!**
+- Fix #38 add scroll wheel support for recipes and item list *[commit by [@mezz](https://github.com/mezz) in [324da8b](https://github.com/CleanroomMC/HadEnoughItems/commit/324da8b94a9398df1f70b1897ecae6c98dec217d), issue by [@embeddedt](https://github.com/embeddedt)]*
+- Fix #39 search bar should unfocus after clicking an item *[commit by [@mezz](https://github.com/mezz) in [bc1231d](https://github.com/CleanroomMC/HadEnoughItems/commit/bc1231d4c6d8a48926bd3526f8e667e6823f8057), issue by [@Romz24](https://github.com/Romz24)]*
 
 **Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/v1.0.2...v1.0.3
 
@@ -4666,7 +4654,7 @@
 > [!IMPORTANT]
 > This is a new major version (v2.x → v1.x).
 
-## Other
+### Other
 
 - Fix #36 Crash With Butterfly Mania installed *[commit by [@mezz](https://github.com/mezz) in [728e71e](https://github.com/CleanroomMC/HadEnoughItems/commit/728e71eccfbdf17443a1887050859d2aa9c2afb4)]*
     *[Fixes issue #36]*
@@ -4680,7 +4668,7 @@
 
 ## v2.0.1 - 2015-11-24
 
-## Other
+### Other
 
 - Bump version *[commit by [@mezz](https://github.com/mezz) in [12fd0e7](https://github.com/CleanroomMC/HadEnoughItems/commit/12fd0e77f45fa5dbe9abcd73e9e6be8534b24f7f)]*
 - Cleanup GUIs all around: *[commit by [@tterrag1098](https://github.com/tterrag1098) in [6147a96](https://github.com/CleanroomMC/HadEnoughItems/commit/6147a96240664a9bf564e8a00c9d9198f3ae174c)]*
@@ -4694,7 +4682,7 @@
 > [!IMPORTANT]
 > This is a new major version (v1.x → v2.x).
 
-## Other
+### Other
 
 - Update to Minecraft 1.8.8 *[commit by [@mezz](https://github.com/mezz) in [eeb803f](https://github.com/CleanroomMC/HadEnoughItems/commit/eeb803ffa991e969a4f7dc545aef36bec58ff94e)]*
 
@@ -4705,7 +4693,7 @@
 > [!IMPORTANT]
 > This is a new major version (1.x → v1.x).
 
-## Other
+### Other
 
 - Minor cleanup *[commit by [@mezz](https://github.com/mezz) in [de5bb76](https://github.com/CleanroomMC/HadEnoughItems/commit/de5bb76f56706df172db483c4c08169eb84f0c3a)]*
 - Begin fluid support *[commit by [@mezz](https://github.com/mezz) in [d0a5628](https://github.com/CleanroomMC/HadEnoughItems/commit/d0a5628bc9662bdc317c19c9dd45eb7cb28a7438)]*
@@ -4722,16 +4710,16 @@
 > [!IMPORTANT]
 > This is a new major version (master.x → 1.x).
 
-## Bug Fix
+### Bug Fix
 
 - Fix access transforms *[commit by [@mezz](https://github.com/mezz) in [3a3e825](https://github.com/CleanroomMC/HadEnoughItems/commit/3a3e8253be9f70b6e3c8b55a3c22609ecc19dbf5)]*
 - Fix issue with GameData registry ID changing *[commit by [@mezz](https://github.com/mezz) in [d9c59e3](https://github.com/CleanroomMC/HadEnoughItems/commit/d9c59e3e73673eabd0a6a75e588096881e234eae)]*
 
-## Refactor
+### Refactor
 
 - Refactor to use GuiItemStacks *[commit by [@mezz](https://github.com/mezz) in [99fe5cd](https://github.com/CleanroomMC/HadEnoughItems/commit/99fe5cd767429ca1c946f4427d6f48fc5f905cc6)]*
 
-## Other
+### Other
 
 - Fix the 'O' hotkey to toggle item overlay *[commit by [@mezz](https://github.com/mezz) in [5317fe4](https://github.com/CleanroomMC/HadEnoughItems/commit/5317fe49f4de0c8b924d01a466b4710378a2179c)]*
 - Fix creative mode gui handling *[commit by [@mezz](https://github.com/mezz) in [b3f2901](https://github.com/CleanroomMC/HadEnoughItems/commit/b3f29015bfe6ef6b0b7a3bf63974d9ef6db19be4)]*
@@ -4741,8 +4729,7 @@
 - Exclude items that can't be rendered *[commit by [@mezz](https://github.com/mezz) in [18b3935](https://github.com/CleanroomMC/HadEnoughItems/commit/18b393572635ac916a26229c644d4dec73f8b601)]*
 - Add right-click to clear search box *[commit by [@mezz](https://github.com/mezz) in [2ab6a20](https://github.com/CleanroomMC/HadEnoughItems/commit/2ab6a203fcf2e0d79859883dbffc1677b5ba845a)]*
 - Fix items with wildcard metadata and no subitems showing no texture *[commit by [@mezz](https://github.com/mezz) in [4e6e7d5](https://github.com/CleanroomMC/HadEnoughItems/commit/4e6e7d5908c8e5126334c0a64e2139fcf2fada3b)]*
-- Fix #23 Update mouse and keyboard handling for new Forge *[commit by [@mezz](https://github.com/mezz) in [5cee364](https://github.com/CleanroomMC/HadEnoughItems/commit/5cee3646a25efc197b62bc24845e5ae341460bc6)]*
-    *[Fixes issue #23 by @HowardZHY]*
+- Fix #23 Update mouse and keyboard handling for new Forge *[commit by [@mezz](https://github.com/mezz) in [5cee364](https://github.com/CleanroomMC/HadEnoughItems/commit/5cee3646a25efc197b62bc24845e5ae341460bc6), issue by [@HowardZHY](https://github.com/HowardZHY)]*
 - Fix too many recipes being drawn per page *[commit by [@mezz](https://github.com/mezz) in [cdb211c](https://github.com/CleanroomMC/HadEnoughItems/commit/cdb211c377dc6a50951086612b50be529cbc57bc)]*
 - Update for 1.8 *[commit by [@mezz](https://github.com/mezz) in [7bbc597](https://github.com/CleanroomMC/HadEnoughItems/commit/7bbc597ebc8be2f4cc5c40bddfa8373da6982e4b)]*
 - Organize imports, minor cleanup *[commit by [@mezz](https://github.com/mezz) in [8138e20](https://github.com/CleanroomMC/HadEnoughItems/commit/8138e208be24c56e12943958cd7ce3370fe2a9ac)]*
@@ -4767,11 +4754,9 @@
 - Add Forestry Centrifuge recipes *[commit by [@mezz](https://github.com/mezz) in [58b6a09](https://github.com/CleanroomMC/HadEnoughItems/commit/58b6a0929ab4f6d47f6d7fdd1a925e2117463c81)]*
 - API Tweaking *[commit by [@mezz](https://github.com/mezz) in [da94371](https://github.com/CleanroomMC/HadEnoughItems/commit/da943713c2660264c6f2b2fa5f5e4fd79e89b8a7)]*
 - Big refactor to break code into plugins by mod *[commit by [@mezz](https://github.com/mezz) in [c652fab](https://github.com/CleanroomMC/HadEnoughItems/commit/c652fabd2cd106249572c863d6219e57ae37d753)]*
-- Fix #27. Show recipe types in a consistent order *[commit by [@mezz](https://github.com/mezz) in [e4be95f](https://github.com/CleanroomMC/HadEnoughItems/commit/e4be95f92875871fcc760959ed24ee7e46a64c9f)]*
-    *[Fixes issue #27 by @Caedis]*
+- Fix #27. Show recipe types in a consistent order *[commit by [@mezz](https://github.com/mezz) in [e4be95f](https://github.com/CleanroomMC/HadEnoughItems/commit/e4be95f92875871fcc760959ed24ee7e46a64c9f), issue by [@Caedis](https://github.com/Caedis)]*
 - Rename IRecipeHelper -> IRecipeHandler *[commit by [@mezz](https://github.com/mezz) in [de204df](https://github.com/CleanroomMC/HadEnoughItems/commit/de204dff24c2c418fd720988f107b29a997709ec)]*
-- Close #24. Refactor mouse and keyboard, add hotkeys *[commit by [@mezz](https://github.com/mezz) in [d4a9bad](https://github.com/CleanroomMC/HadEnoughItems/commit/d4a9bad27b7d10a3d57428f1d0e2c8e1f0ecd10a)]*
-    *[Fixes issue #24 by @HowardZHY]*
+- Close #24. Refactor mouse and keyboard, add hotkeys *[commit by [@mezz](https://github.com/mezz) in [d4a9bad](https://github.com/CleanroomMC/HadEnoughItems/commit/d4a9bad27b7d10a3d57428f1d0e2c8e1f0ecd10a), issue by [@HowardZHY](https://github.com/HowardZHY)]*
 - Create StringUtil *[commit by [@mezz](https://github.com/mezz) in [33198e4](https://github.com/CleanroomMC/HadEnoughItems/commit/33198e4d52e2d26fc455c4fcd2d1f493bea2ff83)]*
 - Clean up math *[commit by [@mezz](https://github.com/mezz) in [1b9d325](https://github.com/CleanroomMC/HadEnoughItems/commit/1b9d325f21c3d1fc0f301125d101a17462ddf1dc)]*
 - Groundwork for #24. Requires GuiScreen keyboard events in Forge *[commit by [@mezz](https://github.com/mezz) in [0771108](https://github.com/CleanroomMC/HadEnoughItems/commit/07711085990ceb0f0f2b5493a1ae07f81126b807)]*
@@ -4789,8 +4774,7 @@
 - Make IRecipeType more internal, move recipe backgrounds to types *[commit by [@mezz](https://github.com/mezz) in [650889b](https://github.com/CleanroomMC/HadEnoughItems/commit/650889ba425fbc45527c73d872fb2097a1c09039)]*
 - Add IRecipeWrapper, combine similar guis *[commit by [@mezz](https://github.com/mezz) in [f06e4ff](https://github.com/CleanroomMC/HadEnoughItems/commit/f06e4ff2a87f2de7e0db613fe54d98e7906db546)]*
 - Fix bug when selecting items with no recipe *[commit by [@mezz](https://github.com/mezz) in [49f5eb7](https://github.com/CleanroomMC/HadEnoughItems/commit/49f5eb75eb6c6a36a166b86a9e87e20208822a30)]*
-- Fix #25. refactor IRecipeGui into IRecipeGuiHelper *[commit by [@mezz](https://github.com/mezz) in [ae795d2](https://github.com/CleanroomMC/HadEnoughItems/commit/ae795d26a297a5d9f4c868a46ba2c29ad3bddb5d)]*
-    *[Fixes issue #25 by @XZYawa]*
+- Fix #25. refactor IRecipeGui into IRecipeGuiHelper *[commit by [@mezz](https://github.com/mezz) in [ae795d2](https://github.com/CleanroomMC/HadEnoughItems/commit/ae795d26a297a5d9f4c868a46ba2c29ad3bddb5d), issue by [@XZYawa](https://github.com/XZYawa)]*
 - Use IGuiItemStacks in API rather than IGuiItemStack *[commit by [@mezz](https://github.com/mezz) in [8cfd46f](https://github.com/CleanroomMC/HadEnoughItems/commit/8cfd46f3db389b764598432931eddf606da12284)]*
 - Fix 2-wide crafting recipe display *[commit by [@mezz](https://github.com/mezz) in [fe31677](https://github.com/CleanroomMC/HadEnoughItems/commit/fe316778f901f17c4825c53c942cf68bb5947da5)]*
 - Make use of Collections.singletonList *[commit by [@mezz](https://github.com/mezz) in [5ecbd80](https://github.com/CleanroomMC/HadEnoughItems/commit/5ecbd808f5f923d994dfca62bc00d4d7a8ed2157)]*
@@ -4820,8 +4804,7 @@
 - Updated fi_FI.lang *[commit by [@Juuxel](https://github.com/Juuxel) in [2b5671e](https://github.com/CleanroomMC/HadEnoughItems/commit/2b5671e62d97a75be2618fd5fa3e8413121d44b2)]*
 - Created fi_FI.lang *[commit by [@Juuxel](https://github.com/Juuxel) in [67c59cf](https://github.com/CleanroomMC/HadEnoughItems/commit/67c59cf7b85001e3e000756c8e79e1bc068a9ebd)]*
 - Create ko_KR.lang *[commit by [MMKP]Puyo061 in [0c5d4bf](https://github.com/CleanroomMC/HadEnoughItems/commit/0c5d4bfb399593d8b8a54ddf36a5b8846aba41ab)]*
-- Fix #20 Reflection fails under obfuscated environment *[commit by [@mezz](https://github.com/mezz) in [8ebd064](https://github.com/CleanroomMC/HadEnoughItems/commit/8ebd0645e16f958206e2e8a2b9eb427b30c54568)]*
-    *[Fixes issue #20 by @yor42]*
+- Fix #20 Reflection fails under obfuscated environment *[commit by [@mezz](https://github.com/mezz) in [8ebd064](https://github.com/CleanroomMC/HadEnoughItems/commit/8ebd0645e16f958206e2e8a2b9eb427b30c54568), issue by [@yor42](https://github.com/yor42)]*
 - Rename GuiEventHandler's overlay to itemListOverlay *[commit by [@mezz](https://github.com/mezz) in [3bffd8c](https://github.com/CleanroomMC/HadEnoughItems/commit/3bffd8c0026a901724a69fe01da78b0b565233b8)]*
 - Creates Defaults file for constants *[commit by [@mezz](https://github.com/mezz) in [f7da371](https://github.com/CleanroomMC/HadEnoughItems/commit/f7da371ea727811a9338ea845c06364112346e03)]*
 - Rename GuiContainerOverlay to GuiItemListOverlay *[commit by [@mezz](https://github.com/mezz) in [f02244c](https://github.com/CleanroomMC/HadEnoughItems/commit/f02244cfb36b27cdbe456cc4089b8b36cfa04ab6)]*
@@ -4831,20 +4814,17 @@
 - Make key binding category name from the Mod ID and Mod Name *[commit by [@mezz](https://github.com/mezz) in [0974aa0](https://github.com/CleanroomMC/HadEnoughItems/commit/0974aa0d41d2335259eb894cf0680855ed1f71c3)]*
 - Update de_DE.lang *[commit by [@Vexatos](https://github.com/Vexatos) in [f6cdd83](https://github.com/CleanroomMC/HadEnoughItems/commit/f6cdd838b7b6dea3522fecb0a2e1afdf01b97dbd)]*
 - Add key bindings for recipes. #10 *[commit by [@mezz](https://github.com/mezz) in [81d1781](https://github.com/CleanroomMC/HadEnoughItems/commit/81d178120c53be1993b6308162f0a593de6298e8)]*
-- Close #14: Option to turn off cheating items *[commit by [@mezz](https://github.com/mezz) in [491d8bf](https://github.com/CleanroomMC/HadEnoughItems/commit/491d8bf29e08d454b64902d1a8ff9f660473cc67)]*
-    *[Fixes issue #14 by @WaitingIdly]*
+- Close #14: Option to turn off cheating items *[commit by [@mezz](https://github.com/mezz) in [491d8bf](https://github.com/CleanroomMC/HadEnoughItems/commit/491d8bf29e08d454b64902d1a8ff9f660473cc67), issue by [@WaitingIdly](https://github.com/WaitingIdly)]*
 - Add key binding to toggle overlay on and off *[commit by [@mezz](https://github.com/mezz) in [f8ffd6d](https://github.com/CleanroomMC/HadEnoughItems/commit/f8ffd6dfdb78adbc8585c08843d84ce7522ea8d1)]*
 - Fix alignment of Next button *[commit by [@mezz](https://github.com/mezz) in [4052fae](https://github.com/CleanroomMC/HadEnoughItems/commit/4052fae07dcb7bd2cd7d82c737f4983207dc4858)]*
 - Prevent typing more characters when the search already returns 0 items *[commit by [@mezz](https://github.com/mezz) in [8a54ee9](https://github.com/CleanroomMC/HadEnoughItems/commit/8a54ee9b69f0d3e742b06e8e3188ca960b3b8a4c)]*
-- Close #11. Add search box *[commit by [@mezz](https://github.com/mezz) in [6035958](https://github.com/CleanroomMC/HadEnoughItems/commit/6035958dc4fe988edf7e5599841ac035e8660134)]*
-    *[Fixes issue #11 by @Tki-sor]*
+- Close #11. Add search box *[commit by [@mezz](https://github.com/mezz) in [6035958](https://github.com/CleanroomMC/HadEnoughItems/commit/6035958dc4fe988edf7e5599841ac035e8660134), issue by [@Tki-sor](https://github.com/Tki-sor)]*
 - Don't attach item buttons to existing GUI *[commit by [@mezz](https://github.com/mezz) in [d2b12ef](https://github.com/CleanroomMC/HadEnoughItems/commit/d2b12ef6d3b9dfdd22c3f4a6b238cf2a740fe469)]*
 - Update Forge *[commit by [@mezz](https://github.com/mezz) in [cb688d1](https://github.com/CleanroomMC/HadEnoughItems/commit/cb688d19b3889cc7be0caa0b6abfde0f890130ae)]*
 - Start button IDs at a higher number to avoid conflicts *[commit by [@mezz](https://github.com/mezz) in [47e7a2c](https://github.com/CleanroomMC/HadEnoughItems/commit/47e7a2ce595337c603cd492c6ad02ca0314ff347)]*
 - Make sure page count doesn't overflow on window resize *[commit by [@mezz](https://github.com/mezz) in [86560b1](https://github.com/CleanroomMC/HadEnoughItems/commit/86560b17b41712fde21a94b67996382fccef23bf)]*
 - Make layout more flexible, tooltips don't have gaps between icons *[commit by [@mezz](https://github.com/mezz) in [7e7418d](https://github.com/CleanroomMC/HadEnoughItems/commit/7e7418de4988e5a99d2a2642cc311903dabb5041)]*
-- Close #12 Add tooltips when hovering on an item *[commit by [@mezz](https://github.com/mezz) in [b3f3e57](https://github.com/CleanroomMC/HadEnoughItems/commit/b3f3e57666c442746ae19c5b51e0e74bed281ea8)]*
-    *[Fixes issue #12 by @WaitingIdly]*
+- Close #12 Add tooltips when hovering on an item *[commit by [@mezz](https://github.com/mezz) in [b3f3e57](https://github.com/CleanroomMC/HadEnoughItems/commit/b3f3e57666c442746ae19c5b51e0e74bed281ea8), issue by [@WaitingIdly](https://github.com/WaitingIdly)]*
 - Scrap container wrappers and use an overlay *[commit by [@mezz](https://github.com/mezz) in [de0a2bf](https://github.com/CleanroomMC/HadEnoughItems/commit/de0a2bf7868b49ed1df8b9f7b06d639acd127aa9)]*
 - Update forge, add more mod info *[commit by [@mezz](https://github.com/mezz) in [43d3b19](https://github.com/CleanroomMC/HadEnoughItems/commit/43d3b19e1f4524bcd86248bb081d2b5228cbb670)]*
 - #8 wrap brewing stand *[commit by [@mezz](https://github.com/mezz) in [de1b22e](https://github.com/CleanroomMC/HadEnoughItems/commit/de1b22ed930b7d77fd0e3b27bf602cf1750f3126)]*
@@ -4872,7 +4852,7 @@
 - Make test changes to the inventory screen *[commit by [@mezz](https://github.com/mezz) in [6f7a104](https://github.com/CleanroomMC/HadEnoughItems/commit/6f7a1041c532437a1ccec537a6a4181bd2255aab)]*
 - Fresh project *[commit by [@mezz](https://github.com/mezz) in [f4ef41f](https://github.com/CleanroomMC/HadEnoughItems/commit/f4ef41fe3eecee0cb3e19ba620ce4ad21261f96c)]*
 
-## First-time Contributors
+### First-time Contributors
 
 - **[@Juuxel](https://github.com/Juuxel) made their first contribution!**
 - **[@crafteverywhere](https://github.com/crafteverywhere) made their first contribution!**
@@ -4882,7 +4862,7 @@
 
 ## master - 2014-09-30
 
-## Other
+### Other
 
 - Initial commit *[commit by [@mezz](https://github.com/mezz) in [2fe051c](https://github.com/CleanroomMC/HadEnoughItems/commit/2fe051cf727adce1be210a46f778aa8fe031331e)]*
 
