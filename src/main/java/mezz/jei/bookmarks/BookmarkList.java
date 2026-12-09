@@ -27,6 +27,8 @@ import java.util.stream.Collectors;
 public class BookmarkList implements IIngredientGridSource {
 	private static final String MARKER_GROUP = "B:";
 	private static final String MARKER_RECIPE_GROUP = "R:";
+	/** Written after {@link #MARKER_RECIPE_GROUP} when that group is collapsed. Older versions log and skip it. */
+	private static final String MARKER_RECIPE_GROUP_COLLAPSED = "R:collapsed";
 
 	private final List<BookmarkGroup> list = new LinkedList<>();
 	private final IngredientRegistry ingredientRegistry;
@@ -196,6 +198,9 @@ public class BookmarkList implements IIngredientGridSource {
 		for (BookmarkGroup group : list) {
 			if (group instanceof RecipeBookmarkGroup) {
 				strings.add(MARKER_RECIPE_GROUP);
+				if (((RecipeBookmarkGroup) group).isCollapsed()) {
+					strings.add(MARKER_RECIPE_GROUP_COLLAPSED);
+				}
 			} else {
 				strings.add(MARKER_GROUP);
 			}
@@ -281,6 +286,10 @@ public class BookmarkList implements IIngredientGridSource {
 					list.add(group);
 				}
 				group = new RecipeBookmarkGroup(nextId++);
+			} else if (ingredientJsonString.equals(MARKER_RECIPE_GROUP_COLLAPSED)) {
+				if (group instanceof RecipeBookmarkGroup) {
+					((RecipeBookmarkGroup) group).setCollapsed(true);
+				}
 			} else {
 				Log.get().error("Failed to load unknown bookmarked ingredient:\n{}", ingredientJsonString);
 			}
