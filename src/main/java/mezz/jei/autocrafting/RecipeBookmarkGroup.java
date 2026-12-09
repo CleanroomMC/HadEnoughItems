@@ -72,6 +72,14 @@ public class RecipeBookmarkGroup extends BookmarkGroup {
 		this.collapsedElements = null;
 	}
 
+	/**
+	 * The saved preference. It survives while the chain has one row or the world hides recipe bookmarks,
+	 * so it is what the bookmark file stores.
+	 */
+	public boolean isCollapsedPreference() {
+		return collapsed;
+	}
+
 	/** True when the group is collapsed and actually has rows hidden. */
 	public boolean isCollapsed() {
 		return collapsed && canCollapse();

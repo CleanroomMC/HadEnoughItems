@@ -198,7 +198,7 @@ public class BookmarkList implements IIngredientGridSource {
 		for (BookmarkGroup group : list) {
 			if (group instanceof RecipeBookmarkGroup) {
 				strings.add(MARKER_RECIPE_GROUP);
-				if (((RecipeBookmarkGroup) group).isCollapsed()) {
+				if (((RecipeBookmarkGroup) group).isCollapsedPreference()) {
 					strings.add(MARKER_RECIPE_GROUP_COLLAPSED);
 				}
 			} else {
