@@ -1,5 +1,6 @@
 package mezz.jei.ingredients.group;
 
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.recipe.IIngredientType;
@@ -56,16 +57,16 @@ public class CollapsedGroupIngredient implements IIngredientListElement<Collapse
 	public CollapsedGroupIngredient(String id, String langKey, int backgroundColor, int borderColor, Set<String> uids, GroupSource source) {
 		this.id = id;
 		this.langKey = langKey;
-		this.uids = uids;
+		// Read-only snapshot, so wildcardPrefixes cannot drift from uids through the builder or getUids().
+		this.uids = Collections.unmodifiableSet(new ObjectOpenHashSet<>(uids));
 		this.source = source;
 		this.expanded = false;
 		this.elements = new ArrayList<>(uids.size());
 		this.filterElements = new ArrayList<>(uids.size());
 		this.backgroundColor = backgroundColor;
 		this.borderColor = borderColor;
-		// Pre-extract wildcard prefixes so matches() doesn't scan all UIDs on every call
 		List<String> wc = null;
-		for (String uid : uids) {
+		for (String uid : this.uids) {
 			if (uid.endsWith(":*")) {
 				if (wc == null) {
 					wc = new ArrayList<>();
@@ -113,21 +114,23 @@ public class CollapsedGroupIngredient implements IIngredientListElement<Collapse
 		return matchesUid(uid);
 	}
 
-	/**
-	 * Matches against a pre-computed UID string.
-	 * Prefer this overload when checking many elements to avoid recomputing the UID per group.
-	 */
 	public boolean matchesUid(String uid) {
 		if (this.uids.contains(uid)) {
 			return true;
 		}
 		for (String prefix : this.wildcardPrefixes) {
-			if (uid.startsWith(prefix) &&
-				(uid.length() == prefix.length() || uid.charAt(prefix.length()) == ':')) {
+			if (matchesWildcard(uid, prefix)) {
 				return true;
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Whether a stored wildcard {@code prefix + ":*"} covers {@code uid}.
+	 */
+	public static boolean matchesWildcard(String uid, String prefix) {
+		return uid.startsWith(prefix) && (uid.length() == prefix.length() || uid.charAt(prefix.length()) == ':');
 	}
 
 	// --- Runtime ingredient list (transient per filter cycle) ---

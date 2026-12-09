@@ -115,13 +115,10 @@ public class GuiCollapsibleGroups extends GuiScreen {
 			? (List<IIngredientListElement<?>>) (List) Internal.getIngredientFilter().getIngredientList("")
 			: Collections.emptyList();
 
-		// Precompute UIDs once for all ingredients.
 		String[] elementUids = new String[ingredientList.size()];
 		for (int i = 0; i < ingredientList.size(); i++) {
-			IIngredientListElement<?> e = ingredientList.get(i);
-			@SuppressWarnings({"unchecked", "rawtypes"})
-			String uid = ((mezz.jei.api.ingredients.IIngredientHelper) e.getIngredientHelper()).getUniqueId(e.getIngredient());
-			elementUids[i] = uid;
+			IIngredientListElement element = ingredientList.get(i);
+			elementUids[i] = element.getIngredientHelper().getUniqueId(element.getIngredient());
 		}
 
 		for (CollapsibleGroup group : allGroups) {

@@ -91,14 +91,13 @@ public class GuiCustomGroupEditor extends GuiScreen {
 	// Maps each right-panel element to its stored UID (exact or wildcard ending in ":*")
 	private final Map<IIngredientListElement<?>, String> selectedStackToStoredUid = new HashMap<>();
 
-	// Index of OTHER groups (any source: DEFAULT, MOD, CUSTOM) — used to tint items that already belong to a different group.
+	// Index of OTHER groups (DEFAULT, MOD and CUSTOM), used to tint items that already belong to a different group.
 	// Built once in initGui(); key = exact UID, value = list of display names.
-	private Map<String, List<String>> otherGroupExactUids = new HashMap<>();
+	private final Map<String, List<String>> otherGroupExactUids = new HashMap<>();
 	// [prefix, displayName] pairs for wildcard entries in other groups
-	private List<String[]> otherGroupWildcardPrefixes = new ArrayList<>();
-	// Pre-computed set of UIDs (from filteredItems) that belong to another group — used for O(1)
-	// per-slot lookup in drawLeftGrid() instead of calling getOtherGroupNames() every frame.
-	private Set<String> otherGroupUidCache = new HashSet<>();
+	private final List<String[]> otherGroupWildcardPrefixes = new ArrayList<>();
+	// Memoized per UID for drawLeftGrid(). Lives as long as the index above, so searching reuses it.
+	private final Map<String, Boolean> otherGroupMembership = new HashMap<>();
 
 	// Drag-select state
 	private boolean isDragging = false;
@@ -228,7 +227,7 @@ public class GuiCustomGroupEditor extends GuiScreen {
 	private void buildOtherGroupIndex() {
 		otherGroupExactUids.clear();
 		otherGroupWildcardPrefixes.clear();
-		otherGroupUidCache.clear();
+		otherGroupMembership.clear();
 		Map<String, CollapsibleGroup> allGroups = Internal.getCollapsedGroupRegistry().getAllGroups();
 		for (Map.Entry<String, CollapsibleGroup> entry : allGroups.entrySet()) {
 			if (entry.getKey().equals(group.id)) continue;
@@ -243,31 +242,27 @@ public class GuiCustomGroupEditor extends GuiScreen {
 				}
 			}
 		}
-		rebuildOtherGroupUidCache();
 	}
 
-	private void rebuildOtherGroupUidCache() {
-		otherGroupUidCache.clear();
-		for (IIngredientListElement element : filteredItems) {
-			String uid = getIngredientUid(element.getIngredient());
-			if (!otherGroupExactUids.isEmpty() && otherGroupExactUids.containsKey(uid)) {
-				otherGroupUidCache.add(uid);
-			} else {
-				for (String[] entry : otherGroupWildcardPrefixes) {
-					if (uid.startsWith(entry[0]) &&
-							(uid.length() == entry[0].length() || uid.charAt(entry[0].length()) == ':')) {
-						otherGroupUidCache.add(uid);
-						break;
-					}
+	private boolean isInOtherGroup(String normalUid) {
+		return otherGroupMembership.computeIfAbsent(normalUid, uid -> {
+			if (otherGroupExactUids.containsKey(uid)) {
+				return true;
+			}
+			for (String[] entry : otherGroupWildcardPrefixes) {
+				if (CollapsedGroupIngredient.matchesWildcard(uid, entry[0])) {
+					return true;
 				}
 			}
-		}
+			return false;
+		});
 	}
+
+	/** Returns the names of other groups that contain the given normal UID, or an empty list. */
 	private List<String> getOtherGroupNames(String normalUid) {
 		List<String> names = new ArrayList<>(otherGroupExactUids.getOrDefault(normalUid, Collections.emptyList()));
 		for (String[] entry : otherGroupWildcardPrefixes) {
-			if (normalUid.startsWith(entry[0]) &&
-					(normalUid.length() == entry[0].length() || normalUid.charAt(entry[0].length()) == ':')) {
+			if (CollapsedGroupIngredient.matchesWildcard(normalUid, entry[0])) {
 				names.add(entry[1]);
 			}
 		}
@@ -369,7 +364,6 @@ public class GuiCustomGroupEditor extends GuiScreen {
 		if (leftPage >= leftTotalPages) {
 			leftPage = leftTotalPages - 1;
 		}
-		rebuildOtherGroupUidCache();
 	}
 
 	private void updateSelectedStacks() {
@@ -582,9 +576,9 @@ public class GuiCustomGroupEditor extends GuiScreen {
 			Object ingredient = element.getIngredient();
 			renderIngredient(element, x + 1, y + 1);
 
-			// Orange tint if this item belongs to another custom group
+			// Orange tint if this item belongs to another group
 			String uid = getIngredientUid(ingredient);
-			if (otherGroupUidCache.contains(uid)) {
+			if (isInOtherGroup(uid)) {
 				RenderHelper.disableStandardItemLighting();
 				GlStateManager.disableDepth();
 				GlStateManager.colorMask(true, true, true, false);
