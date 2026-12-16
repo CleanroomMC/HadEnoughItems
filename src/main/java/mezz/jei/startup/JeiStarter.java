@@ -1,5 +1,6 @@
 package mezz.jei.startup;
 
+import com.google.common.base.Suppliers;
 import mezz.jei.Internal;
 import mezz.jei.Tags;
 import mezz.jei.api.ICollapsibleGroupRegistry;
@@ -268,7 +269,7 @@ public class JeiStarter {
 		ISearchIndexBuilderFactory filterSearchIndexBuilderFactory = newSearchIndexBuilderFactory;
 
 		timer.start("Registering mod plugins");
-		IngredientFilter newIngredientFilter = registerPlugins(plugins, modRegistry, () -> {
+		Supplier<IngredientFilter> filterBuilder = Suppliers.memoize(() -> {
 			if (reuseFilter) {
 				return null;
 			}
@@ -282,6 +283,8 @@ public class JeiStarter {
 			filterTimer.stop();
 			return filter;
 		});
+		registerPlugins(plugins, modRegistry, filterBuilder);
+		IngredientFilter newIngredientFilter = filterBuilder.get();
 		timer.stop();
 
 		timer.start("Building recipe registry");
@@ -526,8 +529,7 @@ public class JeiStarter {
 	/**
 	 * Runs {@code alongside} on the calling thread while the plugins register on worker threads, or after them when serial.
 	 */
-	@Nullable
-	private static <T> T registerPlugins(List<IModPlugin> plugins, ModRegistry modRegistry, Supplier<T> alongside) {
+	private static void registerPlugins(List<IModPlugin> plugins, ModRegistry modRegistry, Supplier<?> alongside) {
 		int workers = Math.min(plugins.size(), Runtime.getRuntime().availableProcessors() - 2);
 		boolean parallel = workers > 1 && Config.isPluginRegistrationParallel();
 		ExecutorService executor = parallel ? Executors.newFixedThreadPool(workers, new HEIThreadFactory("HEI Plugin Registration")) : null;
@@ -541,9 +543,15 @@ public class JeiStarter {
 				CompletableFuture<Boolean> ready = CompletableFuture.completedFuture(true);
 				CompletableFuture<Boolean> sharedTankRegistration = ready;
 				for (IModPlugin plugin : plugins) {
+					String pluginClass = plugin.getClass().getName();
+					// GroovyScript keeps its registry to edit plugins' catalysts, register it on the shared one below
+					if (pluginClass.equals("com.cleanroommc.groovyscript.compat.mods.jei.JeiPlugin")) {
+						registrations.add(modRegistry);
+						results.add(null);
+						continue;
+					}
 					ModRegistry registration = modRegistry.createPluginRegistry();
 					registrations.add(registration);
-					String pluginClass = plugin.getClass().getName();
 					// Both plugins fill and drain EvilCraft chalices that share a tank even after copying the stack
 					boolean scansSharedTanks = evilCraftLoaded
 							&& (pluginClass.equals("crazypants.enderio.machines.integration.jei.MachinesPlugin")
@@ -556,7 +564,9 @@ public class JeiStarter {
 					}
 				}
 			}
-			T alongsideResult = parallel ? alongside.get() : null;
+			if (parallel) {
+				alongside.get();
+			}
 			Iterator<IModPlugin> iterator = plugins.iterator();
 			int index = 0;
 			while (iterator.hasNext()) {
@@ -565,8 +575,9 @@ public class JeiStarter {
 					progressBar.step(plugin.getClass().getName());
 				}
 				boolean registered;
-				if (parallel) {
-					registered = results.get(index).join();
+				CompletableFuture<Boolean> result = parallel ? results.get(index) : null;
+				if (result != null) {
+					registered = result.join();
 					try {
 						modRegistry.mergePluginRegistry(registrations.get(index));
 					} catch (RuntimeException | LinkageError e) {
@@ -581,7 +592,9 @@ public class JeiStarter {
 				}
 				index++;
 			}
-			return parallel ? alongsideResult : alongside.get();
+			if (!parallel) {
+				alongside.get();
+			}
 		} catch (CompletionException e) {
 			if (e.getCause() instanceof Error) {
 				throw (Error) e.getCause();
