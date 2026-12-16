@@ -685,7 +685,9 @@ public class RecipesGui extends GuiScreen implements IRecipesGui, IShowsRecipeFo
 			int recipeIndex = guibutton.id - RecipeLayout.recipeTransferButtonIndex;
 			RecipeLayout recipeLayout = recipeLayouts.get(recipeIndex);
 			boolean maxTransfer = GuiScreen.isShiftKeyDown();
-			transferRecipe(recipeLayout, maxTransfer);
+			if (transferRecipe(recipeLayout, maxTransfer)) {
+				Internal.getInputHandler().swallowRelease(0);
+			}
 		}
 	}
 

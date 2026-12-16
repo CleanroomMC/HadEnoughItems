@@ -83,6 +83,7 @@ public class InputHandler {
 	private final GhostIngredientDragManager ghostIngredientDragManager;
 
 	private boolean deferMouseEventCancellation;
+	private int swallowedRelease = -1;
 
 	public InputHandler(JeiRuntime runtime, IngredientRegistry ingredientRegistry, IngredientListOverlay ingredientListOverlay, GuiScreenHelper guiScreenHelper, LeftAreaDispatcher leftAreaDispatcher, BookmarkList bookmarkList, GhostIngredientDragManager ghostIngredientDragManager) {
 		this.recipeRegistry = runtime.getRecipeRegistry();
@@ -137,6 +138,14 @@ public class InputHandler {
 	@SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
 	public void onGuiMouseEvent(GuiScreenEvent.MouseInputEvent.Pre event) {
 		this.deferMouseEventCancellation = false;
+		int swallowed = swallowedRelease;
+		if (swallowed > -1 && Mouse.getEventButton() > -1) {
+			swallowedRelease = -1;
+			if (Mouse.getEventButton() == swallowed && !Mouse.getEventButtonState()) {
+				event.setCanceled(true);
+				return;
+			}
+		}
 		GuiScreen guiScreen = event.getGui();
 		if (!isActiveScreenWithHei(guiScreen)) {
 			return;
@@ -162,6 +171,13 @@ public class InputHandler {
 			event.setCanceled(true);
 			this.deferMouseEventCancellation = false;
 		}
+	}
+
+	/**
+	 * Keeps the release of a click that closed a screen from reaching the screen that opens in its place.
+	 */
+	public void swallowRelease(int mouseButton) {
+		this.swallowedRelease = mouseButton;
 	}
 
 	public boolean handleMouseEvent(GuiScreen guiScreen, int mouseX, int mouseY) {
