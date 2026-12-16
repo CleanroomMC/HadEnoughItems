@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.39.1 - 2026-12-16
+
+### Bug Fix
+
+- Restore bytecode allowing groovyscript mixin to be applicable *[commit by [@Rongmario](https://github.com/Rongmario) in [9befc5c](https://github.com/CleanroomMC/HadEnoughItems/commit/9befc5c705916a5d36046cb34df818fa32f32a74)]*
+- **input**: Swallow mouse release after recipe transfer closes the screen *[commit by [@Rongmario](https://github.com/Rongmario) in [69ebba3](https://github.com/CleanroomMC/HadEnoughItems/commit/69ebba3945bcb573c4fbc7b3fa1251609cbf1aba)]*
+
+### Performance
+
+- **recipes**: Reduce recipe map memory and release batches once added *[commit by [@Rongmario](https://github.com/Rongmario) in [1654ef7](https://github.com/CleanroomMC/HadEnoughItems/commit/1654ef79098a1ced067cbcc8498229c52cd2fdd1)]*
+- **ingredients**: Bound uid cache and drop hash caches after loading *[commit by [@Rongmario](https://github.com/Rongmario) in [189d9db](https://github.com/CleanroomMC/HadEnoughItems/commit/189d9dbd312346574203bb0045b6999b240125c1)]*
+
+**Full Changelog**: https://github.com/CleanroomMC/HadEnoughItems/compare/4.39.0-beta...4.39.1
+
 ## 4.39.0-beta - 2026-12-09
 
 ### Feature
@@ -2666,8 +2680,7 @@
 
 ### Other
 
-- Close #282 Allow non-item/fluid ingredients. BIG BIG BIG refactor *[commit by [@mezz](https://github.com/mezz) in [35ad02e](https://github.com/CleanroomMC/HadEnoughItems/commit/35ad02efa0a7407fe05c8c1ad3b433ad0acaa4b0)]*
-    *[Fixes issue #282]*
+- Close #282 Allow non-item/fluid ingredients. BIG BIG BIG refactor *[commit by [@mezz](https://github.com/mezz) in [35ad02e](https://github.com/CleanroomMC/HadEnoughItems/commit/35ad02efa0a7407fe05c8c1ad3b433ad0acaa4b0), issue by [@witz1345](https://github.com/witz1345)]*
 - Fix recipe lookups for filled fluid containers *[commit by [@mezz](https://github.com/mezz) in [85d763d](https://github.com/CleanroomMC/HadEnoughItems/commit/85d763d776c52ec2d9513ce7d7470bb84c1d3b1c)]*
 - Create zh_TW.lang *[commit by [@HeartyYF](https://github.com/HeartyYF) in [f189dd9](https://github.com/CleanroomMC/HadEnoughItems/commit/f189dd98903212e82fc062bf709ab82e35b46561)]*
 - Fix Readme badge hyperlink *[commit by [@mezz](https://github.com/mezz) in [75a237e](https://github.com/CleanroomMC/HadEnoughItems/commit/75a237e672eea90edd5d7b68785d94fdbc223726)]*
