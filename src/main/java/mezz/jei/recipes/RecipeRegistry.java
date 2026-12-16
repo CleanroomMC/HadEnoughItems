@@ -243,8 +243,10 @@ public class RecipeRegistry implements IRecipeRegistry {
 				}));
 			}
 			int index = 0;
-			for (Future<PreparedRecipe[]> batch : batches) {
-				for (PreparedRecipe prepared : batch.get()) {
+			for (int b = 0; b < batches.size(); b++) {
+				PreparedRecipe[] batch = batches.get(b).get();
+				batches.set(b, null);
+				for (PreparedRecipe prepared : batch) {
 					if (progressBar != null) {
 						progressBar.step("");
 					}

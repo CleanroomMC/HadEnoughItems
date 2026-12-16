@@ -1,6 +1,7 @@
 package mezz.jei.recipes;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -8,6 +9,7 @@ import java.util.Set;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Ordering;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArraySet;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import mezz.jei.api.ingredients.IIngredientHelper;
@@ -15,7 +17,6 @@ import mezz.jei.api.ingredients.IIngredientRegistry;
 import mezz.jei.api.recipe.IIngredientType;
 import mezz.jei.api.recipe.IRecipeCategory;
 import mezz.jei.api.recipe.IRecipeWrapper;
-import mezz.jei.collect.ListMultiMap;
 import mezz.jei.collect.Table;
 import mezz.jei.ingredients.IngredientInformation;
 
@@ -24,7 +25,7 @@ import mezz.jei.ingredients.IngredientInformation;
  */
 public class RecipeMap {
 	private final Table<IRecipeCategory, String, List<IRecipeWrapper>> recipeWrapperTable = Table.hashBasedTable();
-	private final ListMultiMap<String, String> categoryUidMap = new ListMultiMap<>();
+	private final Map<String, List<String>> categoryUidMap = new Object2ObjectOpenHashMap<>();
 	private final Ordering<String> recipeCategoryOrdering;
 	private final IIngredientRegistry ingredientRegistry;
 
@@ -39,7 +40,10 @@ public class RecipeMap {
 		Set<String> recipeCategories = new HashSet<>();
 
 		for (String key : IngredientInformation.getUniqueIdsWithWildcard(ingredientHelper, ingredient)) {
-			recipeCategories.addAll(categoryUidMap.get(key));
+			List<String> categoryUids = categoryUidMap.get(key);
+			if (categoryUids != null) {
+				recipeCategories.addAll(categoryUids);
+			}
 		}
 
 		return recipeCategoryOrdering.immutableSortedCopy(recipeCategories);
@@ -52,9 +56,22 @@ public class RecipeMap {
 
 	private void addRecipeCategory(String recipeCategoryUid, String key) {
 		List<String> recipeCategories = categoryUidMap.get(key);
-		if (!recipeCategories.contains(recipeCategoryUid)) {
-			recipeCategories.add(recipeCategoryUid);
+		if (recipeCategories == null || !recipeCategories.contains(recipeCategoryUid)) {
+			append(categoryUidMap, key, recipeCategoryUid);
 		}
+	}
+
+	private static <K, V> void append(Map<K, List<V>> map, K key, V value) {
+		List<V> values = map.get(key);
+		if (values == null) {
+			map.put(key, Collections.singletonList(value));
+			return;
+		}
+		if (!(values instanceof ArrayList)) {
+			values = new ArrayList<>(values);
+			map.put(key, values);
+		}
+		values.add(value);
 	}
 
 	public <T extends IRecipeWrapper, V> ImmutableList<T> getRecipeWrappers(IRecipeCategory<T> recipeCategory, V ingredient) {
@@ -122,7 +139,7 @@ public class RecipeMap {
 		Map<String, List<IRecipeWrapper>> wrappersByIngredient = recipeWrapperTable.getRow(recipeCategory);
 		String recipeCategoryUid = recipeCategory.getUid();
 		for (String key : keys) {
-			wrappersByIngredient.computeIfAbsent(key, k -> new ArrayList<>()).add(recipeWrapper);
+			append(wrappersByIngredient, key, recipeWrapper);
 			addRecipeCategory(recipeCategoryUid, key);
 		}
 	}
