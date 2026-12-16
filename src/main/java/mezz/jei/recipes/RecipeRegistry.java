@@ -91,13 +91,21 @@ public class RecipeRegistry implements IRecipeRegistry {
 
 		int recipeCount = recipes.getTotalSize() + unsortedRecipes.size();
 		this.recipeIds = new Object2LongOpenHashMap<>(recipeCount);
+		ItemStackHelper itemStackHelper = null;
 		if (ingredientRegistry.getRegisteredIngredientTypes().contains(VanillaTypes.ITEM)) {
 			IIngredientHelper<ItemStack> itemHelper = ingredientRegistry.getIngredientHelper(VanillaTypes.ITEM);
 			if (itemHelper instanceof ItemStackHelper) {
-				((ItemStackHelper) itemHelper).reserveRecipeCache(recipeCount);
+				itemStackHelper = (ItemStackHelper) itemHelper;
+				itemStackHelper.reserveRecipeCache(recipeCount);
 			}
 		}
-		addRecipes(unsortedRecipes, recipes, recipeCount);
+		try {
+			addRecipes(unsortedRecipes, recipes, recipeCount);
+		} finally {
+			if (itemStackHelper != null) {
+				itemStackHelper.releaseRecipeHashCache();
+			}
+		}
 
 		ImmutableListMultimap.Builder<IRecipeCategory, Object> recipeCatalystsBuilder = ImmutableListMultimap.builder();
 		ImmutableMultimap.Builder<String, String> categoriesForRecipeCatalystKeysBuilder = ImmutableMultimap.builder();

@@ -5,7 +5,6 @@ import mezz.jei.Internal;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.color.ColorGetter;
 import mezz.jei.config.Config;
-import mezz.jei.util.HashCache;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
@@ -22,8 +21,6 @@ import java.awt.*;
 import java.util.Collections;
 
 public class FluidStackHelper implements IIngredientHelper<FluidStack> {
-	private final HashCache<FluidStack> hashCache = new HashCache<>();
-
 	@Override
 	@Nullable
 	public FluidStack getMatch(Iterable<FluidStack> ingredients, FluidStack toMatch) {
@@ -56,15 +53,8 @@ public class FluidStackHelper implements IIngredientHelper<FluidStack> {
 		if (ingredient.amount == 0) {
 			return 0;
 		}
-		long cachedHash = hashCache.getHash(ingredient);
-		if (cachedHash != Long.MIN_VALUE) {
-			return (int) cachedHash;
-		}
 		int hash = ingredient.amount * 31 + ingredient.getFluid().getName().hashCode();
-		hash = (hash * 31) + (ingredient.tag == null ? 0 : ingredient.tag.hashCode());
-		//int hash = Objects.hash(ingredient.getFluid().getName(), ingredient.amount, ingredient.tag);
-		hashCache.put(ingredient, hash);
-		return hash;
+		return hash * 31 + (ingredient.tag == null ? 0 : ingredient.tag.hashCode());
 	}
 
 	@Override

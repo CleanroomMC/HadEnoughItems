@@ -18,6 +18,13 @@ public final class HashCache<K> extends Object2IntOpenHashMap<K> {
 		return super.put(key, hash);
 	}
 
+	public synchronized void putBounded(K key, int hash, int maximumSize) {
+		if (size() >= maximumSize) {
+			super.clear();
+		}
+		super.put(key, hash);
+	}
+
 	public synchronized void reserve(int expected) {
 		int capacity = HashCommon.arraySize(size() + expected, f);
 		if (capacity > n) {

@@ -29,8 +29,11 @@ import java.util.Collections;
 import java.util.List;
 
 public class ItemStackHelper implements IIngredientHelper<ItemStack> {
+	private static final int MAX_RECIPE_HASHES = 65536;
+
 	private final StackHelper stackHelper;
-	private final HashCache<ItemStack> hashCache = new HashCache<>();
+	@Nullable
+	private volatile HashCache<ItemStack> recipeHashCache;
 
 	public ItemStackHelper(StackHelper stackHelper) {
 		this.stackHelper = stackHelper;
@@ -39,7 +42,13 @@ public class ItemStackHelper implements IIngredientHelper<ItemStack> {
 	public void reserveRecipeCache(int recipeCount) {
 		int expected = recipeCount * 2;
 		stackHelper.reserveRecipeUids(expected);
-		hashCache.reserve(expected);
+		HashCache<ItemStack> cache = new HashCache<>();
+		cache.reserve(Math.min(expected, MAX_RECIPE_HASHES));
+		recipeHashCache = cache;
+	}
+
+	public void releaseRecipeHashCache() {
+		recipeHashCache = null;
 	}
 
 	@Override
@@ -99,9 +108,12 @@ public class ItemStackHelper implements IIngredientHelper<ItemStack> {
 
 	@Override
 	public int getHash(ItemStack ingredient) {
-		long cachedHash = hashCache.getHash(ingredient);
-		if (cachedHash != Long.MIN_VALUE) {
-			return (int) cachedHash;
+		HashCache<ItemStack> cache = recipeHashCache;
+		if (cache != null) {
+			long cachedHash = cache.getHash(ingredient);
+			if (cachedHash != Long.MIN_VALUE) {
+				return (int) cachedHash;
+			}
 		}
 		int hash = ingredient.getCount() * 31 + ingredient.getItemDamage();
 		hash = hash * 31 + ingredient.getItem().getRegistryName().hashCode();
@@ -113,7 +125,9 @@ public class ItemStackHelper implements IIngredientHelper<ItemStack> {
 				Log.get().error("Stack overflow while hashing ItemStack ingredient: {}", ingredient.getItem().getRegistryName(), e);
 			}
 		}
-		hashCache.put(ingredient, hash);
+		if (cache != null) {
+			cache.putBounded(ingredient, hash, MAX_RECIPE_HASHES);
+		}
 		return hash;
 	}
 

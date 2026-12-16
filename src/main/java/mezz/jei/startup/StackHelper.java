@@ -34,6 +34,11 @@ import mezz.jei.util.ErrorUtil;
 import mezz.jei.util.Log;
 
 public class StackHelper implements IStackHelper {
+	/**
+	 * Plugins often hand out new stacks on each call, so an unbounded cache keeps every stack loading ever saw.
+	 */
+	private static final int MAX_CACHED_UIDS = 262_144;
+
 	private final ISubtypeRegistry subtypeRegistry;
 	/**
 	 * Uids are cached during loading to improve startup performance.
@@ -511,7 +516,7 @@ public class StackHelper implements IStackHelper {
 		}
 
 		if (cache != null) {
-			cache.put(stack, result);
+			cache.putBounded(stack, result);
 		}
 		return result;
 	}
@@ -522,13 +527,15 @@ public class StackHelper implements IStackHelper {
 			return super.get(stack);
 		}
 
-		@Override
-		public synchronized String put(ItemStack stack, String uid) {
-			return super.put(stack, uid);
+		private synchronized void putBounded(ItemStack stack, String uid) {
+			if (size() >= MAX_CACHED_UIDS) {
+				super.clear();
+			}
+			super.put(stack, uid);
 		}
 
 		private synchronized void reserve(int expected) {
-			int capacity = HashCommon.arraySize(size() + expected, f);
+			int capacity = HashCommon.arraySize(Math.min(size() + expected, MAX_CACHED_UIDS), f);
 			if (capacity > n) {
 				rehash(capacity);
 			}
